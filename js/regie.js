@@ -49,6 +49,7 @@ function arbView(){
   const v=!RCODE?'code':!GS?'wait':ph==='prep'?'cfg':ph==='play'||ph==='over'?'play':'wait';
   $('rscreen').textContent=RCODE?'Écran '+RCODE+(fresh?' ✓':' · connexion…'):'';$('rscreen').classList.toggle('on',!!fresh);
   $('rmenu').hidden=!RCODE;if(!RCODE)menuOpen(false);
+  $('rsnd').hidden=!(fresh&&GS.son&&GS.son.on&&!GS.son.ok); // son bloqué sur l'écran du jeu (story 2.9)
   $('rj').hidden=v!=='code';$('rwait').hidden=v!=='wait';$('setup').hidden=v!=='cfg';$('rl').hidden=v!=='play';
   setSteps($('rsteps'),!GS?0:v==='play'?2:1);
   let m='',b='';

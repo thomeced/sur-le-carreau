@@ -9,8 +9,9 @@
  * Il ne touche pas à la logique du jeu : il pose un calque par-dessus la page, puis le retire.
  *
  * - Bouton « Passer l'intro » (et touche Échap).
- * - Bouton son (générique assets/intro/generique.mp3) : coupé par défaut, car les navigateurs
- *   bloquent le son sans geste de l'utilisateur. Le choix est retenu (localStorage) et réessayé à la visite suivante.
+ * - Bouton son (générique assets/intro/generique.mp3) : essayé par défaut ; les navigateurs bloquent le son tant que
+ *   personne n'a touché l'écran : le focus passe alors sur « Son », et la musique démarre au premier geste (story 2.9).
+ *   Le choix « son coupé » est retenu (localStorage « slc-intro-son »).
  * - Pas d'intro sur la vue arbitre (#arbitre).
  * - Mode « funky » (intro + son) ou « sérieux » (sans intro, fond noir épuré, classe slc-serieux sur <html>), retenu
  *   dans localStorage (« slc-mode », funky par défaut) et changé à tout moment par SLC_INTRO.setMode(m, geste) (bascule
@@ -46,7 +47,7 @@
 
   let box=null,done=false,timer=0,t0=0,audio=null,sndBtn=null;
   const KEY='slc-intro-son';
-  const getPref=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}};
+  const getPref=()=>{try{return localStorage.getItem(KEY)!=='0'}catch(e){return true}}; // musique par défaut (story 2.9), sauf si coupée à la main
   const setPref=v=>{try{localStorage.setItem(KEY,v?'1':'0')}catch(e){}};
   function showSnd(on){if(!sndBtn)return;sndBtn.setAttribute('aria-pressed',on?'true':'false');sndBtn.textContent=on?'🔊 Son':'🔇 Son';sndBtn.setAttribute('aria-label',on?'Couper le son':'Activer le son')}
   function fadeOut(ms){
@@ -59,7 +60,9 @@
     audio.volume=1;
     try{audio.currentTime=t0?Math.max(0,(performance.now()-t0)/1000):0}catch(e){}
     const p=audio.play();showSnd(true);
-    if(p&&p.catch)p.catch(()=>showSnd(false)); // lecture refusée (pas de geste) : on reste muet
+    // Lecture refusée (personne n'a encore touché la TV, story 2.9) : on reste muet, et le focus passe de « Passer » à
+    // « Son », pour que le premier OK de la télécommande lance la musique au lieu de passer l'intro.
+    if(p&&p.catch)p.catch(()=>{showSnd(false);const sk=box&&box.querySelector('.slci-skip');if(sndBtn&&!done&&document.activeElement===sk)sndBtn.focus({preventScroll:true})});
   }
   function toggleSnd(){if(audio&&!audio.paused){fadeOut(250);showSnd(false);setPref(false)}else{setPref(true);soundOn()}}
   function end(){
@@ -140,8 +143,8 @@
       box.classList.add('slci-ready');
       requestAnimationFrame(()=>requestAnimationFrame(()=>{
         box.classList.add('slci-run');t0=performance.now();couloir();
-        if(getPref())soundOn();
         box.querySelector('.slci-skip').focus({preventScroll:true});
+        if(getPref())soundOn();
         timer=setTimeout(end,DUR);
       }));
     },()=>{clearTimeout(fail);end()});
@@ -185,6 +188,12 @@
     if(PRE==='skip'||mode()==='serieux')return skipAll();
     build();
   }
+  // Son débloqué pendant l'intro (premier geste sur l'écran du jeu) : la musique démarre là où en est l'intro.
+  document.addEventListener('slc:son',e=>{
+    if(!box||done||!e.detail||!e.detail.ok||!getPref())return;
+    if(!audio||audio.paused)soundOn();
+    const sk=box.querySelector('.slci-skip');if(sk&&document.activeElement===sndBtn)sk.focus({preventScroll:true});
+  });
   window.SLC_INTRO={start,setMode,mode,get started(){return started}};
   addEventListener('hashchange',()=>{if(location.hash.startsWith('#arbitre')){if(box)end();else skipAll()}});
 })();

@@ -338,5 +338,10 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - En-tête avec menu « ⋯ » (« Arrêter la partie » n'est plus à côté des boutons de jeu), configuration compacte (boutons côte à côte, 6 catégories puis « Voir les autres », listes repliées), mini-plateau pour choisir l'adversaire, réponse attendue en 40 px et grands boutons de verdict.
 - Nouveau test `tests/regie-ui.js`. Version `2026-11-28h`.
 
+## Son débloqué sur la TV (story 2.9, 28 novembre 2026)
+- Constat : depuis l'écran passif (story 2.8), personne ne touche la TV, et un navigateur reste muet tant que la page n'a reçu aucun geste. Une pression suffit pour toute la visite.
+- Bandeau « 🔇 Appuyez sur OK pour le son » sur l'écran du jeu (focus, carillon au déblocage), alerte sur la régie, musique de l'intro essayée par défaut et lancée au premier OK (le focus passe sur « Son » pour ne pas passer l'intro).
+- Nouveau test `tests/son.js` (Playwright active la page à chaque commande : le test imite la règle du navigateur). Version `2026-11-28n`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

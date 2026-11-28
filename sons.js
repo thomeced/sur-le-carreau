@@ -7,6 +7,11 @@
  * Réglage retenu dans localStorage (clé « slc-sons », « 1 » ou « 0 »). Sans réglage : actif, sauf en mode sérieux.
  * Le navigateur n'autorise le son qu'après un geste : le contexte audio est réveillé au premier clic ou à la première touche.
  * Un petit bouton 🔊/🔇 (en haut à droite) permet de couper les sons ; il n'apparaît pas sur la vue arbitre.
+ * Son bloqué (story 2.9) : tant que personne n'a touché l'écran du jeu (une TV pilotée depuis le téléphone, par exemple),
+ *  le navigateur reste muet. Une seule pression suffit pour toute la visite (activation « collante » du navigateur).
+ *  SLC_SND.unlocked() dit si le son est permis ; l'événement « slc:son » est émis quand ça change ; un bandeau
+ *  « Appuyez sur OK pour le son » (.slc-snd-lock, en haut à gauche) s'affiche tant que les sons
+ *  sont actifs mais bloqués, et joue un carillon une fois débloqué. La régie en est prévenue (champ « son » du message gs).
  */
 (function(){
   const KEY='slc-sons';
@@ -14,7 +19,13 @@
   const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
   const set=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
   const enabled=()=>{const v=get();return v===null?!root.classList.contains('slc-serieux'):v==='1'};
-  let ctx=null,btn=null;
+  let ctx=null,btn=null,lock=null,geste=false;
+  // Le navigateur permet-il le son ? navigator.userActivation (Chromium, Safari 16.4+), sinon un geste vu, ou un contexte déjà lancé.
+  function unlocked(){
+    try{if(navigator.userActivation&&navigator.userActivation.hasBeenActive)return true}catch(e){}
+    if(geste&&!('userActivation' in navigator))return true;
+    return !!(ctx&&ctx.state==='running');
+  }
   function ac(){
     if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ctx=new C()}catch(e){return null}}
     if(ctx.state==='suspended')ctx.resume().catch(()=>{});
@@ -57,19 +68,35 @@
     const c=ac();if(!c)return;
     try{SOUNDS[name](c,arg)}catch(e){}
   }
-  function show(){if(!btn)return;const on=enabled();btn.textContent=on?'🔊':'🔇';btn.setAttribute('aria-pressed',on?'true':'false');btn.setAttribute('aria-label',on?'Couper les sons du jeu':'Activer les sons du jeu');btn.title=on?'Sons du jeu : activés':'Sons du jeu : coupés'}
+  // Bandeau « son bloqué » : seulement sur l'écran du jeu, sons actifs, son pas encore permis (masqué pendant l'intro, qui a son bouton).
+  function lockShow(){if(!lock)return;const u=unlocked();lock.hidden=!enabled()||u;root.dataset.son=u?'ok':'bloque'}
+  function show(){lockShow();if(!btn)return;const on=enabled();btn.textContent=on?'🔊':'🔇';btn.setAttribute('aria-pressed',on?'true':'false');btn.setAttribute('aria-label',on?'Couper les sons du jeu':'Activer les sons du jeu');btn.title=on?'Sons du jeu : activés':'Sons du jeu : coupés'}
   function toggle(){set(enabled()?'0':'1');show();if(enabled())play('beep')}
   function mount(){
     if(location.hash.startsWith('#arbitre')||btn)return;
     btn=document.createElement('button');btn.type='button';btn.className='slc-snd-btn';
-    btn.onclick=toggle;document.body.appendChild(btn);show();
+    btn.onclick=toggle;document.body.appendChild(btn);
+    lock=document.createElement('button');lock.type='button';lock.className='slc-snd-lock';lock.hidden=true;
+    lock.innerHTML='<span aria-hidden="true">🔇</span> Appuyez sur <b>OK</b> pour le son';
+    lock.setAttribute('aria-label','Son bloqué par le navigateur : appuyez ici pour activer le son du jeu');
+    lock.onclick=()=>{lock.hidden=true}; // le geste lui-même débloque (wake), le carillon suit
+    document.body.appendChild(lock);show();
+    // À l'ouverture, le bandeau prend le focus si rien d'autre ne l'a : le premier OK de la télécommande tombe dessus.
+    setTimeout(()=>{if(!lock.hidden&&(document.activeElement===document.body||!document.activeElement))lock.focus({preventScroll:true})},300);
   }
-  const wake=()=>{if(enabled())ac()};
+  let was=false;
+  function wake(e){
+    if(e&&e.type==='keydown'&&(e.key==='Escape'||e.keyCode===10009))return; // Échap et « Retour » de la télécommande ne comptent pas
+    geste=true;ac(); // créé et relancé pendant le geste : le contexte démarre
+    setTimeout(()=>{const u=unlocked();if(u===was)return;was=u;lockShow();
+      document.dispatchEvent(new CustomEvent('slc:son',{detail:{ok:u}}));
+      setTimeout(()=>{if(u&&enabled())play('good')},400)},0); // après le clic (un clic sur « Sérieux » coupe les sons : pas de carillon)
+  }
   addEventListener('pointerdown',wake,{capture:true});addEventListener('keydown',wake,{capture:true});
-  addEventListener('hashchange',()=>{if(location.hash.startsWith('#arbitre')&&btn){btn.remove();btn=null}else mount()});
+  addEventListener('hashchange',()=>{if(location.hash.startsWith('#arbitre')&&btn){btn.remove();btn=null;if(lock){lock.remove();lock=null}}else mount()});
   // Le mode (funky / sérieux) est choisi après le chargement : on réaffiche l'état du bouton à ce moment.
   document.addEventListener('slc:intro-end',show);
   document.addEventListener('slc:mode',show);
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});
-  window.SLC_SND={play,enabled,toggle};
+  window.SLC_SND={play,enabled,toggle,unlocked};
 })();

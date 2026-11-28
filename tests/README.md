@@ -17,6 +17,7 @@ node tests/niveaux.js
 node tests/contenu.js
 node tests/intro.js
 node tests/accueil.js
+node tests/son.js
 node tests/duel.js
 node tests/plateau.js
 node tests/regie-ui.js
@@ -43,6 +44,7 @@ Chaque test sert lui-même le dépôt (`python3 -m http.server` sur un port libr
 | `duel.js` | Duel en bandeau (story 5.2) en 1920×1080, régie en 390×844 : attente (logo seul et centré, ni noms, ni consigne, ni état de la régie, ni boutons, badge de la régie masqué, « Prêts ? », chronos éteints), compte à rebours (« X commence », chiffre, chrono du joueur qui commence allumé), photo qui remplit le grand écran, « Bonne réponse » (zone verte avec la réponse, la main passe, retour au niveau après 1,4 s), fin (coupe, « NOM » puis « remporte le duel ! » à la ligne, ni bilan ni bouton, pas de « trouvés », zone violette, chrono du vainqueur allumé), « Passé » sur un mot à trous (zone rouge sans étiquette, lettres manquantes révélées) ; à chaque étape, rien à faire défiler et aucun texte sous 28 px. | ~4 s |
 | `plateau.js` | Plateau en perspective (story 5.3), grille 4×4 en 1920×1080 : rang du fond plus étroit et moins haut, noms d'au moins 40 px devant et 28 px au fond, plateau épuré (ni barre du haut, ni logo, ni badge de la régie reliée, plateau en haut de l'écran), phrase de l'étape pour les lecteurs d'écran (« choisit qui attaquer », « défie … en « … » »), rien à faire défiler (aussi en 1440×900), « Détails » fermé par défaut, ouvert et refermé (`aria-expanded`, boutons, légende, joueurs en lice), tirage du premier attaquant à l'ouverture (story 5.5 : phrases, régie sans adversaire pendant le tirage puis « X commence ! », fin à 8 s), vague encore en cours à 1,5 s et finie à 3,5 s, 260 ms par case en mode allégé. Les autres tests ouvrent « Détails » avec `ouvrirDetails` (`tests/serveur.js`). | ~3 s |
 | `regie-ui.js` | Régie refaite (story 5.4) en 390×844 : pastille « Écran CODE ✓ », menu « ⋯ » (Échap), titre « Préparez la partie », mode et taille en boutons (la liste masquée suit, 3×3 donne 9 noms), 6 catégories puis « Voir les N autres », « Ajouter… », « Saisir les noms », mini-plateau et « X choisit son adversaire », « A contre B » sans verdicts avant le départ, réponse attendue en 40 px (celle de l'écran), boutons de verdict de 96 et 76 px, « Arrêter la partie » dans le menu. | ~3 s |
+| `son.js` | Son bloqué sur la TV (story 2.9) en 1920×1080 : bandeau « Appuyez sur OK pour le son » (28 px, focus), Échap ne débloque pas, alerte `#rsnd` sur la régie, focus sur « Son » pendant l'intro, OK lance la musique sans passer l'intro, alerte retirée ; rien en sérieux. Imite la règle du navigateur, car Playwright active la page à chaque commande. | ~3 s |
 | `serveur.js` | Pas un test : utilitaire commun (serveur local, navigateur, collecte des erreurs, ouverture de l'écran et de la régie reliée). | |
 
 Les deux tests **échouent à la moindre erreur JavaScript ou `console.error`**, dans l'écran comme dans la régie.
