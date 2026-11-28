@@ -45,6 +45,8 @@ async function duel(jeu,regie,cat){
   let e=await etat(jeu);
   attendu(e.ph==='ph-wait'&&e.attente&&!e.carte&&!e.cd,'Attente : '+JSON.stringify(e));
   attendu(e.txt==='Prêts ?','Zone de réponse en attente : '+e.txt);
+  const onglet=await jeu.textContent('#dcat');
+  attendu(onglet===await jeu.evaluate(()=>S.cat),'Onglet de la catégorie : la catégorie seule, sans son type (« '+onglet+' »)');
   const seul=await jeu.evaluate(()=>{const w=document.getElementById('dwait');return{texte:[...w.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().height>0&&e.textContent.trim()).map(e=>e.id||e.tagName),logo:document.querySelector('#dwait .dlogo').getBoundingClientRect(),boutons:[...document.querySelectorAll('#game button')].filter(b=>b.getBoundingClientRect().height>0&&!b.closest('#end')).map(b=>b.id||b.textContent)}});
   attendu(!seul.texte.length&&!seul.boutons.length,'Attente : il ne doit rester que le logo '+JSON.stringify(seul));
   attendu(await jeu.isHidden('#arbadge'),'Attente : le badge « Régie connectée » doit être masqué');

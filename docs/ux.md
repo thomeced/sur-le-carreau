@@ -118,7 +118,7 @@ D'après la photo de l'émission fournie par Ced : plus de barre en haut ; grand
 - Grand écran central (environ 1440 × 780 px), cadre doré ; deux colonnes néon violettes sur les côtés de la scène.
 - Bandeau en bas, sur toute la largeur :
   - à gauche et à droite, chaque joueur (sans « N trouvés », Ced, 28/11) : nom en majuscules dans sa couleur (jaune `#FFC53D`, cyan `#5CE1FF`), chrono 128 px ; le joueur qui a la main est allumé (bord et chiffre à sa couleur), l'autre éteint ; chrono en rouge à 5 s ou moins ;
-  - au centre, onglet violet de la catégorie (36 px), puis zone de réponse (142 px de haut).
+  - au centre, onglet violet de la catégorie seule, sans son type (36 px ; Ced, 28/11), puis zone de réponse (142 px de haut).
 - Zone de réponse selon l'étape :
   - attente du départ : « Prêts ? » ;
   - compte à rebours : « Départ dans 3… » ;
