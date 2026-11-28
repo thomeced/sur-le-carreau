@@ -92,7 +92,8 @@ lancer('duel',async env=>{
   attendu(e.ph==='ph-end'&&e.fin&&e.win===gagnant+' remporte le duel !','Fin : '+JSON.stringify(e));
   attendu(/\bend\b/.test(e.dans)&&e.txt===gagnant+' gagne'&&e.tag===0,'Zone de fin : '+JSON.stringify(e));
   attendu(await jeu.evaluate(w=>getComputedStyle(document.querySelector('#s'+w+' .nm')).backgroundColor!=='rgb(38, 50, 110)',e.turn^1),'Le chrono du vainqueur n’est pas allumé');
-  attendu(await jeu.isVisible('#again'),'Bouton de fin absent');
+  const fin=await jeu.evaluate(()=>{const W=document.querySelector('#win .wl'),n=document.querySelector('#win span');return{bouton:document.getElementById('again').getBoundingClientRect().height,bilan:document.getElementById('res').classList.contains('sr'),ligne:!!W&&W.getBoundingClientRect().top>n.getBoundingClientRect().top,trouves:[...document.querySelectorAll('#game .sc')].some(e=>e.getBoundingClientRect().height>0)}});
+  attendu(!fin.bouton&&fin.bilan&&fin.ligne&&!fin.trouves,'Fin épurée (pas de bouton, bilan masqué, « remporte le duel ! » à la ligne, pas de « trouvés ») : '+JSON.stringify(fin));
   verifier(e,'Fin');
   await regie.click('#rnew');
 
