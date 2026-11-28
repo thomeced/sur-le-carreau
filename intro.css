@@ -1,47 +1,38 @@
-/* Intro « Sur le carreau » : la caméra traverse un couloir de candidats jusqu'à l'animateur, devant le plateau.
+/* Intro « Sur le carreau », version « Allumage » (story 5.6) : le plateau s'allume au rythme du générique.
    Fichier indépendant du jeu : tout est préfixé .slci et ne touche pas aux styles existants.
-   La scène est calculée par intro.js (projection en perspective, une image par élément) ; ici, seulement l'habillage. */
-.slci{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#03040E;color:#F4F6FF;--slci-dur:15s}
+   La scène est calculée par intro.js (projection en perspective, une image par calque) ; ici, seulement l'habillage. */
+.slci{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#03040E;color:#F4F6FF}
 .slci-sky{position:absolute;inset:0;background:
-  radial-gradient(ellipse 55% 45% at 50% 18%,rgba(120,150,255,.30),transparent 70%),
+  radial-gradient(ellipse 55% 45% at 50% 12%,rgba(120,150,255,.25),transparent 70%),
   radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/46px 46px,
-  radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.6px) 23px 17px/61px 61px,#03040E}
-.slci-stage{position:absolute;inset:0;z-index:0} /* contexte d’empilement : les éléments de la scène restent sous le titre et les boutons */
-/* Sol bleu quadrillé (SVG) : dessiné par intro.js avec la même perspective que le reste de la scène. */
-.slci-sol{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-/* Chaque élément (plateau, animateur, candidats) : 100 px de large, placé et agrandi par transform (intro.js). */
-.slci-o{position:absolute;left:0;top:0;width:100px;height:auto;transform-origin:0 0;will-change:transform,opacity;user-select:none;-webkit-user-drag:none}
-.slci-vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 40%,transparent 55%,rgba(3,4,14,.75))}
-.slci-title{position:absolute;left:0;right:0;bottom:calc(10vh + env(safe-area-inset-bottom,0px));margin:0;padding:0 16px;text-align:center;
-  font:700 clamp(2.4rem,9vw,5.5rem)/1.1 'Poppins','DM Sans',system-ui,sans-serif;letter-spacing:.02em;
-  text-shadow:0 0 28px rgba(110,150,255,.9),0 0 6px rgba(110,150,255,.8);opacity:0}
-.slci-logo img{display:block;width:55.1vh;height:auto;margin:0 auto;filter:drop-shadow(0 .5vh 1.2vh rgba(0,0,0,.6))}
-/* Logo en titre : posé exactement sur le logo de l'écran du plateau tel que la caméra le cadre à la fin (tailles en vh,
-   comme la scène, calculée à partir de la hauteur de l'écran) : l'écran « s'allume », l'animateur reste visible dessous. */
-.slci-logo{text-shadow:none;bottom:auto;top:25.1vh;padding:0}
-.slci-logo::before{display:none}
-.slci-title::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-40%;bottom:-60%;background:linear-gradient(transparent,rgba(3,4,14,.85) 45%)}
+  radial-gradient(circle,rgba(255,255,255,.6) 0 1px,transparent 1.6px) 23px 17px/61px 61px,#03040E}
+/* Caméra : tout ce qui bouge avec elle (sol, calques, faisceaux) ; léger roulis appliqué ici par intro.js. */
+.slci-cam{position:absolute;inset:0;transform-origin:50% 55%;z-index:0}
+.slci-cam svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.slci-beams{z-index:500}
+/* Chaque calque (plateau, logo, personnes, reflets) : 100 px de large, placé et agrandi par transform (intro.js). */
+.slci-o{position:absolute;left:0;top:0;width:100px;height:auto;transform-origin:0 0;will-change:transform,opacity;opacity:0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.slci-logo{filter:drop-shadow(0 0 10px rgba(255,200,80,.55))}
+html.lite .slci-logo{filter:none}
+/* Ombre de contact et éclair du logo : disques flous, mis à l'échelle par transform. */
+.slci-sh,.slci-flash{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;border-radius:50%;opacity:0;pointer-events:none}
+.slci-sh{background:radial-gradient(closest-side,rgba(0,2,20,.7),rgba(0,2,20,.35) 55%,transparent)}
+.slci-flash{background:radial-gradient(closest-side,rgba(255,240,200,.95),rgba(255,200,90,.45) 45%,transparent)}
+.slci-vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 42%,transparent 55%,rgba(3,4,14,.8))}
 .slci-black{position:absolute;inset:0;background:#03040E;pointer-events:none}
 .slci-ctrl{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:2;display:flex;gap:8px}
 .slci-skip,.slci-snd{cursor:pointer;
   font:600 1rem/1 'Poppins','DM Sans',system-ui,sans-serif;color:#F4F6FF;background:rgba(4,8,36,.6);
   border:2px solid rgba(255,255,255,.35);border-radius:4px;padding:10px 16px}
+html.lite .slci-skip,html.lite .slci-snd{background:#040824}
 .slci-snd[aria-pressed="true"]{border-color:#FFC53D}
 .slci-skip:focus-visible,.slci-snd:focus-visible{outline:3px solid #FFC53D;outline-offset:2px}
 
-/* Lecture : la classe .slci-run lance toutes les animations en même temps */
+/* Lecture : fondu d'ouverture ; fondu de sortie à la fin ou sur « Passer » */
 .slci-run .slci-black{animation:slci-fadein .8s ease-out forwards}
-.slci-run .slci-title{animation:slci-title var(--slci-dur) ease-out forwards}
 .slci-out{transition:opacity .5s ease;opacity:0}
-
 @keyframes slci-fadein{to{opacity:0}}
-@keyframes slci-title{0%,67%{opacity:0;transform:scale(.85)}77%,100%{opacity:1;transform:none}}
-
-@media (prefers-reduced-motion:reduce){
-  .slci{--slci-dur:2.4s}
-  .slci-run .slci-black{animation-duration:.3s}
-  @keyframes slci-title{0%,30%{opacity:0}45%,100%{opacity:1}}
-}
+@media (prefers-reduced-motion:reduce){.slci-run .slci-black{animation-duration:.3s}}
 
 /* Mode sérieux : fond noir uni, sans étoiles, sol ni lueurs */
 html.slc-serieux{--sky:#000}

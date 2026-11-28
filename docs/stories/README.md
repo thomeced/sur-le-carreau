@@ -77,6 +77,7 @@ Maquettes validées par Ced le 28 novembre 2026 : `docs/ux.md` §5, planche http
 | [5.3](5.3-plateau-perspective.md) | Plateau en perspective, panneau « Détails », vague ralentie (2 à 3 s) | UX §5.4, §5.7 | Terminée (PR #49) |
 | [5.4](5.4-regie.md) | Régie : menu « ⋯ », configuration compacte, réponse attendue en grand | UX §5.6 | Terminée (PR #50) |
 | [5.5](5.5-tirage-ouverture.md) | Tirage au sort du premier attaquant à l'ouverture du plateau | UX §5.7 | En revue |
+| [5.6](5.6-intro-allumage.md) | Intro « Allumage » : plateau qui s'allume sur la musique, gros plan sur l'animateur, logo sur l'écran, 20 s | UX §5.8 | En revue |
 
 ## E6 Sons
 Choix faits par Ced le 28/11 sur le banc d'écoute : https://claude.ai/artifact/3ayfd3kxBHusSkLGkTQm5c.
