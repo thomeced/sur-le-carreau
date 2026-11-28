@@ -140,6 +140,14 @@ D'après la photo de l'émission fournie par Ced : plus de barre en haut ; grand
 - Arbitrage : chronos sur une ligne, vignette de l'image avec catégorie et niveau, **réponse attendue en 40 px** avec les variantes acceptées, puis en bas « Bonne réponse » (vert, 96 px de haut) et « Passé (−3 s) » (rouge, 76 px).
 
 ### 5.7 Plus tard (après la refonte)
-- Intro en vraie vidéo (MP4) pour supprimer les saccades sur la TV : écartée pour l'instant (Ced, 28/11).
+- Intro en vraie vidéo (MP4) pour supprimer les saccades sur la TV : écartée pour l'instant (Ced, 28/11) ; l'intro a été refaite en « Allumage » (§5.8), plus légère.
 - Vague de capture plus lente : faite en story 5.3 (2 à 3 s ; 260 ms par case en mode allégé), à régler sur la TV.
 - Tirage au sort du premier attaquant à l'ouverture du plateau, avec la même animation que « Retourner sur le sol » : fait en story 5.5 (« Tirage au sort : qui attaque en premier ? », 6 s de clignotement parmi tous les candidats, puis « NOM commence ! » 2 s, case tirée en violet).
+
+### 5.8 Intro « Allumage » (story 5.6, validée par Ced le 28/11 sur https://claude.ai/artifact/883S74X4pdbZFCgvJGbKoA)
+- 20 s, générique allongé (une mesure rejouée, écho après le coup final).
+- Plateau dans le noir, candidats en silhouette, chacun sur son carreau, cadre serré (candidats jusqu'au bord du cadre).
+- Première mesure : les rangs s'allument un à un sur les demi-temps (personne, carreau, projecteur).
+- La caméra traverse l'allée et arrive sur l'animateur au moment où il s'allume (10 s), cadré à la taille.
+- Elle le contourne par sa gauche ; il s'éteint et disparaît ; lumières baissées pendant la pause musicale.
+- Coup final (16 s) : le logo s'allume au centre de l'écran du plateau, puis carreaux, projecteurs et logo battent en rythme.
