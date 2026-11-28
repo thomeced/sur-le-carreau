@@ -97,7 +97,8 @@ const snd=(n,a)=>{try{window.SLC_SND&&SLC_SND.play(n,a)}catch(e){}};
 function finish(){
   snd('end');S.over=true;clearInterval(S.h);clearInterval(S.cd);
   const w=S.turn^1;
-  $('win').textContent=S.names[w]+' remporte le duel !';S.band=null;
+  // « NOM » puis, à la ligne, « remporte le duel ! » (Ced, 28/11 : le point d'exclamation ne doit pas rester seul).
+  const W=$('win');W.textContent='';const wn=document.createElement('span');wn.textContent=S.names[w];const wl=document.createElement('span');wl.className='wl';wl.textContent='remporte le duel !';W.append(wn,' ',wl);S.band=null;
   let res=S.names[0]+' : '+S.sc[0]+' trouvé'+(S.sc[0]>1?'s':'')+'. '+S.names[1]+' : '+S.sc[1]+' trouvé'+(S.sc[1]>1?'s':'')+'.';
   if(S.pid&&G){
     S.winP=S.pid[w];S.loseP=S.pid[w^1];

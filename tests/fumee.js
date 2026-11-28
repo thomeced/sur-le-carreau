@@ -66,9 +66,10 @@ lancer('fumee',async env=>{
     // Les chronos tombent : écran de fin du duel, puis retour à la grille.
     await avancerJusqua(jeu,()=>!document.getElementById('end').hidden,{quoi:'fin du duel '+(duels+1)});
     duels++;
-    const bouton=await jeu.textContent('#again');
-    if(bouton!=='Retour à la grille')throw new Error('Bouton de fin de duel inattendu : « '+bouton+' »');
-    await jeu.click('#again');
+    // « Retour à la grille » : sur la régie seulement (l'écran de fin n'a plus de bouton).
+    if(await jeu.isVisible('#again'))throw new Error('Le bouton de fin de duel ne doit plus être affiché sur l’écran');
+    await regie.waitForSelector('#ragain:not([hidden])');
+    await regie.click('#ragain');
     await jeu.waitForSelector('#grid:not([hidden])');
   }
 

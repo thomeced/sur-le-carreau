@@ -45,6 +45,8 @@ async function duel(jeu,regie,cat){
   let e=await etat(jeu);
   attendu(e.ph==='ph-wait'&&e.attente&&!e.carte&&!e.cd,'Attente : '+JSON.stringify(e));
   attendu(e.txt==='Prêts ?','Zone de réponse en attente : '+e.txt);
+  const onglet=await jeu.textContent('#dcat');
+  attendu(onglet===await jeu.evaluate(()=>S.cat),'Onglet de la catégorie : la catégorie seule, sans son type (« '+onglet+' »)');
   const seul=await jeu.evaluate(()=>{const w=document.getElementById('dwait');return{texte:[...w.querySelectorAll('*')].filter(e=>e.getBoundingClientRect().height>0&&e.textContent.trim()).map(e=>e.id||e.tagName),logo:document.querySelector('#dwait .dlogo').getBoundingClientRect(),boutons:[...document.querySelectorAll('#game button')].filter(b=>b.getBoundingClientRect().height>0&&!b.closest('#end')).map(b=>b.id||b.textContent)}});
   attendu(!seul.texte.length&&!seul.boutons.length,'Attente : il ne doit rester que le logo '+JSON.stringify(seul));
   attendu(await jeu.isHidden('#arbadge'),'Attente : le badge « Régie connectée » doit être masqué');
@@ -92,7 +94,8 @@ lancer('duel',async env=>{
   attendu(e.ph==='ph-end'&&e.fin&&e.win===gagnant+' remporte le duel !','Fin : '+JSON.stringify(e));
   attendu(/\bend\b/.test(e.dans)&&e.txt===gagnant+' gagne'&&e.tag===0,'Zone de fin : '+JSON.stringify(e));
   attendu(await jeu.evaluate(w=>getComputedStyle(document.querySelector('#s'+w+' .nm')).backgroundColor!=='rgb(38, 50, 110)',e.turn^1),'Le chrono du vainqueur n’est pas allumé');
-  attendu(await jeu.isVisible('#again'),'Bouton de fin absent');
+  const fin=await jeu.evaluate(()=>{const W=document.querySelector('#win .wl'),n=document.querySelector('#win span');return{bouton:document.getElementById('again').getBoundingClientRect().height,bilan:document.getElementById('res').classList.contains('sr'),ligne:!!W&&W.getBoundingClientRect().top>n.getBoundingClientRect().top,trouves:[...document.querySelectorAll('#game .sc')].some(e=>e.getBoundingClientRect().height>0)}});
+  attendu(!fin.bouton&&fin.bilan&&fin.ligne&&!fin.trouves,'Fin épurée (pas de bouton, bilan masqué, « remporte le duel ! » à la ligne, pas de « trouvés ») : '+JSON.stringify(fin));
   verifier(e,'Fin');
   await regie.click('#rnew');
 

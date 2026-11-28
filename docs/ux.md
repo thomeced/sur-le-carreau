@@ -117,8 +117,8 @@ Maquettes : planche Design « Sur le carreau — Accueil TV » (https://claude.a
 D'après la photo de l'émission fournie par Ced : plus de barre en haut ; grand écran central, chronos et réponse dans un bandeau en bas.
 - Grand écran central (environ 1440 × 780 px), cadre doré ; deux colonnes néon violettes sur les côtés de la scène.
 - Bandeau en bas, sur toute la largeur :
-  - à gauche et à droite, chaque joueur : nom en majuscules dans sa couleur (jaune `#FFC53D`, cyan `#5CE1FF`), chrono 128 px ; le joueur qui a la main est allumé (bord et chiffre à sa couleur), l'autre éteint ; chrono en rouge à 5 s ou moins ;
-  - au centre, onglet violet de la catégorie (36 px), puis zone de réponse (142 px de haut).
+  - à gauche et à droite, chaque joueur (sans « N trouvés », Ced, 28/11) : nom en majuscules dans sa couleur (jaune `#FFC53D`, cyan `#5CE1FF`), chrono 128 px ; le joueur qui a la main est allumé (bord et chiffre à sa couleur), l'autre éteint ; chrono en rouge à 5 s ou moins ;
+  - au centre, onglet violet de la catégorie seule, sans son type (36 px ; Ced, 28/11), puis zone de réponse (142 px de haut).
 - Zone de réponse selon l'étape :
   - attente du départ : « Prêts ? » ;
   - compte à rebours : « Départ dans 3… » ;
@@ -130,7 +130,7 @@ D'après la photo de l'émission fournie par Ced : plus de barre en haut ; grand
   - attente du départ : le logo seul, centré (Ced, 28/11 : « A contre B », consigne, état de la régie et boutons sont sur le téléphone ; badge de la régie masqué tant qu'elle est reliée) ; les deux chronos à 40, éteints ;
   - compte à rebours : « Joueur 1 commence » (44 px) au-dessus d'un chiffre blanc de 340 px, sans cercle ni points ; le chrono du joueur qui commence s'allume déjà. Animation : chaque chiffre arrive en grossissant légèrement puis s'efface ; en mouvement réduit ou en mode allégé, simple changement ;
   - en cours : photo, ou tuiles du mot (92 px) ;
-  - fin du duel : coupe, « NOM remporte le duel ! » (96 px), « NOM2 est éliminé. NOM prend son territoire. », « Retour au plateau… » ; chrono du perdant estompé.
+  - fin du duel : coupe, « NOM » puis, à la ligne, « remporte le duel ! » (96 px) ; ni bilan ni bouton (Ced, 28/11 : « Retour à la grille » est sur le téléphone) ; chrono du perdant estompé.
 
 ### 5.6 Téléphone : régie
 - En-tête : petit logo, pastille « Écran CODE ✓ », bouton « ? », menu « ⋯ » (« Arrêter la partie », « Changer d'écran » : retirés de la zone des boutons de jeu). Étapes en barre de progression fine.
