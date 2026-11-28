@@ -35,6 +35,9 @@ lancer('regie-grille',async env=>{
   await avancerJusqua(jeu,jeu,()=>document.documentElement.classList.contains('slc-serieux')&&!document.querySelector('.slci')&&/Partie en préparation/.test(document.getElementById('hph2').textContent)&&!document.getElementById('hprep').hidden,{pas:500,max:10000,quoi:'intro arrêtée et préparation après « Sérieux »'});
   attendu(await jeu.evaluate(()=>localStorage.getItem('slc-mode'))==='serieux','Choix « sérieux » pas retenu');
   attendu(await jeu.getAttribute('#home [data-lm="serieux"]','aria-pressed')==='true','La bascule de l’accueil ne suit pas le choix de la régie');
+  // Sons remis en marche (le mode sérieux les coupe) et notés, pour vérifier où le jeu les appelle (sons.js).
+  await jeu.evaluate(()=>{localStorage.setItem('slc-sons','1');window.SNDLOG=[];
+    const p=SLC_SND.play,a=SLC_SND.ambiance;SLC_SND.play=(n,x)=>{SNDLOG.push(x==null?n:n+x);return p(n,x)};SLC_SND.ambiance=f=>{SNDLOG.push('ambiance');return a(f)}});
 
   etape('configuration d’une grille 2×2 sur la régie');
   await regie.waitForSelector('#arb #setup:not([hidden])');
@@ -102,5 +105,12 @@ lancer('regie-grille',async env=>{
   attendu(solFait&&changeFait,'« Retourner sur le sol » ou « Changer d’adversaire » pas essayé');
   await regie.waitForSelector('#rnew:not([hidden])');
   attendu(await regie.isHidden('#rgrid'),'Choix en grille encore visibles en fin de partie');
+  etape('sons appelés pendant la partie');
+  await jeu.clock.runFor(3000);
+  const L=await jeu.evaluate(()=>SNDLOG),nb=k=>L.filter(x=>x===k).length;
+  for(const k of ['beep3','beep2','beep1','go','good','end','capture','select','tick','impact','win'])attendu(nb(k)>0,'Son « '+k+' » jamais joué : '+L.join(' '));
+  attendu(nb('ambiance')===3,'Pulsation pas lancée à chacun des 3 duels : '+nb('ambiance'));
+  attendu(nb('win')===1,'« Partie gagnée » joué '+nb('win')+' fois');
+  attendu(nb('select')>=4,'« Adversaire choisi » attendu à chaque choix (3 duels + 1 changement) : '+nb('select'));
   console.log('Partie 2×2 jouée depuis la régie : '+duels+' duels, '+(await jeu.textContent('#gtitle')).trim());
 });

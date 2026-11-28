@@ -33,7 +33,7 @@ Statuts : Brouillon · Prête · En cours · En revue · Terminée · Reportée
 | [2.6](2.6-lite-tv.md) | Mode allégé sur les TV récentes (détection par le user agent) | EF7 | Terminée ; insuffisant au test du 28/11 |
 | [2.7](2.7-lite-samsung.md) | Mode allégé : Samsung en user agent « ordinateur », `?lite=1` mémorisé | EF7 | Terminée |
 | [2.8](2.8-regie-grille.md) | Choix en grille et lancement depuis la régie (écran passif, sans télécommande) | EF7, EF10 | Terminée (PR #44) |
-| [2.9](2.9-son-tv.md) | Son débloqué sur la TV : bandeau « Appuyez sur OK pour le son », alerte sur la régie, musique de l'intro au premier OK | EF7 | En revue |
+| [2.9](2.9-son-tv.md) | Son débloqué sur la TV : bandeau « Appuyez sur OK pour le son », alerte sur la régie, musique de l'intro au premier OK | EF7 | Terminée (PR #55) ; à tester sur la TV (A1.8) |
 
 ## E3 Nouveaux types et progressivité
 Objectif (revu par Ced le 27/11) : un duel monte réellement jusqu'aux niveaux 4 et 5. Les nouveaux types (QCM, Devinette, Gros plan) sont reportés en évolution future : « on est bien en termes de types de jeu ».
@@ -77,6 +77,13 @@ Maquettes validées par Ced le 28 novembre 2026 : `docs/ux.md` §5, planche http
 | [5.3](5.3-plateau-perspective.md) | Plateau en perspective, panneau « Détails », vague ralentie (2 à 3 s) | UX §5.4, §5.7 | Terminée (PR #49) |
 | [5.4](5.4-regie.md) | Régie : menu « ⋯ », configuration compacte, réponse attendue en grand | UX §5.6 | Terminée (PR #50) |
 | [5.5](5.5-tirage-ouverture.md) | Tirage au sort du premier attaquant à l'ouverture du plateau | UX §5.7 | En revue |
+
+## E6 Sons
+Choix faits par Ced le 28/11 sur le banc d'écoute : https://claude.ai/artifact/3ayfd3kxBHusSkLGkTQm5c.
+
+| Story | Titre | Exigences | Statut |
+|---|---|---|---|
+| [6.1](6.1-sons-plateau.md) | Nouveaux sons (pistes Plateau et Néon), adversaire choisi, bonus, partie gagnée, pulsation pendant le duel | — | En revue |
 
 ## Ordre de passage
 0.1 → 0.2 → 0.3 → 1.1 → 1.2 → 1.3 → 1.4 → E2 → E3 (3.1 seule) → E4.

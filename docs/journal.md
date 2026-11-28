@@ -343,5 +343,9 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Bandeau « 🔇 Appuyez sur OK pour le son » sur l'écran du jeu (focus, carillon au déblocage), alerte sur la régie, musique de l'intro essayée par défaut et lancée au premier OK (le focus passe sur « Son » pour ne pas passer l'intro).
 - Nouveau test `tests/son.js` (Playwright active la page à chaque commande : le test imite la règle du navigateur). Version `2026-11-28n`.
 
+## Nouveaux sons (story 6.1, 28 novembre 2026)
+- Banc d'écoute publié (https://claude.ai/artifact/3ayfd3kxBHusSkLGkTQm5c) : chaque moment du jeu en trois pistes (Actuel, Plateau, Néon). Ced a retenu Plateau partout, sauf compte à rebours et bonne réponse en Néon ; pas de son « duel gagné » ; pulsation pendant le duel, plus basse.
+- `sons.js` réécrit (gain général, compresseur, réverbération), nouveaux sons `select`, `bonus`, `win`, pulsation `ambiance`. `tests/regie-grille.js` vérifie les sons appelés. Version `2026-11-28o`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.
