@@ -34,6 +34,7 @@ Si tu n'as pas le temps de tout faire : ces 6 points disent déjà l'essentiel.
 | A1.5 | « Écran XXXX · relié ✓ » sur le téléphone ; « Régie connectée » sur la TV. Temps de connexion : … s | | |
 | A1.6 | Bascule « Lancement : Funky / Sérieux » visible sur l'accueil, réglable à la télécommande et sur le téléphone (story 5.1 : plus d'écran de lancement séparé) | ❌ 28/11 (`2026-11-28b`) | Télécommande pénible ; le choix n'apparaissait qu'une fois par onglet. Story 5.1 : bascule toujours visible ; à retester. |
 | A1.7 | Mode funky : l'intro se joue, avec le son, sans saccade | ❌ 28/11 (`2026-11-28b`, TV) | Intro saccadée sur la TV Samsung. Depuis la story 2.8, le lancement se choisit aussi sur le téléphone : préférer le mode sérieux sur la TV. |
+| A1.8 | Son sur la TV (story 2.9) : en funky, « Appuyez sur OK pour le son » en haut à gauche de la TV et alerte sur le téléphone ; un OK sur la télécommande → carillon, le bandeau et l'alerte disparaissent ; les sons du duel s'entendent ensuite. Si l'intro démarre muette : un OK lance la musique sans passer l'intro | | |
 
 ### A2. Préparation
 | # | Vérification | Résultat | Remarques |

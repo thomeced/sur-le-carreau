@@ -186,12 +186,14 @@ function gridState(){
 }
 const persoList=()=>Object.keys(DATA).filter(k=>DATA[k].perso).map(k=>[k,DATA[k].label,DATA[k].type,DATA[k].items.length]);
 let GSK='',GST=0;
+document.addEventListener('slc:son',()=>gsSend(true));
 function gsSend(force){
   if(isArb||!LINK)return;
   const d={phase:gphase(),code:LCODE,info:ginfo(),win:/Windows/.test(navigator.userAgent),perso:persoList(),
     duel:!!(S&&!S.over&&!$('game').hidden),wait:!!(S&&S.oral&&S.link&&!S.started&&!S.counting&&!S.over&&!$('game').hidden),
     grid:gridState(),back:!!(S&&S.pid&&!S.started&&!S.counting&&!S.over&&!$('game').hidden),again:!!(S&&S.pid&&S.over&&!$('end').hidden&&S.winP!=null),
-    mode:lmode()};
+    mode:lmode(),
+    son:window.SLC_SND?{on:SLC_SND.enabled(),ok:SLC_SND.unlocked()}:null}; // son bloqué sur l'écran du jeu : la régie le signale (story 2.9)
   const k=JSON.stringify(d);
   if(!force&&k===GSK&&Date.now()-GST<3000)return;
   GSK=k;GST=Date.now();LINK.send('gs',d);
