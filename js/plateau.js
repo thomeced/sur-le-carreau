@@ -243,6 +243,9 @@ function gridRender(){
   $('gtitle').textContent=G.over?G.players[G.ch].name+' remporte la partie !':G.draw?(G.drawOpen?'Tirage au sort : qui commence ?':'Retour sur le sol…'):G.players[G.ch].name+' choisit son adversaire';
   $('ghint').textContent=G.over?'Toutes les cases lui appartiennent.':G.draw?(G.drawOpen?'Tirage au sort du premier attaquant parmi tous les candidats.':'Tirage au sort parmi les candidats '+(G.drawFresh?'qui n’ont pas encore joué.':'en lice.')):'Territoire de '+G.players[G.ch].name+' : '+(G.players[G.ch].gold?'jaune (case d’or)':'violet')+'. Adversaires possibles : bleu clair.'+G.players.filter((q,i)=>q.alive&&q.gold&&i!==G.ch).map(q=>' En jaune : '+q.name+' (case d’or).').join('');
   if(G.sel==null)G.use.clear();else for(const q of G.use)if(q!==G.ch&&q!==G.sel)G.use.delete(q);
+  // Sons (sons.js) : adversaire choisi, case d'or mise en jeu (+5 s), quel que soit l'endroit du choix (écran ou régie).
+  if(G.sel!=null&&G.sel!==G.sndSel&&!G.draw&&!G.over)snd('select');G.sndSel=G.sel;
+  if(G.use.size>(G.sndUse||0))snd('bonus');G.sndUse=G.use.size;
   $('gnote').textContent=G.over?'':G.note;
   if(gAnimT){cancelAnimationFrame(gAnimT);gAnimT=null}
   const A=G.anim;G.anim=null;
@@ -306,6 +309,7 @@ function gridAfterDuel(){
   aideVictoire(w);
   show('grid');gridRender();
   if(earn){const g0=G;setTimeout(()=>{if(G===g0)snd('gold')},900)}
+  if(G.over){const g0=G;setTimeout(()=>{if(G===g0)snd('win')},2400)} // partie gagnée, après la vague de capture
 }
 $('wback').onclick=()=>{
   if(!S||!S.pid||S.started||S.counting)return;

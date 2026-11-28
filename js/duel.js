@@ -94,8 +94,11 @@ function push(){
   S.link.send('st',d);
 }
 const snd=(n,a)=>{try{window.SLC_SND&&SLC_SND.play(n,a)}catch(e){}};
+// Pulsation discrète pendant le duel (sons.js) : elle s'arrête d'elle-même dès que le duel n'est plus en cours.
+const ambDuel=()=>{try{window.SLC_SND&&SLC_SND.ambiance&&SLC_SND.ambiance(()=>!!(S&&S.started&&!S.over&&!$('game').hidden))}catch(e){}};
 function finish(){
   snd('end');S.over=true;clearInterval(S.h);clearInterval(S.cd);
+  if(!S.pid){const s0=S;setTimeout(()=>{if(S===s0)snd('win')},1300)} // duel simple : ce duel est toute la partie
   const w=S.turn^1;
   // « NOM » puis, à la ligne, « remporte le duel ! » (Ced, 28/11 : le point d'exclamation ne doit pas rester seul).
   const W=$('win');W.textContent='';const wn=document.createElement('span');wn.textContent=S.names[w];const wl=document.createElement('span');wl.className='wl';wl.textContent='remporte le duel !';W.append(wn,' ',wl);S.band=null;
@@ -121,7 +124,7 @@ function launch(){
   if(!S||S.started||S.counting||S.over)return;
   S.counting=true;S.count=3;$('go').disabled=true;$('wait').hidden=true;
   const step=()=>{
-    snd('beep');$('card').className='';$('card').textContent='';$('who').textContent='Départ dans '+S.count+'…';
+    snd('beep',S.count);$('card').className='';$('card').textContent='';$('who').textContent='Départ dans '+S.count+'…';
     $('dcdw').textContent=S.names[S.turn]+' commence';
     const n=$('dcdn');n.textContent=S.count;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop'); // le chiffre arrive en grossissant
     render();push();
@@ -129,7 +132,7 @@ function launch(){
   step();
   S.cd=setInterval(()=>{S.count--;if(S.count>0)return step();clearInterval(S.cd);S.counting=false;S.count=0;begin()},1000);
 }
-function begin(){snd('go');S.started=true;dphase();showCard();S.last=performance.now();S.h=setInterval(tick,100);$('wait').hidden=true;push();$('ans').focus()}
+function begin(){snd('go');S.started=true;ambDuel();dphase();showCard();S.last=performance.now();S.h=setInterval(tick,100);$('wait').hidden=true;push();$('ans').focus()}
 function good(){const r=repTxt(S.cur);snd('good');S.sc[S.turn]++;S.joues++;S.turn^=1;card();flash('ok','Bonne réponse');bandSet('good','Bonne réponse',r,1400);render();push()}
 function skip(){
   if(!S.started||S.lock||S.over)return;
