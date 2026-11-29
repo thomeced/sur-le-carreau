@@ -5,7 +5,7 @@
    « slc-arb-code » et adresse #arbitre=CODE) : après une mise en veille ou un rechargement, la régie se reconnecte seule. */
 let ATK='',R,L,cool=false,AFACE='',AIMG={k:null,src:null},GSAT=0,RCODE='',CFGW=null,CFGT=0,PSK='',RWIN=null;
 function arbRender(){
-  if(!R){$('ast').textContent='En attente du duel…';$('bok').disabled=$('bpass').disabled=true;return}
+  if(!R){$('ast').textContent='En attente du duel…';$('bok').disabled=$('bpass').disabled=true;if(typeof animRender==='function')animRender();return}
   $('ast').textContent='';
   const t=R.t.slice();if(R.started&&!R.over)t[R.turn]-=performance.now()-R.at;
   for(let i=0;i<2;i++){const s=$('a'+i);s.querySelector('.nm').textContent=R.names[i];s.querySelector('.tm').textContent=Math.ceil(Math.max(0,t[i])/1000);s.classList.toggle('on',R.turn===i&&!R.over);s.classList.toggle('low',t[i]<=5000)}
@@ -28,6 +28,7 @@ function arbRender(){
   if(fk!==AFACE){AFACE=fk;if(R.started)paintCard($('acard'),R.type||'emoji',R.disp!=null?R.disp:R.card[0],AIMG.k===R.card[0]?AIMG.src:null);else{$('acard').className='';$('acard').textContent=R.count||'?'}}
   $('aans').textContent=R.over?'Duel terminé':R.count?'Départ dans '+R.count+'…':!R.started?'Le duel n’a pas encore démarré':'À '+R.names[R.turn]+' (niveau '+R.lvl+') · réponse : '+R.card[1].split('|').join(' / ');
   $('bok').disabled=$('bpass').disabled=!R.started||R.over||R.lock||cool;
+  if(typeof animRender==='function')animRender(); // aide à l'animation (js/animation.js, story 1.5)
 }
 function arbConsigne(grand){
   const ic=R.icone||'🖼️',nom=R.tnom||'Images',k=grand+'|'+ic+'|'+nom+'|'+R.consigne;
@@ -72,6 +73,7 @@ function arbView(){
     $('rback').hidden=!GS.back;$('ragain').hidden=!GS.again;
   }
   gridView(v==='play'&&!GS.duel&&GS.grid);
+  if(typeof animRender==='function')animRender();
 }
 /* Choix en grille (story 2.8) : la régie choisit l'adversaire, la case d'or, lance le duel ou retourne sur le sol.
    L'écran du jeu applique (gridCmd) et renvoie son état ; on ne reconstruit que si l'état a changé (focus gardé). */

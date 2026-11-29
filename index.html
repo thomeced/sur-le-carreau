@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sur le carreau</title>
 <!-- Version des fichiers (cache de la TV) : définie ici seulement, recopiée partout par python3 tools/version.py. -->
-<meta name="slc-version" content="2026-11-28p">
+<meta name="slc-version" content="2026-11-29a">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2026-11-28p">
-<script src="intro.js?v=2026-11-28p"></script>
-<script src="sons.js?v=2026-11-28p"></script>
-<script src="qrcode.js?v=2026-11-28p"></script>
+<link rel="stylesheet" href="style.css?v=2026-11-29a">
+<script src="intro.js?v=2026-11-29a"></script>
+<script src="sons.js?v=2026-11-29a"></script>
+<script src="qrcode.js?v=2026-11-29a"></script>
 </head>
 <body>
 <main>
@@ -45,7 +45,7 @@
     <div class="seg hmode" role="group" aria-labelledby="hmodet"><span class="segl" id="hmodet">Lancement</span><button type="button" data-lm="funky" aria-pressed="true">Funky</button><button type="button" data-lm="serieux" aria-pressed="false">Sérieux</button></div>
     <p class="hlinks"><button type="button" class="lnk" id="hlocal">Configurer sur cet écran</button><a href="editeur.html" id="hedit">Créer mes catégories</a><a href="#arbitre">Ouvrir la régie ici</a></p>
   </div>
-  <p id="hver" class="hver">Version 2026-11-28p</p>
+  <p id="hver" class="hver">Version 2026-11-29a</p>
 </section>
 
 <section id="setup" hidden>
@@ -173,8 +173,9 @@
     <img class="rlogo" src="assets/intro/logo.webp" alt="" width="1000" height="400">
     <p id="rscreen" class="rpill"></p>
     <button type="button" id="rhelp" class="rhelp" aria-label="Aide : guide de l’arbitre" aria-haspopup="dialog">?</button>
-    <button type="button" id="rmenu" class="rmenu" aria-label="Menu : arrêter la partie, changer d’écran" aria-haspopup="true" aria-expanded="false" aria-controls="rmenup" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
+    <button type="button" id="rmenu" class="rmenu" aria-label="Menu : script de l’animateur, arrêter la partie, changer d’écran" aria-haspopup="true" aria-expanded="false" aria-controls="rmenup" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
     <div id="rmenup" class="rmenup" hidden>
+      <button type="button" class="alt" id="rscr" aria-haspopup="dialog">Script de l’animateur</button>
       <button type="button" class="alt" id="rquit" hidden>Arrêter la partie</button>
       <button type="button" class="alt" id="rchange">Changer d’écran</button>
     </div>
@@ -246,23 +247,41 @@
     </div>
     <p id="alk" class="plnk" role="status"></p>
   </div>
+  <!-- Aide à l'animation (story 1.5, js/animation.js) : 2 répliques d'animateur selon l'étape, masquées pendant le duel. -->
+  <section id="ranim" class="ranim" aria-labelledby="ranimt" hidden>
+    <div class="ranhd">
+      <h2 id="ranimt"><span aria-hidden="true">🎤 </span>À dire</h2>
+      <button type="button" class="alt" id="ranext">↻ Autre idée</button>
+      <button type="button" class="alt" id="ranhide" aria-expanded="true" aria-controls="ranbody">Masquer</button>
+    </div>
+    <div id="ranbody">
+      <ul id="ranl" class="ranl"></ul>
+      <button type="button" class="lnk" id="ranfull" aria-haspopup="dialog">Tout le script</button>
+    </div>
+  </section>
+  <!-- Script complet de l'animateur (js/animation.js) : par-dessus la régie, qui continue de tourner dessous. -->
+  <div id="rscript" class="rscript" role="dialog" aria-modal="true" aria-labelledby="rsct" hidden>
+    <div class="rschd"><h2 id="rsct" tabindex="-1">Script de l’animateur</h2><button type="button" class="alt" id="rscclose">Fermer</button></div>
+    <div id="rscbody" class="rscbody"></div>
+  </div>
 </section>
 
 </main>
 
-<script src="categories.js?v=2026-11-28p"></script>
-<script src="photos.js?v=2026-11-28p"></script>
-<script src="perso.js?v=2026-11-28p"></script>
-<script src="js/base.js?v=2026-11-28p"></script>
-<script src="js/liaison.js?v=2026-11-28p"></script>
-<script src="js/duel.js?v=2026-11-28p"></script>
-<script src="js/accueil.js?v=2026-11-28p"></script>
-<script src="js/grille.js?v=2026-11-28p"></script>
-<script src="js/choix-categories.js?v=2026-11-28p"></script>
-<script src="js/plateau.js?v=2026-11-28p"></script>
-<script src="js/plateau-lite.js?v=2026-11-28p"></script>
-<script src="js/regie.js?v=2026-11-28p"></script>
-<script src="js/aide.js?v=2026-11-28p"></script>
-<script src="js/main.js?v=2026-11-28p"></script>
+<script src="categories.js?v=2026-11-29a"></script>
+<script src="photos.js?v=2026-11-29a"></script>
+<script src="perso.js?v=2026-11-29a"></script>
+<script src="js/base.js?v=2026-11-29a"></script>
+<script src="js/liaison.js?v=2026-11-29a"></script>
+<script src="js/duel.js?v=2026-11-29a"></script>
+<script src="js/accueil.js?v=2026-11-29a"></script>
+<script src="js/grille.js?v=2026-11-29a"></script>
+<script src="js/choix-categories.js?v=2026-11-29a"></script>
+<script src="js/plateau.js?v=2026-11-29a"></script>
+<script src="js/plateau-lite.js?v=2026-11-29a"></script>
+<script src="js/regie.js?v=2026-11-29a"></script>
+<script src="js/aide.js?v=2026-11-29a"></script>
+<script src="js/animation.js?v=2026-11-29a"></script>
+<script src="js/main.js?v=2026-11-29a"></script>
 </body>
 </html>
