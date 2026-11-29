@@ -147,7 +147,9 @@ D'après la photo de l'émission fournie par Ced : plus de barre en haut ; grand
 ### 5.8 Intro « Allumage » (story 5.6, validée par Ced le 28/11 sur https://claude.ai/artifact/883S74X4pdbZFCgvJGbKoA)
 - 20 s, générique allongé (une mesure rejouée, écho après le coup final).
 - Plateau dans le noir, candidats en silhouette, chacun sur son carreau, cadre serré (candidats jusqu'au bord du cadre).
-- Première mesure : les rangs s'allument un à un sur les demi-temps (personne, carreau, projecteur).
-- La caméra traverse l'allée et arrive sur l'animateur au moment où il s'allume (10 s), cadré à la taille.
-- Elle le contourne par sa gauche ; il s'éteint et disparaît ; lumières baissées pendant la pause musicale.
-- Coup final (16 s) : le logo s'allume au centre de l'écran du plateau, puis carreaux, projecteurs et logo battent en rythme.
+- **Version « Traversée »** (story 5.7, validée par Ced le 29/11 sur https://claude.ai/artifact/LgmWW6rNztagcA4no6eygg) : tout est calé sur les coups qu'on entend dans le générique, et l'image suit la musique.
+- Coup d'entrée (1,56 s) : le bord doré du sol et le 1er rang s'allument ; les autres rangs sur les coups de 2, 3, 4, 5 s et la relance de 5,43 s (personne, carreau, projecteur).
+- La caméra traverse l'allée ; l'animateur s'allume à 9,06 s (main au menton), puis change de pose sur les coups : bras ouvert (10,05 s), il pointe le public (10,81 s), il présente l'écran (11,81 s). Arrêt sur lui, cadré à la taille, jusqu'à 12,1 s.
+- De 12,1 à 15,9 s, un seul mouvement lent à hauteur de visage : la caméra passe à côté de lui, sans le traverser (il sort du cadre par le côté vers 13,7 s), et arrive face à l'écran du plateau. Les projecteurs claquent sur les accents (10,8 et 11,8 s) et montent avec le roulement (13 s) ; pénombre pendant la pause (14 à 15,5 s).
+- Le logo apparaît en fondu à partir de 14,5 s, s'allume en plein sur le coup final (16,06 s), puis carreaux, projecteurs et logo rebondissent avec les échos, toutes les demi-secondes, de plus en plus faiblement.
+- Décor et sol toujours opaques : la pénombre vient d'un voile noir posé dessus, jamais de la transparence (on ne voit plus le ciel au travers).
