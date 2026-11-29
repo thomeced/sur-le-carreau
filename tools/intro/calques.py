@@ -5,13 +5,17 @@ Lancer depuis la racine du dépôt :   python3 tools/intro/calques.py
 Prérequis : Python 3 avec Pillow et NumPy ; ffmpeg pour le générique.
 
 Sources (tools/intro/sources/, visuels générés par IA et générique fournis par Ced) :
-  cand-01.webp … cand-12.webp, host.webp, decor.webp (1280×720), generique-15s.mp3 (« The Grand Reveal », 15 s).
+  cand-01.webp … cand-12.webp, decor.webp (1280×720), generique-15s.mp3 (« The Grand Reveal », 15 s) ;
+  host-1.webp … host-4.webp : les 4 poses de l'animateur (1 main au menton, 2 bras ouvert, 3 présente l'écran,
+  4 pointe le public ; story 5.7), déjà alignées : même toile (1052×1400), de la tête aux pieds, milieu des pieds
+  au centre, pour qu'il ne bouge pas d'une pose à l'autre (images fournies par Ced, recadrées une fois pour toutes).
 Produit dans assets/intro/ (le logo, logo.webp, n'est pas touché) :
   - <nom>.webp       personne étalonnée « plateau » : teinte bleue, pieds dans l'ombre, liseré de contre-jour ;
   - <nom>-nuit.webp  silhouette éteinte (presque noire) avec le liseré, avant l'allumage ;
   - <nom>-ref.webp   reflet au sol : moitié basse retournée, fondue et floutée ;
   - decor.webp       plateau coupé au pied du mur (1280×512 : le sol peint disparaît, l'intro dessine le sien),
-                     écran central vidé de son logo peint (le logo s'y allume au coup final) ;
+                     écran central vidé de son logo peint (le logo s'y allume au coup final), et opaque (la source est
+                     semi-transparente presque partout : on l'aplatit sur la nuit du plateau, story 5.7) ;
   - generique.mp3    générique allongé à 20 s : la mesure de 2,06 à 6,06 s est jouée deux fois (le morceau bat à un temps
                      par seconde), puis écho rythmé d'une demi-seconde après le coup final (16,06 s), fondu jusqu'à 20,5 s.
 Tout est fait ici, à l'avance : rien de tout cela ne coûte à la TV pendant l'intro.
@@ -76,7 +80,10 @@ def decor():
     fond = np.clip(fond + grille[..., None] * np.array([.3, .5, 1]), 0, 255)
     m = np.clip(np.minimum.reduce([xx, W - 1 - xx, yy, H - 1 - yy]).astype(np.float32) / 10, 0, 1)[..., None]
     a[y0:y1, x0:x1, :3] = a[y0:y1, x0:x1, :3] * (1 - m) + fond * m
-    Image.fromarray(a.astype(np.uint8), 'RGBA').crop((0, 0, 1280, 512)).save(os.path.join(OUT, 'decor.webp'), quality=82)
+    im = Image.fromarray(a.astype(np.uint8), 'RGBA').crop((0, 0, 1280, 512))
+    fond = Image.new('RGBA', im.size, (3, 4, 14, 255))                            # nuit du plateau, opaque
+    fond.alpha_composite(im)
+    fond.convert('RGB').save(os.path.join(OUT, 'decor.webp'), quality=82)
 
 
 def generique():
@@ -93,7 +100,8 @@ def generique():
 if __name__ == '__main__':
     for k in range(1, 13):
         personne('cand-%02d' % k)
-    personne('host', 5)
+    for k in range(1, 5):
+        personne('host-%d' % k, 5)
     decor()
     generique()
     print('Calques et générique écrits dans', OUT)

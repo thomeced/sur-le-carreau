@@ -1,4 +1,4 @@
-/* Intro « Sur le carreau », version « Allumage » (story 5.6) : le plateau s'allume au rythme du générique.
+/* Intro « Sur le carreau », version « Allumage » (stories 5.6 et 5.7) : le plateau s'allume au rythme du générique.
    Fichier indépendant du jeu : tout est préfixé .slci et ne touche pas aux styles existants.
    La scène est calculée par intro.js (projection en perspective, une image par calque) ; ici, seulement l'habillage. */
 .slci{position:fixed;inset:0;z-index:1000;overflow:hidden;background:#03040E;color:#F4F6FF}
@@ -14,6 +14,8 @@
 .slci-o{position:absolute;left:0;top:0;width:100px;height:auto;transform-origin:0 0;will-change:transform,opacity;opacity:0;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .slci-logo{filter:drop-shadow(0 0 10px rgba(255,200,80,.55))}
 html.lite .slci-logo{filter:none}
+/* Voile de pénombre (story 5.7) : le décor et le sol restent opaques, c'est ce voile qui les assombrit. */
+.slci-voile{position:absolute;left:-50%;top:-50%;width:200%;height:200%;background:#03040E;opacity:0;pointer-events:none}
 /* Ombre de contact et éclair du logo : disques flous, mis à l'échelle par transform. */
 .slci-sh,.slci-flash{position:absolute;left:0;top:0;width:100px;height:100px;transform-origin:0 0;border-radius:50%;opacity:0;pointer-events:none}
 .slci-sh{background:radial-gradient(closest-side,rgba(0,2,20,.7),rgba(0,2,20,.35) 55%,transparent)}

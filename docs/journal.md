@@ -352,5 +352,11 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Encadré « 🎤 À dire » en bas de la régie : 2 répliques selon l'étape (préparation, choix de l'adversaire, case d'or, dernier duel, adversaire choisi, avant le départ avec une phrase par type, fin du duel, tirage, fin de partie), avec les vrais prénoms ; masqué pendant le duel ; « Autre idée », « Masquer » (retenu). Script complet par « Tout le script » et le menu « ⋯ ».
 - Nouveau test `tests/animation.js`. `tests/intro.js` échoue parfois, aussi sur `main` (battement du logo mesuré en temps réel). Version `2026-11-29a`.
 
+## Intro « Traversée » (story 5.7, 29 novembre 2026)
+- Constat de Ced : l'intro n'était pas synchro avec la musique, alors que le banc d'essai l'était. Cause : dans le jeu, l'image suivait l'horloge du navigateur et la musique démarrait de son côté, en retard. Correctif : l'image suit la musique (attente de 0,6 s au plus au départ ; gros écart : la musique est recalée sur l'image, avec 2 essais au plus si le serveur ne permet pas d'y avancer).
+- Coups du générique repérés par analyse du fichier ; nouveau banc d'essai (https://claude.ai/artifact/LgmWW6rNztagcA4no6eygg) : versions Jeu actuel, Recalé, Un par un, Grand coup, puis trois variantes de Recalé ; choix de Ced : « Traversée », ajustée trois fois (animateur allumé à 9 s, caméra qui passe à côté de son visage d'un seul mouvement, décor jamais transparent).
+- Animateur en 4 poses (images fournies par Ced, alignées sur les pieds). Décor source semi-transparent presque partout : aplati sur la nuit du plateau ; pénombre par un voile noir.
+- `tests/intro.js` refait (il n'est plus instable). Version `2026-11-29b`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.
