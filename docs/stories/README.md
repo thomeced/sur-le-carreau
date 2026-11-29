@@ -21,6 +21,7 @@ Statuts : Brouillon · Prête · En cours · En revue · Terminée · Reportée
 | [1.2](1.2-bandeau-aide.md) | Bandeau d'aide sur le plateau | EF5 | 1.1 | Terminée |
 | [1.3](1.3-guide-arbitre.md) | Guide de l'arbitre et bouton « ? » | EF3, EF4 | 1.1 | Terminée |
 | [1.4](1.4-consigne-annoncer.md) | Consigne à annoncer mise en avant | EF6 | 0.2 | Terminée |
+| [1.5](1.5-aide-animation.md) | Aide à l'animation dans la régie (répliques selon l'étape, script complet) | — | 5.4 | En revue |
 
 ## E2 TV et identité
 | Story | Titre | Exigences | Statut |

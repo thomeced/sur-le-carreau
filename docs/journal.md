@@ -347,5 +347,10 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Banc d'écoute publié (https://claude.ai/artifact/3ayfd3kxBHusSkLGkTQm5c) : chaque moment du jeu en trois pistes (Actuel, Plateau, Néon). Ced a retenu Plateau partout, sauf compte à rebours et bonne réponse en Néon ; pas de son « duel gagné » ; pulsation pendant le duel, plus basse.
 - `sons.js` réécrit (gain général, compresseur, réverbération), nouveaux sons `select`, `bonus`, `win`, pulsation `ambiance`. `tests/regie-grille.js` vérifie les sons appelés. Version `2026-11-28o`.
 
+## Aide à l'animation dans la régie (story 1.5, 29 novembre 2026)
+- Source : le doc « Sur le carreau : script de l'animateur » (https://claude.ai/artifact/C5Zjx62XHhrBfyXF386mB7), écrit avec Ced le 27/11.
+- Encadré « 🎤 À dire » en bas de la régie : 2 répliques selon l'étape (préparation, choix de l'adversaire, case d'or, dernier duel, adversaire choisi, avant le départ avec une phrase par type, fin du duel, tirage, fin de partie), avec les vrais prénoms ; masqué pendant le duel ; « Autre idée », « Masquer » (retenu). Script complet par « Tout le script » et le menu « ⋯ ».
+- Nouveau test `tests/animation.js`. `tests/intro.js` échoue parfois, aussi sur `main` (battement du logo mesuré en temps réel). Version `2026-11-29a`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.
