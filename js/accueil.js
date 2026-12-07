@@ -146,7 +146,11 @@ function gphase(){
 }
 function ginfo(){
   if(G&&!$('grid').hidden)return $('gtitle').textContent;
-  if(!$('end').hidden)return $('win').textContent;
+  if(!$('end').hidden){
+    // Retour automatique au plateau (story 7.2) : la régie affiche le compte à rebours.
+    const k=S&&S.retourAt&&!S.retourFait?Math.max(1,Math.ceil((S.retourAt-Date.now())/1000)):0;
+    return $('win').textContent+(k?' Retour au plateau dans '+k+' s.':'');
+  }
   if(S&&!$('game').hidden)return S.names[0]+' contre '+S.names[1]+' · '+S.cat;
   return'';
 }
@@ -154,7 +158,7 @@ function ginfo(){
    Mêmes conditions que les boutons de l'écran, qui restent utilisables. */
 function gridCmd(d){
   if(!G||G.over)return;
-  const onGrid=!$('grid').hidden&&!G.draw&&G.lit===true,p=+d.p;
+  const onGrid=!$('grid').hidden&&!G.draw&&G.lit===true&&!G.hold,p=+d.p;
   if(d.c==='tirage'){if(!$('grid').hidden)gdrawOpen();return} // « Lancer le tirage » (story 7.1) : refusé pendant l'allumage, un tirage ou après
   if(d.c==='sel'&&onGrid&&gfoes().includes(p)){G.sel=p;gridRender()}
   else if(d.c==='unsel'&&onGrid&&G.sel!=null){G.sel=null;gridRender()}
@@ -195,7 +199,7 @@ function gsSend(force){
   if(isArb||!LINK)return;
   const d={phase:gphase(),code:LCODE,info:ginfo(),win:/Windows/.test(navigator.userAgent),perso:persoList(),
     duel:!!(S&&!S.over&&!$('game').hidden),wait:!!(S&&S.oral&&S.link&&!S.started&&!S.counting&&!S.over&&!$('game').hidden),
-    grid:gridState(),back:!!(S&&S.pid&&!S.started&&!S.counting&&!S.over&&!$('game').hidden),again:!!(S&&S.pid&&S.over&&!$('end').hidden&&S.winP!=null),
+    grid:gridState(),back:!!(S&&S.pid&&!S.started&&!S.counting&&!S.over&&!$('game').hidden),again:!!(S&&S.pid&&S.over&&!$('end').hidden&&S.winP!=null&&!S.retourFait),
     mode:lmode(),
     son:window.SLC_SND?{on:SLC_SND.enabled(),ok:SLC_SND.unlocked()}:null}; // son bloqué sur l'écran du jeu : la régie le signale (story 2.9)
   const k=JSON.stringify(d);
@@ -205,7 +209,8 @@ function gsSend(force){
 // Retour à l'attente de la configuration par le téléphone (nouvelle partie, partie arrêtée).
 function toPrep(){
   if(isArb)return;
-  if(S){clearInterval(S.h);clearInterval(S.cd);if(!S.over){S.over=true;push()}}
+  if(S){clearInterval(S.h);clearInterval(S.cd);clearTimeout(S.retourT);if(!S.over){S.over=true;push()}}
+  gretourStop();
   if(G){clearTimeout(G.drawT);G.draw=false}
   gallumageStop();
   if(gAnimT){cancelAnimationFrame(gAnimT);gAnimT=null}
@@ -216,6 +221,8 @@ function toPrep(){
 }
 function backToStart(){
   if(ORIGIN!=='screen')return toPrep();
+  if(S)clearTimeout(S.retourT);
+  gretourStop();if(G)G.hold=false;
   if(G){clearTimeout(G.drawT);G.draw=false}
   gallumageStop();if(G&&G.lit===false)G.lit='attente'; // allumage interrompu : ses minuteries ne reprennent pas
   show('setup');gsSend(true);

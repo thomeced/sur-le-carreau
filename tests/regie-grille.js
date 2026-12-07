@@ -98,9 +98,17 @@ lancer('regie-grille',async env=>{
     await jeu.waitForFunction(()=>parseInt(document.getElementById('sc0').textContent)+parseInt(document.getElementById('sc1').textContent)===1);
     await avancerJusqua(jeu,jeu,()=>!document.getElementById('end').hidden,{pas:2000,quoi:'fin du duel'});
     duels++;
-    await regie.waitForSelector('#ragain:not([hidden])');
-    await regie.click('#ragain');
-    await jeu.waitForSelector('#grid:not([hidden])');
+    // Retour au plateau (story 7.2) : la régie affiche le compte à rebours et garde « Retour à la grille ».
+    await regie.waitForFunction(()=>/Retour au plateau dans \d s/.test(document.getElementById('rinfo').textContent));
+    if(duels===1){
+      // 1er duel : « Retour à la grille » plus tôt, envoyé deux fois (double appui) : un seul retour.
+      await regie.waitForSelector('#ragain:not([hidden])');
+      await regie.evaluate(()=>{cmd('grille');cmd('grille')});
+      await jeu.waitForSelector('#grid:not([hidden])');
+      await regie.waitForSelector('#ragain',{state:'hidden'});
+    }
+    // Ensuite (et pour les duels suivants, sans rien toucher) : plongée, dézoom, vague.
+    await avancerJusqua(jeu,jeu,()=>!document.getElementById('grid').hidden&&document.getElementById('game').hidden&&!G.hold,{pas:500,max:8000,quoi:'retour au plateau'});
   }
   attendu(duels===3,'Une grille 2×2 doit se jouer en 3 duels, joués : '+duels);
   attendu(solFait&&changeFait,'« Retourner sur le sol » ou « Changer d’adversaire » pas essayé');
@@ -111,6 +119,7 @@ lancer('regie-grille',async env=>{
   const L=await jeu.evaluate(()=>SNDLOG),nb=k=>L.filter(x=>x===k).length;
   for(const k of ['beep3','beep2','beep1','go','good','end','capture','select','tick','impact','win'])attendu(nb(k)>0,'Son « '+k+' » jamais joué : '+L.join(' '));
   attendu(nb('ambiance')===3,'Pulsation pas lancée à chacun des 3 duels : '+nb('ambiance'));
+  attendu(nb('capture')===3,'Une vague par duel attendue (jamais deux retours) : '+nb('capture'));
   attendu(nb('win')===1,'« Partie gagnée » joué '+nb('win')+' fois');
   attendu(nb('select')>=4,'« Adversaire choisi » attendu à chaque choix (3 duels + 1 changement) : '+nb('select'));
   console.log('Partie 2×2 jouée depuis la régie : '+duels+' duels, '+(await jeu.textContent('#gtitle')).trim());

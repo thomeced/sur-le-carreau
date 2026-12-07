@@ -132,7 +132,8 @@ lancer('lite',async env=>{
     window.__vague.pendant=V0.zones.map(z=>z.getAttribute('fill'));
     window.__vague.dessin=V0.gan.childNodes.length+(document.getElementById('gcap')?1:0);
     return r}});
-  await regie.waitForSelector('#ragain:not([hidden])');await regie.click('#ragain');
+  // Retour automatique au plateau après 4 s (story 7.2), puis plongée et dézoom (1,75 s) avant la vague.
+  for(let k=0;k<30&&!(await jeu.evaluate(()=>!!window.__vague));k++){await jeu.clock.runFor(250);await pause(20)}
   await jeu.waitForSelector('#grid:not([hidden])');
   const v=await jeu.evaluate(()=>window.__vague);
   attendu(v&&v.cases.length>0,'La vague allégée n’a pas été jouée');

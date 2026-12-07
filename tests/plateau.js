@@ -133,13 +133,19 @@ lancer('plateau',async env=>{
   await jeu.click('#gdet');
   attendu(await jeu.isHidden('#gdetails'),'« Détails » ne se ferme pas');
 
-  etape('vague de capture ralentie');
+  etape('retour au plateau (story 7.2) puis vague de capture ralentie');
   await jeu.clock.pauseAt(await jeu.evaluate(()=>Date.now()+500));
   await jeu.evaluate(()=>{S={winP:G.ch,loseP:G.sel,goldUse:[]};gridAfterDuel()});
+  await jeu.clock.runFor(300);await pause(50);
+  const z=await jeu.evaluate(()=>({hold:G.hold,vague:!!gAnimT,t:document.getElementById('gboard').style.transform,o:document.getElementById('gboard').style.transformOrigin}));
+  attendu(z.hold&&!z.vague&&z.t==='scale(2.2)'&&/px .*px/.test(z.o),'Plateau zoomé ×2,2 sur le bord du duel, vague pas encore partie : '+JSON.stringify(z));
+  await jeu.clock.runFor(1500);await pause(50); // 1,8 s : dézoom fini (0,45 + 1,3 s), la vague part
+  const dz=await jeu.evaluate(()=>({hold:G.hold,vague:!!gAnimT,t:document.getElementById('gboard').style.transform}));
+  attendu(!dz.hold&&dz.vague&&dz.t==='','Dézoom fini, vague en cours à 1,8 s : '+JSON.stringify(dz));
   await jeu.clock.runFor(1500);await pause(50);
-  attendu(await jeu.evaluate(()=>!!gAnimT),'Vague déjà finie à 1,5 s');
+  attendu(await jeu.evaluate(()=>!!gAnimT),'Vague déjà finie 1,5 s après son départ');
   await jeu.clock.runFor(2000);await pause(50);
-  attendu(await jeu.evaluate(()=>!gAnimT),'Vague pas finie à 3,5 s');
+  attendu(await jeu.evaluate(()=>!gAnimT),'Vague pas finie 3,5 s après son départ');
   await jeu.clock.resume();
 
   etape('1440×900');
