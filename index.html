@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sur le carreau</title>
 <!-- Version des fichiers (cache de la TV) : définie ici seulement, recopiée partout par python3 tools/version.py. -->
-<meta name="slc-version" content="2026-12-07c">
+<meta name="slc-version" content="2026-12-07d">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2026-12-07c">
-<script src="intro.js?v=2026-12-07c"></script>
-<script src="sons.js?v=2026-12-07c"></script>
-<script src="qrcode.js?v=2026-12-07c"></script>
+<link rel="stylesheet" href="style.css?v=2026-12-07d">
+<script src="intro.js?v=2026-12-07d"></script>
+<script src="sons.js?v=2026-12-07d"></script>
+<script src="qrcode.js?v=2026-12-07d"></script>
 </head>
 <body>
 <main>
@@ -22,6 +22,7 @@
     <div class="hside">
       <h2 id="hh2">Scannez avec votre téléphone pour prendre la main</h2>
       <p class="hcodel"><span>Code</span> <span id="hcode" class="bigcode" aria-label="Code de l’écran"></span></p>
+      <p class="hwifi">📶 Téléphone et écran sur le même wifi</p>
       <p id="hst" class="hpill" role="status" aria-live="polite"></p>
       <p id="hhow" class="sr"></p>
       <p id="hlnk" class="plnk"></p>
@@ -45,7 +46,7 @@
     <div class="seg hmode" role="group" aria-labelledby="hmodet"><span class="segl" id="hmodet">Lancement</span><button type="button" data-lm="funky" aria-pressed="true">Funky</button><button type="button" data-lm="serieux" aria-pressed="false">Sérieux</button></div>
     <p class="hlinks"><button type="button" class="lnk" id="hlocal">Configurer sur cet écran</button><a href="editeur.html" id="hedit">Créer mes catégories</a><a href="#arbitre">Ouvrir la régie ici</a></p>
   </div>
-  <p id="hver" class="hver">Version 2026-12-07c</p>
+  <p id="hver" class="hver">Version 2026-12-07d</p>
 </section>
 
 <section id="setup" hidden>
@@ -194,6 +195,7 @@
     </div>
   </div>
   <h1 class="sr">Régie</h1>
+  <div id="rwifi" class="rwifi" role="alert" hidden><p id="rwifit"></p><button type="button" id="rwifib" class="big">Réessayer</button></div>
   <p id="rsnd" class="rsnd" role="status" hidden>🔇 La TV n’a pas encore le droit de jouer le son : appuyez une fois sur <b>OK</b> de la télécommande de la TV.</p>
   <ol class="steps rbar" id="rsteps" aria-label="Étapes"><li>Connexion</li><li>Configuration</li><li>Partie</li></ol>
   <!-- Guide de l'arbitre (js/aide.js) : 3 pages par-dessus la régie, qui continue de tourner dessous. -->
@@ -202,6 +204,7 @@
     <div class="rgpage">
       <h2 id="rgt" tabindex="-1"></h2>
       <p id="rgp"></p>
+      <p id="rgnote" class="rgnote" hidden></p>
       <div id="rgmini" class="rgmini" aria-hidden="true" hidden>
         <span class="big good">Bonne réponse</span>
         <span class="big skip">Passé (−3 s)</span>
@@ -281,21 +284,21 @@
 
 </main>
 
-<script src="categories.js?v=2026-12-07c"></script>
-<script src="photos.js?v=2026-12-07c"></script>
-<script src="perso.js?v=2026-12-07c"></script>
-<script src="js/base.js?v=2026-12-07c"></script>
-<script src="js/liaison.js?v=2026-12-07c"></script>
-<script src="js/duel.js?v=2026-12-07c"></script>
-<script src="js/accueil.js?v=2026-12-07c"></script>
-<script src="js/grille.js?v=2026-12-07c"></script>
-<script src="js/choix-categories.js?v=2026-12-07c"></script>
-<script src="js/plateau.js?v=2026-12-07c"></script>
-<script src="js/plateau-lite.js?v=2026-12-07c"></script>
-<script src="js/transitions.js?v=2026-12-07c"></script>
-<script src="js/regie.js?v=2026-12-07c"></script>
-<script src="js/aide.js?v=2026-12-07c"></script>
-<script src="js/animation.js?v=2026-12-07c"></script>
-<script src="js/main.js?v=2026-12-07c"></script>
+<script src="categories.js?v=2026-12-07d"></script>
+<script src="photos.js?v=2026-12-07d"></script>
+<script src="perso.js?v=2026-12-07d"></script>
+<script src="js/base.js?v=2026-12-07d"></script>
+<script src="js/liaison.js?v=2026-12-07d"></script>
+<script src="js/duel.js?v=2026-12-07d"></script>
+<script src="js/accueil.js?v=2026-12-07d"></script>
+<script src="js/grille.js?v=2026-12-07d"></script>
+<script src="js/choix-categories.js?v=2026-12-07d"></script>
+<script src="js/plateau.js?v=2026-12-07d"></script>
+<script src="js/plateau-lite.js?v=2026-12-07d"></script>
+<script src="js/transitions.js?v=2026-12-07d"></script>
+<script src="js/regie.js?v=2026-12-07d"></script>
+<script src="js/aide.js?v=2026-12-07d"></script>
+<script src="js/animation.js?v=2026-12-07d"></script>
+<script src="js/main.js?v=2026-12-07d"></script>
 </body>
 </html>

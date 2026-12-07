@@ -3,7 +3,7 @@
    Connexion à l'écran du jeu (code ou QR code), configuration de la partie (formulaire #setup, déplacé ici),
    puis arbitrage. La vue suit l'étape envoyée par l'écran (message gs). Le code est retenu (localStorage
    « slc-arb-code » et adresse #arbitre=CODE) : après une mise en veille ou un rechargement, la régie se reconnecte seule. */
-let ATK='',R,L,cool=false,AFACE='',AIMG={k:null,src:null},GSAT=0,RCODE='',CFGW=null,CFGT=0,PSK='',RWIN=null;
+let RJOIN=0,RLST='',ATK='',R,L,cool=false,AFACE='',AIMG={k:null,src:null},GSAT=0,RCODE='',CFGW=null,CFGT=0,PSK='',RWIN=null;
 function arbRender(){
   if(!R){$('ast').textContent='En attente du duel…';$('bok').disabled=$('bpass').disabled=true;if(typeof animRender==='function')animRender();return}
   $('ast').textContent='';
@@ -51,6 +51,7 @@ function arbView(){
   $('rscreen').textContent=RCODE?'Écran '+RCODE+(fresh?' ✓':' · connexion…'):'';$('rscreen').classList.toggle('on',!!fresh);
   $('rmenu').hidden=!RCODE;if(!RCODE)menuOpen(false);
   $('rsnd').hidden=!(fresh&&GS.son&&GS.son.on&&!GS.son.ok); // son bloqué sur l'écran du jeu (story 2.9)
+  wifiAide();
   $('rj').hidden=v!=='code';$('rwait').hidden=v!=='wait';$('setup').hidden=v!=='cfg';$('rl').hidden=v!=='play';
   setSteps($('rsteps'),!GS?0:v==='play'?2:1);
   let m='',b='';
@@ -159,17 +160,29 @@ const ronmsg=(topic,d)=>{
   }else if(topic==='cfgr'&&d.rid===CFGW)cfgDone(d.ok?'':d.err||'Configuration refusée par l’écran du jeu.');
 };
 function arbJoin(c){
-  RCODE=c;try{localStorage.setItem('slc-arb-code',c)}catch(e){}
+  RCODE=c;RJOIN=Date.now();try{localStorage.setItem('slc-arb-code',c)}catch(e){}
   // L'adresse garde le code : un rechargement rejoint le même écran (replaceState ne recharge pas la page).
   try{if(location.hash!=='#arbitre='+c)history.replaceState(null,'','#arbitre='+c)}catch(e){}
   arbView();$('alk').textContent=$('rwlk').textContent='Liaison entre appareils : connexion…';
   guideArbitre(false); // première fois sur ce téléphone : guide de l'arbitre (js/aide.js)
-  link(c,'arb',ronmsg,(m,st)=>{$('alk').textContent=$('rwlk').textContent=linkMsg(m,st)}).then(l=>{
+  link(c,'arb',ronmsg,(m,st)=>{RLST=st;$('alk').textContent=$('rwlk').textContent=linkMsg(m,st)}).then(l=>{
     // Le message de présence porte le mode choisi : l'écran du jeu adapte ses cartes « Comment jouer ».
     L=l;const hi=()=>L.send('hi',{mode:$('gmode').value});hi();$('gmode').addEventListener('change',hi);setInterval(hi,3000);setInterval(arbRender,100);setInterval(arbView,1000);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)hi()});
   });
 }
+/* Régie hors du wifi (story 2.10) : si l'écran ne répond pas depuis 10 s (jamais depuis la connexion, ou plus pendant
+   une partie : le téléphone est peut-être passé en 4G), encadré d'aide et « Réessayer » (rechargement : le code est
+   gardé dans l'adresse). Écran introuvable (code inconnu) : on le dit aussi, avec le même rappel. */
+const WIFI_MS=10000;
+function wifiAide(){
+  const box=$('rwifi'),seul=!!RCODE&&Date.now()-(GS?GSAT:RJOIN)>WIFI_MS;
+  if(box.hidden===!seul&&(!seul||box.dataset.k===RLST))return;
+  box.hidden=!seul;box.dataset.k=RLST;if(!seul)return;
+  $('rwifit').textContent=(!GS&&RLST==='search'?'L’écran '+RCODE+' est introuvable : vérifiez le code affiché sur l’écran. ':'Le téléphone n’arrive pas à joindre l’écran. ')+
+    'Mettez-le sur le même wifi que l’écran (coupez la 4G/5G), puis réessayez.';
+}
+$('rwifib').onclick=()=>location.reload();
 $('rj').onsubmit=e=>{
   e.preventDefault();
   const c=$('rc').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');

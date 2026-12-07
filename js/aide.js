@@ -12,7 +12,7 @@ const AIDE_TXT={
   // Guide de l'arbitre, sur le téléphone (spec UX §3.7). mini : boutons réels en miniature.
   // « Mauvaise réponse (QCM seulement) » s'ajoutera à la page « Jugez » avec le QCM (story 3.2).
   guide:[
-    {titre:'Vous êtes l’arbitre',texte:'Les joueurs répondent à voix haute ; c’est vous qui décidez.'},
+    {titre:'Vous êtes l’arbitre',texte:'Les joueurs répondent à voix haute ; c’est vous qui décidez.',note:'📶 Téléphone et écran sur le même wifi.'},
     {titre:'Configurez',texte:'Choisissez le mode, les joueurs et les catégories, puis lancez la partie. En grille, vous choisissez aussi les duels.'},
     {titre:'Jugez',texte:'Pendant un duel, touchez le bouton qui correspond à la réponse du joueur :',mini:true}
   ],
@@ -137,6 +137,7 @@ function guidePage(i){
   const P=AIDE_TXT.guide,n=P.length;GUIDE.i=Math.max(0,Math.min(n-1,i));
   const p=P[GUIDE.i];
   $('rgt').textContent=p.titre;$('rgp').textContent=p.texte;$('rgmini').hidden=!p.mini;
+  $('rgnote').hidden=!p.note;$('rgnote').textContent=p.note||''; // rappel du même wifi (story 2.10)
   $('rguide').setAttribute('aria-label','Guide de l’arbitre, page '+(GUIDE.i+1)+' sur '+n);
   [...$('rgdots').children].forEach((d,k)=>d.className=k===GUIDE.i?'on':'');
   $('rgprev').hidden=GUIDE.i===0;
