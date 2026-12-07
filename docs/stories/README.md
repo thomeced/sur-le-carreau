@@ -96,7 +96,7 @@ Maquette validée par Ced le 7 décembre 2026 : `docs/ux.md` §6, https://claude
 |---|---|---|---|
 | [7.1](7.1-ouverture-plateau.md) | Ouverture : le plateau s'allume rang par rang, puis attend « Lancer le tirage » sur la régie | UX §6.1 | En revue |
 | [7.2](7.2-retour-plateau.md) | Fin d'un duel : vainqueur 4 s, puis plongée vers le plateau et vague | UX §6.2 | En revue |
-| [7.3](7.3-sacre.md) | Sacre sur la fin du générique, carton jusqu'à « Nouvelle partie », fondu et logo | UX §6.3 | Prête |
+| [7.3](7.3-sacre.md) | Sacre sur la fin du générique, carton jusqu'à « Nouvelle partie », fondu et logo | UX §6.3 | En revue |
 
 ## Ordre de passage
 0.1 → 0.2 → 0.3 → 1.1 → 1.2 → 1.3 → 1.4 → E2 → E3 (3.1 seule) → E4.

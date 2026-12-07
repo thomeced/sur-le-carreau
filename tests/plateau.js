@@ -15,6 +15,9 @@
    - tout tient sans défiler en 1920×1080 et en 1440×900 ;
    - « Détails » : fermé par défaut, s'ouvre et se ferme (aria-expanded, libellé), contient le prochain duel, la
      légende, les joueurs en lice et les boutons ; reste ouvert après un nouveau rendu ;
+   - sacre (story 7.3, horloge arrêtée, dernier duel simulé) : rien avant la fin de la dernière vague, puis pénombre,
+     carton en fondu, plein au coup final avec un éclair, et qui reste ; phrase de fin et « Nouvelle partie » sur la
+     régie ; « Nouvelle partie » : fondu au noir, logo central, retour à la préparation (double appui ignoré) ;
    - vague de capture : dure au moins 2 s (on vérifie qu'elle est encore en cours à 1,5 s et finie à 3,5 s) ;
    - mode allégé : délai de 260 ms par case de distance.
    Le test échoue à la moindre erreur JavaScript ou console.error. */
@@ -154,5 +157,51 @@ lancer('plateau',async env=>{
 
   etape('mode allégé');
   attendu(await jeu.evaluate(()=>LITE_PAS)===260,'Délai par case du mode allégé : '+await jeu.evaluate(()=>LITE_PAS));
+
+  etape('sacre et nouvelle partie (story 7.3)');
+  await jeu.setViewportSize({width:1920,height:1080});await pause(300);
+  await jeu.clock.pauseAt(await jeu.evaluate(()=>Date.now()+500));
+  // Dernier duel simulé : il ne reste que le joueur en cours et un voisin, que le joueur en cours bat.
+  await jeu.evaluate(()=>{
+    G.sel=null;const a=G.ch,x=gfoes()[0];
+    G.players.forEach((p,i)=>{if(i!==a&&i!==x){p.alive=false;p.gold=false}});
+    G.cells.forEach(c=>{if(c.owner!==x)c.owner=a});G.sel=x;gridRender();
+    S={winP:a,loseP:x,goldUse:[]};gridAfterDuel();
+  });
+  const sac=async()=>jeu.evaluate(()=>{const o=id=>+getComputedStyle(document.getElementById(id)).opacity;
+    return{vu:!document.getElementById('gsacre').hidden,carton:o('gsacrec'),voile:o('gsvoile'),eclair:o('gseclair'),t:SACRE&&SACRE.t,nom:document.getElementById('gsacren').textContent,over:G&&G.over}});
+  const pas=async ms=>{for(let t=0;t<ms;t+=50){await jeu.clock.runFor(50);await pause(4)}};
+  // Le sacre ne part qu'une fois la dernière vague finie, au temps 12,8 s du générique.
+  for(let k=0;k<200&&!(await jeu.evaluate(()=>!!SACRE));k++){
+    attendu(await jeu.evaluate(()=>document.getElementById('gsacre').hidden),'Sacre affiché avant la fin de la dernière vague');
+    await jeu.clock.runFor(50);await pause(4);
+  }
+  attendu(await jeu.evaluate(()=>!!SACRE&&!gAnimT&&!G.hold),'Le sacre ne part pas après la dernière vague');
+  let s=await sac();
+  attendu(s.vu&&s.over&&s.carton<.05&&s.nom===await jeu.evaluate(()=>G.players[G.ch].name),'Début du sacre : '+JSON.stringify(s));
+  const jusqua=async tc=>{for(let k=0;k<400&&!(await jeu.evaluate(t=>SACRE&&SACRE.t>=t,tc));k++){await jeu.clock.runFor(50);await pause(4)}return sac()};
+  s=await jusqua(14.4);attendu(s.voile>.05&&s.carton<.05,'Pénombre à 14,4 s : '+JSON.stringify(s));
+  s=await jusqua(15.3);attendu(s.carton>.2&&s.carton<.9,'Carton en fondu à 15,3 s : '+JSON.stringify(s));
+  s=await jusqua(16.12);attendu(s.carton>.95&&s.eclair>.1,'Coup final : '+JSON.stringify(s));
+  await pas(5500); // fin des échos : le carton reste
+  s=await sac();attendu(s.vu&&s.carton===1&&s.eclair===0,'Carton final : '+JSON.stringify(s));
+  attendu(await jeu.textContent('#gaide')===(await jeu.evaluate(()=>G.players[G.ch].name))+' a conquis tout le sol !','Phrase de fin pour les lecteurs d’écran');
+  await jeu.clock.resume();
+  await regie.waitForFunction(()=>/a conquis tout le sol !$/.test(document.getElementById('rinfo').textContent)&&!document.getElementById('rnew').hidden);
+  await pas(3000);
+  attendu(await jeu.evaluate(()=>!document.getElementById('gsacre').hidden&&!!G&&G.over),'Le carton ne reste pas jusqu’à « Nouvelle partie »');
+  // « Nouvelle partie » : fondu au noir, logo seul 2 s, puis préparation.
+  await jeu.clock.pauseAt(await jeu.evaluate(()=>Date.now()+300));
+  await regie.click('#rnew');
+  for(let k=0;k<60&&!(await jeu.evaluate(()=>document.getElementById('gnoir').classList.contains('on')));k++)await pause(50);
+  attendu(await jeu.evaluate(()=>document.getElementById('gnoir').classList.contains('on')&&G.nouv),'Pas de fondu au noir après « Nouvelle partie »');
+  await regie.evaluate(()=>cmd('new')); // double appui : ignoré
+  await pas(1000);
+  const logo=await jeu.evaluate(()=>({mid:!document.getElementById('gmid').hidden&&document.getElementById('gmid').classList.contains('on'),grid:!document.getElementById('grid').hidden}));
+  attendu(logo.mid,'Logo central absent pendant le noir : '+JSON.stringify(logo));
+  await pas(2200);
+  const prep=await jeu.evaluate(()=>({G:G,home:!document.getElementById('home').hidden,noir:document.getElementById('gnoir').classList.contains('on'),mid:document.getElementById('gmid').hidden,sacre:SACRE}));
+  attendu(prep.G===null&&prep.home&&!prep.noir&&prep.mid&&prep.sacre===null,'Retour à la préparation : '+JSON.stringify(prep));
+  await jeu.clock.resume();
   console.log('Plateau 4×4 : rapport '+ratio.toFixed(2)+', noms '+Math.round(tailles.devant)+' px devant et '+Math.round(tailles.fond)+' px au fond');
 },{largeur:1920,hauteur:1080});

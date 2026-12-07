@@ -18,6 +18,7 @@ const onmsg=(topic,d)=>{
   }else if(topic==='cmd'){
     lastHi=Date.now();
     if(d.c==='go'){if(S&&S.oral&&S.link&&!S.started&&!S.counting&&!S.over&&!$('game').hidden)launch()}
+    else if(d.c==='new'&&G&&G.over)gnouvelle(); // après le sacre : fondu au noir et logo (story 7.3)
     else if(d.c==='new'||d.c==='quit'||d.c==='prep')toPrep();
     else if(d.c==='lance')lanceDistant(d.p);
     else gridCmd(d);
@@ -210,7 +211,7 @@ function gsSend(force){
 function toPrep(){
   if(isArb)return;
   if(S){clearInterval(S.h);clearInterval(S.cd);clearTimeout(S.retourT);if(!S.over){S.over=true;push()}}
-  gretourStop();
+  gretourStop();gsacreStop();gnouvelleStop();
   if(G){clearTimeout(G.drawT);G.draw=false}
   gallumageStop();
   if(gAnimT){cancelAnimationFrame(gAnimT);gAnimT=null}
@@ -222,7 +223,7 @@ function toPrep(){
 function backToStart(){
   if(ORIGIN!=='screen')return toPrep();
   if(S)clearTimeout(S.retourT);
-  gretourStop();if(G)G.hold=false;
+  gretourStop();gsacreStop();gnouvelleStop();if(G)G.hold=false;
   if(G){clearTimeout(G.drawT);G.draw=false}
   gallumageStop();if(G&&G.lit===false)G.lit='attente'; // allumage interrompu : ses minuteries ne reprennent pas
   show('setup');gsSend(true);

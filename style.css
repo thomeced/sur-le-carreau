@@ -134,6 +134,24 @@ html.lite #gboard svg.gtrace .gneon,html.lite #gboard svg.gtrace .gbed{stroke-da
 #gboard svg.gresp .gneon{animation:grespire 2.6s ease-in-out infinite}
 @keyframes grespire{50%{opacity:.45}}
 .gfade{animation:gfade .3s ease}
+/* Sacre et nouvelle partie (story 7.3, docs/ux.md §6.3) : voile, carton, éclair au-dessus du plateau ; logo central
+   pendant le fondu au noir. Opacités et transform pilotées par js/transitions.js. */
+.gsacre{position:fixed;inset:0;z-index:30;pointer-events:none}
+.gsvoile{position:absolute;inset:0;background:#000;opacity:0}
+.gseclair{position:absolute;inset:0;background:#fff;opacity:0}
+.gsacrec{position:absolute;left:50%;top:50%;width:min(68vw,1300px);height:min(70vh,760px);margin:0;translate:-50% -50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,.6vw,12px);text-align:center;box-sizing:border-box;padding:2% 4%;opacity:0;transform-origin:50% 50%}
+.gsacrec.fondu{transition:opacity .6s ease}
+.gslogo{width:min(24vw,460px);height:auto}
+.gsacrec .dcup{width:clamp(60px,5.7vw,110px)}
+.gsn{margin:0;font:800 clamp(3rem,8.9vw,10.6rem)/1 var(--disp);color:var(--p1);text-shadow:0 0 40px rgba(255,197,61,.6);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gsl{margin:0;font:700 clamp(1.6rem,3.65vw,4.4rem)/1.15 var(--disp)}
+html.lite .gsn{text-shadow:none}
+.gsfl{fill:#fff;opacity:0;pointer-events:none}
+.gsfl.on{animation:gsfl 500ms ease-out}
+@keyframes gsfl{from{opacity:var(--a,.8)}to{opacity:0}}
+.gmid{position:fixed;left:50%;top:50%;width:min(43vw,820px);height:auto;translate:-50% -50%;z-index:61;opacity:0;transform:scale(.85);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.gmid.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.gmid{transform:none;transition:opacity .3s}}
 /* Retour au plateau (story 7.2, docs/ux.md §6.2) : barre dorée de 4 s sous « NOM remporte le duel ! », puis le duel,
    figé en position fixe (dsort), plonge vers le plateau. */
 .dprog{position:absolute;left:0;right:0;bottom:0;height:10px;background:#F2C44E;transform-origin:0 50%;transform:scaleX(1);pointer-events:none}

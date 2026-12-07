@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sur le carreau</title>
 <!-- Version des fichiers (cache de la TV) : définie ici seulement, recopiée partout par python3 tools/version.py. -->
-<meta name="slc-version" content="2026-12-07b">
+<meta name="slc-version" content="2026-12-07c">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=2026-12-07b">
-<script src="intro.js?v=2026-12-07b"></script>
-<script src="sons.js?v=2026-12-07b"></script>
-<script src="qrcode.js?v=2026-12-07b"></script>
+<link rel="stylesheet" href="style.css?v=2026-12-07c">
+<script src="intro.js?v=2026-12-07c"></script>
+<script src="sons.js?v=2026-12-07c"></script>
+<script src="qrcode.js?v=2026-12-07c"></script>
 </head>
 <body>
 <main>
@@ -45,7 +45,7 @@
     <div class="seg hmode" role="group" aria-labelledby="hmodet"><span class="segl" id="hmodet">Lancement</span><button type="button" data-lm="funky" aria-pressed="true">Funky</button><button type="button" data-lm="serieux" aria-pressed="false">Sérieux</button></div>
     <p class="hlinks"><button type="button" class="lnk" id="hlocal">Configurer sur cet écran</button><a href="editeur.html" id="hedit">Créer mes catégories</a><a href="#arbitre">Ouvrir la régie ici</a></p>
   </div>
-  <p id="hver" class="hver">Version 2026-12-07b</p>
+  <p id="hver" class="hver">Version 2026-12-07c</p>
 </section>
 
 <section id="setup" hidden>
@@ -140,11 +140,22 @@
 <!-- Plateau (story 5.3, docs/ux.md §5.4) : barre du haut (logo, phrase de l'étape), plateau en perspective,
      détails (prochain duel, légende, joueurs en lice, boutons) derrière le bouton « Détails ». -->
 <div id="gnoir" class="gnoir" aria-hidden="true"></div>
+<img id="gmid" class="gmid" src="assets/intro/logo.webp" alt="" width="1000" height="400" hidden>
 <section id="grid" hidden>
   <p id="gaide" class="gaide sr" aria-live="polite"></p>
   <h2 id="gtitle" class="sr"></h2>
   <p id="gnote" role="status" aria-live="polite"></p>
   <div id="gboard" class="gboard"></div>
+  <div id="gsacre" class="gsacre" hidden>
+    <div id="gsvoile" class="gsvoile"></div>
+    <div id="gsacrec" class="gsacrec gscreen" role="status">
+      <img class="gslogo" src="assets/intro/logo.webp" alt="Sur le carreau" width="1000" height="400">
+      <svg class="dcup" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+      <p class="gsn" id="gsacren"></p>
+      <p class="gsl">a conquis tout le sol !</p>
+    </div>
+    <div id="gseclair" class="gseclair"></div>
+  </div>
   <button type="button" id="gdet" class="gdet" aria-expanded="false" aria-controls="gdetails"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg><span id="gdett">Détails</span></button>
   <div id="gdetails" class="gdetails" hidden>
     <div id="gpanel" class="gpanel"></div>
@@ -270,20 +281,21 @@
 
 </main>
 
-<script src="categories.js?v=2026-12-07b"></script>
-<script src="photos.js?v=2026-12-07b"></script>
-<script src="perso.js?v=2026-12-07b"></script>
-<script src="js/base.js?v=2026-12-07b"></script>
-<script src="js/liaison.js?v=2026-12-07b"></script>
-<script src="js/duel.js?v=2026-12-07b"></script>
-<script src="js/accueil.js?v=2026-12-07b"></script>
-<script src="js/grille.js?v=2026-12-07b"></script>
-<script src="js/choix-categories.js?v=2026-12-07b"></script>
-<script src="js/plateau.js?v=2026-12-07b"></script>
-<script src="js/plateau-lite.js?v=2026-12-07b"></script>
-<script src="js/regie.js?v=2026-12-07b"></script>
-<script src="js/aide.js?v=2026-12-07b"></script>
-<script src="js/animation.js?v=2026-12-07b"></script>
-<script src="js/main.js?v=2026-12-07b"></script>
+<script src="categories.js?v=2026-12-07c"></script>
+<script src="photos.js?v=2026-12-07c"></script>
+<script src="perso.js?v=2026-12-07c"></script>
+<script src="js/base.js?v=2026-12-07c"></script>
+<script src="js/liaison.js?v=2026-12-07c"></script>
+<script src="js/duel.js?v=2026-12-07c"></script>
+<script src="js/accueil.js?v=2026-12-07c"></script>
+<script src="js/grille.js?v=2026-12-07c"></script>
+<script src="js/choix-categories.js?v=2026-12-07c"></script>
+<script src="js/plateau.js?v=2026-12-07c"></script>
+<script src="js/plateau-lite.js?v=2026-12-07c"></script>
+<script src="js/transitions.js?v=2026-12-07c"></script>
+<script src="js/regie.js?v=2026-12-07c"></script>
+<script src="js/aide.js?v=2026-12-07c"></script>
+<script src="js/animation.js?v=2026-12-07c"></script>
+<script src="js/main.js?v=2026-12-07c"></script>
 </body>
 </html>

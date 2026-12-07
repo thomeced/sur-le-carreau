@@ -161,7 +161,10 @@ function gblob(ox,oy,r,t,ph){
 }
 function gcapture(A){
   const V0=GV,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fin=()=>{gAnimT=null;if(GV!==V0)return;V0.gan.textContent='';V0.gt.classList.remove('wait');gpaint(i=>G.cells[i].owner)};
+  const fin=()=>{gAnimT=null;
+    if(GV===V0){V0.gan.textContent='';V0.gt.classList.remove('wait');gpaint(i=>G.cells[i].owner)}
+    if(G&&G.over&&!G.sacreFait){G.sacreFait=true;gsacre(G.ch)} // dernière vague finie : sacre (story 7.3, js/transitions.js)
+  };
   if(reduce||!A.cells.length)return fin();
   const sh=V0.E.find(e=>(e.a===A.from[0]&&e.b===A.from[1])||(e.a===A.from[1]&&e.b===A.from[0]));
   const ox=sh?(sh.c[0][0]+sh.c[3][0])/2:V0.cells[A.cells[0]].cx,oy=sh?(sh.c[0][1]+sh.c[3][1])/2:V0.cells[A.cells[0]].cy;
@@ -296,7 +299,7 @@ function gtirage(pool,fresh,ouv){
 function gbtn(txt,cls,fn){const b=document.createElement('button');b.type='button';b.textContent=txt;if(cls)b.className=cls;b.onclick=fn;return b}
 function gridRender(){
   const alive=G.players.filter(p=>p.alive).length,tg=G.over||G.draw||G.lit!==true?[]:gtargets();
-  $('gtitle').textContent=G.lit===false?'Le plateau s’allume…':G.lit==='attente'?'Le plateau est prêt':G.over?G.players[G.ch].name+' remporte la partie !':G.draw?(G.drawOpen?'Tirage au sort : qui commence ?':'Retour sur le sol…'):G.players[G.ch].name+' choisit son adversaire';
+  $('gtitle').textContent=G.lit===false?'Le plateau s’allume…':G.lit==='attente'?'Le plateau est prêt':G.over?G.players[G.ch].name+' a conquis tout le sol !':G.draw?(G.drawOpen?'Tirage au sort : qui commence ?':'Retour sur le sol…'):G.players[G.ch].name+' choisit son adversaire';
   $('ghint').textContent=G.lit!==true?'Présentez les joueurs, puis lancez le tirage au sort du premier attaquant.':G.over?'Toutes les cases lui appartiennent.':G.draw?(G.drawOpen?'Tirage au sort du premier attaquant parmi tous les candidats.':'Tirage au sort parmi les candidats '+(G.drawFresh?'qui n’ont pas encore joué.':'en lice.')):'Territoire de '+G.players[G.ch].name+' : '+(G.players[G.ch].gold?'jaune (case d’or)':'violet')+'. Adversaires possibles : bleu clair.'+G.players.filter((q,i)=>q.alive&&q.gold&&i!==G.ch).map(q=>' En jaune : '+q.name+' (case d’or).').join('');
   if(G.sel==null)G.use.clear();else for(const q of G.use)if(q!==G.ch&&q!==G.sel)G.use.delete(q);
   // Sons (sons.js) : adversaire choisi, case d'or mise en jeu (+5 s), quel que soit l'endroit du choix (écran ou régie).
@@ -315,7 +318,7 @@ function gridRender(){
     const t=document.createElement('p');t.textContent=G.lit===false?'Le plateau s’allume…':'Présentez les joueurs, puis lancez le tirage au sort du premier attaquant.';p.append(t);
     if(G.lit==='attente'){const b=gbtn('🎲 Lancer le tirage','',gdrawOpen);b.id='gtirage';p.append(b)}
   }else if(G.over){
-    p.append(gbtn('Nouvelle partie','',backToStart));
+    p.append(gbtn('Nouvelle partie','',gnouvelle)); // fondu au noir et logo, puis préparation (story 7.3)
   }else if(G.draw){
     const t=document.createElement('p');t.textContent=G.drawOpen?'Tirage au sort du premier attaquant…':'Tirage au sort d’un candidat…';p.append(t);
   }else if(G.sel!=null){
@@ -371,7 +374,7 @@ function gridAfterDuel(){
   aideVictoire(w);
   const D=gretour(); // transition vers le plateau, puis la vague de capture
   if(earn){const g0=G;setTimeout(()=>{if(G===g0)snd('gold')},D+900)}
-  if(G.over){const g0=G;setTimeout(()=>{if(G===g0)snd('win')},D+2400)} // partie gagnée, après la vague de capture
+  // Partie gagnée : le sacre (story 7.3) part à la fin de la dernière vague (gcapture), avec la musique ou le son « win ».
 }
 /* ---------- Retour au plateau (story 7.2, docs/ux.md §6.2) ----------
    Le grand écran du duel (#game, figé à sa place en position fixe) plonge en 0,9 s vers le bord entre les cases des
