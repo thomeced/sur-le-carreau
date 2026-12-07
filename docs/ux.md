@@ -153,3 +153,21 @@ D'après la photo de l'émission fournie par Ced : plus de barre en haut ; grand
 - De 12,1 à 15,9 s, un seul mouvement lent à hauteur de visage : la caméra passe à côté de lui, sans le traverser (il sort du cadre par le côté vers 13,7 s), et arrive face à l'écran du plateau. Les projecteurs claquent sur les accents (10,8 et 11,8 s) et montent avec le roulement (13 s) ; pénombre pendant la pause (14 à 15,5 s).
 - Le logo apparaît en fondu à partir de 14,5 s, s'allume en plein sur le coup final (16,06 s), puis carreaux, projecteurs et logo rebondissent avec les échos, toutes les demi-secondes, de plus en plus faiblement.
 - Décor et sol toujours opaques : la pénombre vient d'un voile noir posé dessus, jamais de la transparence (on ne voit plus le ciel au travers).
+
+## 6. Transitions entre les phases (validées par Ced le 7 décembre 2026)
+Maquette animée : https://claude.ai/artifact/2hsVVEMvgpyXCU3qswtq89. Règle commune : **aucun message en haut du plateau** (Ced, 07/12) ; seules `transform` et `opacity` (et `fill` des cases) sont animées ; mode allégé sans flou ni éclairs ; mouvement réduit : simples fondus courts.
+
+### 6.1 Ouverture du plateau (story 7.1)
+- Au lancement de la partie : fondu au noir (0,8 s), puis le plateau apparaît éteint (cases sombres, sans noms).
+- Le liseré violet se trace autour du sol (0,9 s, son `select`), puis les rangs s'allument **de l'avant vers le fond**, 0,32 s par rang : la case passe au bleu avec un éclair blanc bref, le nom et la catégorie apparaissent (sons `tick`/`tock` en alternance).
+- Le plateau reste ensuite allumé, liseré qui « respire », **sans tirage** : l'animateur présente les joueurs. Le tirage du premier attaquant ne part que sur **« Lancer le tirage »** (régie, grand bouton ; aussi dans « Détails » de l'écran), puis tirage habituel (6 s + 2 s).
+
+### 6.2 Fin d'un duel, retour au plateau (story 7.2)
+- « NOM remporte le duel ! » reste **4 s**, avec une fine barre dorée qui se vide en bas du grand écran, puis retour **automatique** au plateau ; « Retour à la grille » sur la régie permet d'aller plus vite.
+- L'écran du duel plonge (0,9 s) vers le bord entre les deux cases du duel, pendant que le plateau apparaît zoomé (×2,2) sur ce point et se dézoome (1,3 s) ; puis la vague de capture part de la case du perdant.
+
+### 6.3 Sacre et nouvelle partie (story 7.3)
+- Après la dernière vague, la fin du générique (`generique.mp3` à partir de 12,8 s) : scintillement des cases sur le roulement (13,06 à 13,8 s), pénombre (14 à 15,5 s), carton du sacre en fondu dès 14,5 s, plein sur le coup final (16,06 s) avec un éclair, puis pulsations sur les échos (toutes les demi-secondes).
+- Carton dans un cadre « grand écran » : logo, coupe, NOM en grand (or), « a conquis tout le sol ! ». Il **reste affiché** jusqu'à « Nouvelle partie » sur la régie (ou sur l'écran).
+- Nouvelle partie : fondu au noir (0,8 s), logo seul au centre (2 s), puis « Partie en préparation sur le téléphone… ».
+- Mode sérieux (sons coupés) : pas de musique, même déroulé sur l'horloge du navigateur.
