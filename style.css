@@ -120,6 +120,24 @@ html{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.gz.pick{animation:none}.gz,.ge,.go,.gl{transition-duration:.2s}}
 /* Mode allégé (TV) : pas de flou SVG (#gglow) sur le plateau, même fixe (cadre, contours des adversaires). */
 html.lite #gboard *{filter:none}
+/* Ouverture du plateau (story 7.1, docs/ux.md §6.1) : fondu au noir, liseré tracé, rangs allumés avec un éclair, puis
+   liseré qui « respire ». Seules opacity et transform (et fill des cases, stroke-dashoffset du liseré) sont animées. */
+.gnoir{position:fixed;inset:0;z-index:60;background:#000;opacity:0;pointer-events:none;transition:opacity .8s ease}
+.gnoir.on{opacity:1}
+#gboard svg.goff .gneon,#gboard svg.goff .gbed{stroke-dasharray:1;stroke-dashoffset:1}
+#gboard svg.gtrace .gneon,#gboard svg.gtrace .gbed{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .9s ease-in-out}
+html.lite #gboard svg.goff .gneon,html.lite #gboard svg.goff .gbed{stroke-dasharray:none;opacity:0}
+html.lite #gboard svg.gtrace .gneon,html.lite #gboard svg.gtrace .gbed{stroke-dasharray:none;opacity:1;transition:opacity .9s ease}
+.gfl{fill:#fff;opacity:0;pointer-events:none}
+.gfl.on{animation:gflash .7s ease-out}
+@keyframes gflash{from{opacity:.8}to{opacity:0}}
+#gboard svg.gresp .gneon{animation:grespire 2.6s ease-in-out infinite}
+@keyframes grespire{50%{opacity:.45}}
+.gboard.gfade{animation:gfade .3s ease}
+@keyframes gfade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.gnoir{transition:none}#gboard svg.gresp .gneon,.gfl.on{animation:none}}
+#rgrid .rtirage{margin:6px 0 0;min-height:88px;font:800 1.4rem/1.2 var(--disp)}
+#rgrid .rtirage:disabled{opacity:.5}
 .gpanel{display:grid;gap:10px;justify-items:start}
 .gpanel p{margin:0;font-weight:600}
 #card.mot,#acard.mot{font-size:16px;padding:22px 6px;user-select:none}

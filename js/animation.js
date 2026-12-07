@@ -74,6 +74,18 @@ const ANIM={
     'Un tonnerre d’applaudissements pour {lose} !',
     '{lose}, vous êtes éliminé, mais vous gardez un rôle essentiel : supporter officiel. Choisissez votre camp.'
   ]],
+  // Plateau allumé, avant « Lancer le tirage » (story 7.1) : l'animateur présente les joueurs.
+  attente:[[
+    '{nb} candidats, {nb} catégories, un seul vainqueur ! Avant le premier duel, présentons nos joueurs.',
+    'Le plateau est allumé, les candidats sont à leur place. Faisons les présentations : chacun dit son prénom et sa catégorie !',
+    'Regardez-les bien : dans quelques minutes, ils ne se parleront plus. Présentez-vous, candidats !'
+  ],[
+    'Votre catégorie : bonne nouvelle ou catastrophe ?',
+    'Sur une échelle de 1 à 10, à quel point êtes-vous mauvais perdant ?',
+    'Votre stratégie ce soir : attaquer tout le monde ou vous faire oublier dans votre coin ?',
+    'Si vous gagnez ce soir, à qui dédiez-vous la victoire ?',
+    'Quand tout le monde est présenté, lancez le tirage : le hasard désigne le premier attaquant.'
+  ]],
   tirage:[[
     'Le hasard va désigner notre prochain joueur… Tirage…',
     'Le hasard fait bien les choses. Parfois.'
@@ -110,6 +122,7 @@ function animCtx(){
   if(ph==='over'){const f=fin();return f?{k:'sacre',...f}:{k:'sacre'}}
   if(g){
     if(g.over)return null;
+    if(g.attente)return{k:'attente',nb:g.nb?String(g.nb):''};
     if(g.draw)return{k:'tirage'};
     const foes=g.foes||[],noms=foes.map(f=>f[1]),liste=noms.length<2?noms.join(''):noms.slice(0,-1).join(', ')+' et '+noms[noms.length-1];
     const v={ch:g.name,foes:liste,foe1:noms[0]};
@@ -187,7 +200,8 @@ const ANIM_SCRIPT=[
     ['q','Sur la case en haut à gauche, voici [prénom], dont la catégorie est [catégorie]. [Prénom], une question simple : sur une échelle de 1 à 10, à quel point êtes-vous mauvais perdant ?'],
     ['p','Questions brise-glace à piocher :'],
     ['ul',['Votre stratégie ce soir : attaquer tout le monde ou vous faire oublier dans votre coin ?','Qui, dans cette pièce, avez-vous envie d’éliminer en premier ? Vous avez le droit de mentir.','Votre catégorie, c’est [catégorie] : bonne nouvelle ou catastrophe ?','Si vous gagnez ce soir, à qui dédiez-vous la victoire ?','Votre cri de victoire, on peut l’entendre maintenant, pour l’ambiance ?','Quel est votre super-pouvoir caché : mémoire d’éléphant, rapidité de guépard, ou mauvaise foi olympique ?','(Pour un enfant) Tu as déjà battu tes parents à un jeu ? Ce soir, ça va recommencer ?','(Pour un adulte) Vous sentez la pression face à [enfant], qui a révisé toute la semaine ?']],
-    ['q','Merci à tous. Vous avez l’air charmants. Dans dix minutes, vous ne vous parlerez plus.']]],
+    ['q','Merci à tous. Vous avez l’air charmants. Dans dix minutes, vous ne vous parlerez plus.'],
+    ['p','Le plateau reste allumé et attend : quand tout le monde est présenté, l’arbitre appuie sur « Lancer le tirage » et le hasard désigne le premier attaquant.']]],
   ['4. Avant chaque duel',[
     ['q','[Prénom], c’est à vous. Vos voisins sont [A], [B] et [C]. Regardez-les bien… Lequel a l’air le plus fragile ?'],
     ['ul',['On ne se presse pas, on réfléchit… mais pas trop non plus.','[A] fait des yeux de chiot. Ça marche sur vous ?','Attention, vous attaquez [B] en [catégorie]. Vous savez ce que c’est, au moins, [catégorie] ?','Vengeance personnelle ou choix stratégique ? On veut savoir.']],

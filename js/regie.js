@@ -89,14 +89,20 @@ function gridView(g){
   const btn=(txt,cl,f,on)=>{const b=el('button',txt,cl);b.type='button';b.dataset.f=f;b.onclick=on;return b};
   // Mini-plateau aux couleurs de la TV (story 5.4) : où sont le joueur en cours et ses adversaires possibles.
   if(g.mini){
-    const m=el('div',null,'rmini'),foes=g.foes.map(x=>x[0]);m.style.gridTemplateColumns='repeat('+g.mini.n+',minmax(0,1fr))';
-    m.setAttribute('role','img');m.setAttribute('aria-label','Plateau : '+g.name+' en violet, adversaires possibles en bleu clair');
+    const m=el('div',null,'rmini'),foes=(g.foes||[]).map(x=>x[0]);m.style.gridTemplateColumns='repeat('+g.mini.n+',minmax(0,1fr))';
+    m.setAttribute('role','img');m.setAttribute('aria-label',g.attente?'Plateau : '+g.nb+' candidats':'Plateau : '+g.name+' en violet, adversaires possibles en bleu clair');
     g.mini.c.forEach(o=>{const c=el('span');c.className=o===g.ch?'me':o===g.sel?'sel':g.mini.or[o]?'or':foes.includes(o)?'foe':'';m.append(c)});
     const top=el('div',null,'rgtop');top.append(m);
-    const h=el('h3',null);h.append(el('span',g.name,'rme'),g.sel==null?' choisit son adversaire':' défie son adversaire');
+    const h=el('h3',null);
+    if(g.attente)h.textContent=g.pret?'Le plateau est prêt':'Le plateau s’allume…';
+    else h.append(el('span',g.name,'rme'),g.sel==null?' choisit son adversaire':' défie son adversaire');
     top.append(h);box.append(top);
   }
-  if(g.sel==null){
+  // Ouverture du plateau (story 7.1) : l'animateur présente les joueurs, puis l'arbitre lance le tirage du premier attaquant.
+  if(g.attente){
+    box.append(el('p','Présentez les joueurs, puis lancez le tirage au sort quand vous voulez.','rtip'));
+    const b=btn('🎲 Lancer le tirage','big rtirage','tirage',()=>cmd('tirage'));b.id='rtirage';b.disabled=!g.pret;box.append(b);
+  }else if(g.sel==null){
     box.append(el('p','Touchez l’adversaire annoncé par le joueur :','rtip'));
     const l=el('div',null,'rfoes');
     for(const[q,name,label,icone,gold]of g.foes){

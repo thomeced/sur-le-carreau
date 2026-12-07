@@ -24,6 +24,8 @@ const AIDE_TXT={
     or2:'{n} peuvent utiliser leur case d’or : +'+GOLD_SEC+' s.',
     victoire:'{n} gagne le duel : défier un voisin ou retourner sur le sol ?',
     tirage:'Retour sur le sol : un nouvel attaquant est tiré au sort…',
+    allumage:'Le plateau s’allume…',
+    pret:'Le plateau est prêt : l’arbitre lance le tirage au sort.',
     ouverture:'Tirage au sort : qui attaque en premier ?',
     commence:'{n} commence !',
     main:'{n} prend la main !',
@@ -102,6 +104,8 @@ function aideVictoire(w){AIDE.gagne={g:G,w}}
 function aideTexteGrille(){
   const B=AIDE_TXT.bandeau,nom=i=>G.players[i].name;
   if(G.over)return[B.fin,nom(G.ch)];
+  if(G.lit===false)return[B.allumage,''];   // ouverture du plateau (story 7.1)
+  if(G.lit==='attente')return[B.pret,''];
   if(G.draw)return[G.drawOpen?B.ouverture:B.tirage,''];
   if(G.sel!=null){
     if(AIDE.gagne)AIDE.gagne=null;

@@ -16,7 +16,7 @@
      seules les cases capturées changent de couleur, avec un délai qui grandit avec la distance, et toutes finissent
      à la couleur du gagnant ; pas de flou SVG sur le plateau. */
 const fs=require('fs'),path=require('path');
-const {lancer,RACINE,ouvrirEcranEtRegie,pause,etape,ouvrirDetails}=require('./serveur.js');
+const {lancer,RACINE,ouvrirEcranEtRegie,pause,etape,ouvrirDetails,allumerEtTirer}=require('./serveur.js');
 const attendu=(ok,msg)=>{if(!ok)throw new Error(msg)};
 
 // Contrôle statique des feuilles de style.
@@ -110,6 +110,9 @@ lancer('lite',async env=>{
   await jeu.selectOption('#gmode','grid');await jeu.selectOption('#gsize','2');await jeu.click('#pdraw');
   await jeu.click('#gosubmit');
   await jeu.waitForSelector('#grid:not([hidden])');
+  // Allumage en mode allégé (story 7.1) : aucun éclair blanc.
+  attendu(await jeu.evaluate(()=>document.querySelectorAll('#gboard .gfl').length)===0,'Éclairs de l’allumage présents en mode allégé');
+  await allumerEtTirer(jeu,regie);
   const flou=await jeu.evaluate(()=>[...document.querySelectorAll('#gboard [filter]')].map(n=>getComputedStyle(n).filter).filter(f=>f!=='none').length);
   attendu(flou===0,'Flou SVG encore actif sur le plateau en mode allégé ('+flou+' éléments)');
   await jeu.locator('#gboard path.gz.t').first().dispatchEvent('click');

@@ -118,4 +118,13 @@ const etape=txt=>{if(process.env.VERBEUX)console.log('· '+txt)};
 
 // Plateau (story 5.3) : les boutons « Lancer le duel », « Retourner sur le sol »… sont dans le panneau « Détails », fermé par défaut.
 async function ouvrirDetails(jeu){if(await jeu.isHidden('#gdetails'))await jeu.click('#gdet')}
-module.exports={demarrer,lancer,pause,etape,ouvrirEcranEtRegie,ouvrirDetails,RACINE};
+/* Ouverture du plateau (story 7.1) : laisse le plateau s'allumer (horloge avancée), puis lance le tirage du premier
+   attaquant avec « Lancer le tirage » : sur la régie si elle est donnée, sinon par le bouton de « Détails » de l'écran. */
+async function allumerEtTirer(jeu,regie){
+  for(let k=0;k<60&&!(await jeu.evaluate(()=>!!G&&G.lit==='attente'));k++){await jeu.clock.runFor(250);await pause(20)}
+  if(!(await jeu.evaluate(()=>!!G&&G.lit==='attente')))throw new Error('Le plateau ne s’est pas allumé');
+  if(regie){await regie.waitForSelector('#rtirage:not([disabled])');await regie.click('#rtirage')}
+  else{await ouvrirDetails(jeu);await jeu.click('#gtirage')}
+  await jeu.waitForFunction(()=>G.draw&&G.drawOpen);
+}
+module.exports={demarrer,lancer,pause,etape,ouvrirEcranEtRegie,ouvrirDetails,allumerEtTirer,RACINE};
