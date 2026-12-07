@@ -71,9 +71,9 @@ Si tu n'as pas le temps de tout faire : ces 6 points disent déjà l'essentiel.
 ## B. Téléphone en réseau mobile (wifi coupé sur le téléphone, TV sur la box)
 | # | Vérification | Résultat | Remarques |
 |---|---|---|---|
-| B1 | Scan du QR code : « relié ✓ ». Temps de connexion : … s | | |
-| B2 | Un duel complet avec des verdicts : délai : … | | |
-| B3 | Passage du téléphone du wifi au réseau mobile pendant une partie : reconnexion ? | | |
+| B1 | Scan du QR code : « relié ✓ ». Temps de connexion : … s | ❌ | 07/12/2026 : régie en 4G, écran en wifi, la liaison ne s'établit pas. Non bloquant pour Ced : on joue toujours chez des gens dont on peut avoir le code wifi. Cas écarté : même wifi requis. |
+| B2 | Un duel complet avec des verdicts : délai : … | — | sans objet (B1) |
+| B3 | Passage du téléphone du wifi au réseau mobile pendant une partie : reconnexion ? | — | sans objet (B1) |
 
 ## C. Ordinateur branché sur la TV (si possible)
 | # | Vérification | Résultat | Remarques |
@@ -85,6 +85,7 @@ Si tu n'as pas le temps de tout faire : ces 6 points disent déjà l'essentiel.
 | Date | Version | Appareils (TV, téléphone, réseau) | Bilan |
 |---|---|---|---|
 | 27/11/2026 | 2026-11-27e | Ordinateur (écran du jeu) + téléphone (régie), même wifi | OK selon Ced (détail par ligne non rempli). TV Samsung et réseau mobile pas encore testés. |
+| 07/12/2026 | — | Écran en wifi + téléphone en 4G | ❌ pas de liaison (relais TURN publics). Écarté par Ced : même wifi requis ; message d'aide sur la régie en story 2.10. |
 | | | | |
 
 Pour me remonter les résultats : coller ce fichier rempli (ou seulement les lignes ❌) dans une conversation, avec les photos. Les problèmes deviendront des stories ; ce tableau garde la trace de chaque session de test.
