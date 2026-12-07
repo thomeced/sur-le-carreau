@@ -134,6 +134,12 @@ html.lite #gboard svg.gtrace .gneon,html.lite #gboard svg.gtrace .gbed{stroke-da
 #gboard svg.gresp .gneon{animation:grespire 2.6s ease-in-out infinite}
 @keyframes grespire{50%{opacity:.45}}
 .gfade{animation:gfade .3s ease}
+/* Régie hors du wifi (story 2.10) : encadré d'aide en tête de la régie ; rappel sur l'accueil et dans le guide. */
+.rwifi{margin:10px 0;padding:14px 16px;border-radius:12px;border:2px solid #FF9A8F;background:#3A1030;font:600 1.05rem/1.4 var(--disp)}
+.rwifi p{margin:0 0 10px}
+.rwifi .big{margin:0}
+.hwifi{margin:0;font:600 clamp(1rem,1.46vw,1.75rem)/1.2 var(--disp);color:rgba(244,246,255,.9)}
+.rgnote{font-weight:700}
 /* Sacre et nouvelle partie (story 7.3, docs/ux.md §6.3) : voile, carton, éclair au-dessus du plateau ; logo central
    pendant le fondu au noir. Opacités et transform pilotées par js/transitions.js. */
 .gsacre{position:fixed;inset:0;z-index:30;pointer-events:none}
