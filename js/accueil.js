@@ -136,6 +136,7 @@ function homeRender(){
 }
 // Étape de l'écran du jeu, envoyée à la régie : home, launch, prep, local (configuration sur l'écran), play, over.
 function gphase(){
+  if(G&&G.lit===false&&$('grid').hidden)return'play'; // fondu au noir de l'ouverture du plateau (story 7.1)
   if(!$('home').hidden)return HOMEST;
   if(!$('setup').hidden)return'local';
   if(G&&!$('grid').hidden)return G.over?'over':'play';
@@ -153,7 +154,8 @@ function ginfo(){
    Mêmes conditions que les boutons de l'écran, qui restent utilisables. */
 function gridCmd(d){
   if(!G||G.over)return;
-  const onGrid=!$('grid').hidden&&!G.draw,p=+d.p;
+  const onGrid=!$('grid').hidden&&!G.draw&&G.lit===true,p=+d.p;
+  if(d.c==='tirage'){if(!$('grid').hidden)gdrawOpen();return} // « Lancer le tirage » (story 7.1) : refusé pendant l'allumage, un tirage ou après
   if(d.c==='sel'&&onGrid&&gfoes().includes(p)){G.sel=p;gridRender()}
   else if(d.c==='unsel'&&onGrid&&G.sel!=null){G.sel=null;gridRender()}
   else if(d.c==='or'&&onGrid&&G.sel!=null&&(p===G.ch||p===G.sel)&&G.players[p].gold){G.use.has(p)?G.use.delete(p):G.use.add(p);gridRender()}
@@ -174,8 +176,10 @@ if(!isArb){
 }
 // État de la grille pour la régie : qui a la main, adversaires possibles, choix en cours, case d'or.
 function gridState(){
-  if(!G||$('grid').hidden)return null;
+  if(!G||$('grid').hidden&&G.lit!==false)return null;
   if(G.over)return{over:1};
+  // Ouverture du plateau (story 7.1) : allumage (pret 0), puis attente de « Lancer le tirage » (pret 1).
+  if(G.lit!==true)return{attente:1,pret:G.lit==='attente'?1:0,nb:G.players.length,mini:{n:G.size,c:G.cells.map(c=>c.owner),or:G.players.map(()=>0)}};
   if(G.draw)return{draw:1};
   const P=G.players,cat=q=>{const c=DATA[G.cells[q].cat]||{};return[c.label||'',c.type?(TYPES[c.type]||{}).icone||'':'']};
   return{ch:G.ch,name:P[G.ch].name,sel:G.sel,
@@ -203,6 +207,7 @@ function toPrep(){
   if(isArb)return;
   if(S){clearInterval(S.h);clearInterval(S.cd);if(!S.over){S.over=true;push()}}
   if(G){clearTimeout(G.drawT);G.draw=false}
+  gallumageStop();
   if(gAnimT){cancelAnimationFrame(gAnimT);gAnimT=null}
   S=null;G=null;ORIGIN='phone';HOMEST='prep';
   try{sessionStorage.removeItem('slc-vue')}catch(e){}
@@ -212,6 +217,7 @@ function toPrep(){
 function backToStart(){
   if(ORIGIN!=='screen')return toPrep();
   if(G){clearTimeout(G.drawT);G.draw=false}
+  gallumageStop();if(G&&G.lit===false)G.lit='attente'; // allumage interrompu : ses minuteries ne reprennent pas
   show('setup');gsSend(true);
 }
 $('hlocal').onclick=()=>{ORIGIN='screen';HOMEST='prep';try{sessionStorage.setItem('slc-vue','setup')}catch(e){}show('setup');pairTick();gsSend(true);startIntro();$('gmode').focus()};

@@ -94,8 +94,14 @@ lancer('aide',async env=>{
   attendu(live==='1/polite','Bandeau : un seul nœud aria-live="polite" attendu ('+live+')');
   // Plateau épuré (Ced, 28/11) : plus de barre du haut, la phrase reste pour les lecteurs d'écran.
   attendu(await jeu.evaluate(()=>document.getElementById('gaide').classList.contains('sr')),'La phrase de l’étape doit être masquée visuellement (classe sr)');
+  // Ouverture du plateau (story 7.1) : en mouvement réduit, plateau en fondu de 0,3 s, puis attente de l'arbitre.
+  await avance(jeu,500);
   let b=await bandeau(),n;
+  attendu(b.txt==='Le plateau est prêt : l’arbitre lance le tirage au sort.','Plateau allumé, avant le tirage : « '+b.txt+' »');
+  await regie.waitForSelector('#rtirage:not([disabled])');await regie.click('#rtirage');
+  await jeu.waitForFunction(()=>G.draw&&G.drawOpen);
   // Tirage du premier attaquant (story 5.5) : en mouvement réduit, pas de clignotement, la phrase reste 0,6 s.
+  b=await bandeau();
   attendu(b.txt==='Tirage au sort : qui attaque en premier ?','Ouverture du plateau : « '+b.txt+' »');
   await avance(jeu,700);
   b=await bandeau();

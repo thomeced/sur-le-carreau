@@ -12,7 +12,7 @@
    - avant le duel : « A contre B », pas de boutons de verdict ; pendant le duel : réponse attendue en grand (celle de
      l'élément affiché sur l'écran), vignette, « Bonne réponse » et « Passé » ; « Arrêter la partie » dans le menu.
    Le test échoue à la moindre erreur JavaScript ou console.error. */
-const {lancer,ouvrirEcranEtRegie,pause,etape}=require('./serveur.js');
+const {lancer,ouvrirEcranEtRegie,pause,etape,allumerEtTirer}=require('./serveur.js');
 const attendu=(ok,msg)=>{if(!ok)throw new Error(msg)};
 
 lancer('regie-ui',async env=>{
@@ -58,6 +58,7 @@ lancer('regie-ui',async env=>{
   etape('choix de l’adversaire');
   await regie.click('#gosubmit');
   await jeu.waitForSelector('#grid:not([hidden])');
+  await allumerEtTirer(jeu,regie);
   for(let k=0;k<9;k++){await jeu.clock.runFor(1000);await pause(30)}
   await regie.waitForSelector('#rgrid .rmini');
   const mini=await regie.evaluate(()=>({n:document.querySelectorAll('#rgrid .rmini span').length,me:document.querySelectorAll('#rgrid .rmini .me').length,h:document.querySelector('#rgrid h3').textContent}));

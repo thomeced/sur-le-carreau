@@ -23,11 +23,11 @@ function gproj(n,Wd,Ht,K){
 }
 /* Couleurs du plateau : un bleu unique pour toutes les cases, violet pour le joueur en cours,
    bleu clair pour les adversaires qu'il peut défier, plus clair encore pour l'adversaire choisi. */
-const GC={gold:'#E0AC22',goldSel:'#F2C44E',base:'#2457D6',me:'#7A3FD8',foe:'#5B95F5',sel:'#A9C8FF',pick:'#7A3FD8',flash:['#4F86F7','#6E9BFF','#3F74E8','#8DB0FF','#5A8FFF']};
+const GC={dark:'#0B1548',gold:'#E0AC22',goldSel:'#F2C44E',base:'#2457D6',me:'#7A3FD8',foe:'#5B95F5',sel:'#A9C8FF',pick:'#7A3FD8',flash:['#4F86F7','#6E9BFF','#3F74E8','#8DB0FF','#5A8FFF']};
 // Le détenteur de la case d'or garde son territoire en jaune (plus clair s'il est l'adversaire choisi).
 function gfill(o,foes){
   if(G.players[o].gold&&!G.over)return G.sel===o?GC.goldSel:GC.gold;
-  if(G.draw)return GC.base;
+  if(G.draw||G.lit!==true)return GC.base; // allumage et attente du tirage (story 7.1) : personne n'a encore la main
   if(o===G.ch)return GC.me;
   if(G.sel===o)return GC.sel;
   return foes.includes(o)?GC.foe:GC.base;
@@ -74,6 +74,8 @@ function gboardBuild(tg){
   });
   box.textContent='';
   const M=Math.round(Wd*.03),svg=sv('svg',{viewBox:(-M)+' '+(-M)+' '+(Wd+2*M)+' '+(Ht+2*M),role:'group','aria-label':'Plateau de jeu'},box);
+  // Allumage (story 7.1) : liseré pas encore tracé (goff), puis liseré qui « respire » une fois le plateau allumé (gresp).
+  svg.setAttribute('class',G.lit===false&&!G.litTrace?'goff':G.lit===false?'gtrace':!G.draw&&!G.over?'gresp':'');
   const defs=sv('defs',{},svg);
   const glow=sv('filter',{id:'gglow',x:'-20%',y:'-20%',width:'140%',height:'140%'},defs);
   sv('feGaussianBlur',{stdDeviation:'4',result:'b'},glow);
@@ -83,9 +85,11 @@ function gboardBuild(tg){
   sv('stop',{offset:0,'stop-color':'#03040E','stop-opacity':.5},lg);sv('stop',{offset:.45,'stop-color':'#03040E','stop-opacity':0},lg);
   // Liseré violet néon autour du sol (halo flou hors mode allégé).
   const poly=m=>[[-m,-m],[n+m,-m],[n+m,n+m],[-m,n+m]].map(q=>pt(q).map(f).join(',')).join(' ');
-  sv('polygon',{points:poly(.12),fill:'none',stroke:'#A24DFF','stroke-width':Math.max(8,Wd*.012),'stroke-opacity':.85,filter:'url(#gglow)',class:'gneon'},svg);
-  sv('polygon',{points:poly(.12),fill:'#0E1E66',stroke:'#C07BFF','stroke-width':Math.max(3,Wd*.004),'stroke-linejoin':'round'},svg);
+  sv('polygon',{points:poly(.12),fill:'none',stroke:'#A24DFF','stroke-width':Math.max(8,Wd*.012),'stroke-opacity':.85,filter:'url(#gglow)',class:'gneon',pathLength:1},svg);
+  sv('polygon',{points:poly(.12),fill:'#0E1E66',stroke:'#C07BFF','stroke-width':Math.max(3,Wd*.004),'stroke-linejoin':'round',class:'gbed',pathLength:1},svg);
   const gz=sv('g',{},svg),gsh=sv('polygon',{points:poly(0),fill:'url(#gsheen)','pointer-events':'none'},svg);
+  // Éclairs blancs de l'allumage, un par case (seulement pendant l'allumage, hors mode allégé).
+  const fl=G.lit===false&&!LITE?cells.map(c=>sv('path',{d:c.d,class:'gfl'},svg)):null;
   const gan=sv('g',{'pointer-events':'none'},svg),ge=sv('g',{},svg),go=sv('g',{filter:'url(#gglow)'},svg),gt=sv('g',{},svg),gl=sv('g',{},svg);
   const zones=cells.map((c,i)=>{
     const isT=tg.includes(i),z=sv('path',{d:c.d,class:'gz'+(isT?' t':''),'data-i':i},gz);
@@ -100,17 +104,23 @@ function gboardBuild(tg){
     return z;
   });
   E.forEach(e=>{e.el=sv('path',{d:e.d,class:'ge'},ge);e.ol=sv('path',{d:e.d,class:'go'},go)});
-  GV={svg,zones,cells,E,cellE,gan,gl,gt,Wd,Ht,sx,sy,narrow};
+  GV={svg,zones,cells,E,cellE,gan,gl,gt,fl,Wd,Ht,sx,sy,narrow};
 }
 // Couleurs, frontières, contours et étiquettes, d'après own(i).
-function gpaint(own){
-  const V0=GV,foes=G.over||G.draw?[]:gfoes();
-  V0.zones.forEach((z,i)=>z.setAttribute('fill',gfill(own(i),foes)));
-  V0.E.forEach(e=>{
-    const oa=e.a<0?-1:own(e.a),ob=e.b<0?-1:own(e.b);
-    e.el.setAttribute('class','ge '+(e.a<0||e.b<0?'bd':oa===ob?'in':'fr'));
-    e.ol.classList.toggle('on',!G.over&&!G.draw&&((oa===G.ch)!==(ob===G.ch)||(G.sel!=null&&(oa===G.sel)!==(ob===G.sel))));
+// Allumage (story 7.1) : une case est encore éteinte tant que son rang n'est pas allumé (G.litRows rangs, depuis l'avant).
+const gdark=i=>G.lit===false&&Math.floor(i/G.size)<G.size-(G.litRows||0);
+function gedges(own){
+  const lit=G.lit===true;
+  GV.E.forEach(e=>{
+    const oa=e.a<0?-1:own(e.a),ob=e.b<0?-1:own(e.b),dk=(e.a>=0&&gdark(e.a))||(e.b>=0&&gdark(e.b));
+    e.el.setAttribute('class','ge '+(dk?'in':e.a<0||e.b<0?'bd':oa===ob?'in':'fr'));
+    e.ol.classList.toggle('on',lit&&!G.over&&!G.draw&&((oa===G.ch)!==(ob===G.ch)||(G.sel!=null&&(oa===G.sel)!==(ob===G.sel))));
   });
+}
+function gpaint(own){
+  const V0=GV,foes=G.over||G.draw||G.lit!==true?[]:gfoes();
+  V0.zones.forEach((z,i)=>z.setAttribute('fill',gdark(i)?GC.dark:gfill(own(i),foes)));
+  gedges(own);
   /* Étiquettes : seulement sur la case d'origine de chaque joueur en lice (nom + catégorie d'origine).
      Les catégories des cases conquises disparaissent : un joueur ne peut être attaqué que sur la sienne. */
   V0.gl.textContent='';
@@ -126,7 +136,7 @@ function gpaint(own){
     let np=Math.max(13,Math.min(C.h*.26,base*k))*Math.min(1.35,1+.08*(size[o]-1));
     const full=G.players[o].name;while(np>11&&gmeasure(full,np,700)>max)np-=.5;const nm=gfit(full,np,700,max);
     const tot=np*1.15+4+cat.length*cp*1.2;let y=V0.cells[i].cy-tot/2;
-    const t=sv('text',{class:'gl','stroke-width':4},V0.gl);
+    const t=sv('text',{class:'gl','stroke-width':4,'data-i':i},V0.gl);if(gdark(i))t.style.opacity='0';
     sv('tspan',{x:f1(V0.cells[i].cx),y:f1(y+np*.9),class:'gn','font-size':f1(np)},t).textContent=nm;y+=np*1.15+4;
     cat.forEach(l=>{sv('tspan',{x:f1(V0.cells[i].cx),y:f1(y+cp*.95),class:'gc','font-size':f1(cp)},t).textContent=l;y+=cp*1.2});
   });
@@ -199,8 +209,54 @@ function gdraw(){
 }
 /* Tirage du premier attaquant à l'ouverture du plateau (story 5.5) : même animation, parmi tous les candidats. */
 function gdrawOpen(){
-  if(G.draw||G.over)return;
+  if(!G||G.draw||G.over||G.lit!=='attente')return false; // seulement quand le plateau allumé attend l'arbitre (story 7.1)
+  G.lit=true;
   gtirage(G.players.map((_,i)=>i),true,true);
+  return true;
+}
+/* ---------- Ouverture du plateau (story 7.1, docs/ux.md §6.1) ----------
+   Fondu au noir (0,8 s), plateau éteint, liseré tracé en 0,9 s (son select), puis rangs allumés de l'avant vers le fond,
+   0,32 s par rang (case au bleu, éclair blanc, nom et catégorie ; sons tick/tock). Le plateau attend ensuite l'arbitre
+   (G.lit = 'attente') : le tirage du premier attaquant ne part que sur « Lancer le tirage » (régie ou « Détails »).
+   G.lit : false pendant l'allumage, 'attente', puis true une fois le tirage lancé. Mode allégé : ni éclair ni halo ;
+   mouvement réduit : plateau entier en fondu de 0,3 s. */
+const LIT={noir:800,pause:500,trace:950,rang:320,fin:500};
+function gallumage(){
+  const g0=G,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,n=G.size,noir=$('gnoir');
+  G.lit=false;G.litRows=0;G.litTrace=false;
+  const ok=()=>G===g0&&G.lit===false;
+  const at=(ms,f)=>{G.litT=setTimeout(()=>{if(ok())f()},ms)};
+  const pret=()=>{G.lit='attente';noir.classList.remove('on');$('gboard').classList.remove('gfade');gridRender()};
+  if(reduce){
+    G.litRows=n;G.litTrace=true;show('grid');$('gboard').classList.add('gfade');gridRender();
+    return at(300,pret);
+  }
+  noir.classList.add('on');
+  at(LIT.noir,()=>{
+    show('grid');gridRender();noir.classList.remove('on');
+    at(LIT.pause,()=>{
+      G.litTrace=true;GV.svg.setAttribute('class','gtrace');snd('select');
+      at(LIT.trace,()=>{
+        const rang=()=>{
+          const y=n-1-G.litRows,V0=GV;G.litRows++;
+          for(let x=0;x<n;x++){
+            const i=y*n+x,o=G.cells[i].owner;
+            V0.zones[i].setAttribute('fill',gfill(o,[]));
+            if(V0.fl){const f=V0.fl[i];f.classList.remove('on');f.getBoundingClientRect();f.classList.add('on')}
+            const t=V0.gl.querySelector('[data-i="'+i+'"]');if(t)t.style.opacity='';
+          }
+          gedges(i=>G.cells[i].owner);
+          snd(G.litRows%2?'tick':'tock');
+          at(G.litRows<n?LIT.rang:LIT.rang+LIT.fin,G.litRows<n?rang:pret);
+        };
+        rang();
+      });
+    });
+  });
+}
+function gallumageStop(){
+  if(G)clearTimeout(G.litT);
+  $('gnoir').classList.remove('on');$('gboard').classList.remove('gfade');
 }
 // Clignotement aléatoire puis mise en avant du candidat tiré, qui devient le joueur en cours. ouv : tirage d'ouverture.
 function gtirage(pool,fresh,ouv){
@@ -239,9 +295,9 @@ function gtirage(pool,fresh,ouv){
 }
 function gbtn(txt,cls,fn){const b=document.createElement('button');b.type='button';b.textContent=txt;if(cls)b.className=cls;b.onclick=fn;return b}
 function gridRender(){
-  const alive=G.players.filter(p=>p.alive).length,tg=G.over||G.draw?[]:gtargets();
-  $('gtitle').textContent=G.over?G.players[G.ch].name+' remporte la partie !':G.draw?(G.drawOpen?'Tirage au sort : qui commence ?':'Retour sur le sol…'):G.players[G.ch].name+' choisit son adversaire';
-  $('ghint').textContent=G.over?'Toutes les cases lui appartiennent.':G.draw?(G.drawOpen?'Tirage au sort du premier attaquant parmi tous les candidats.':'Tirage au sort parmi les candidats '+(G.drawFresh?'qui n’ont pas encore joué.':'en lice.')):'Territoire de '+G.players[G.ch].name+' : '+(G.players[G.ch].gold?'jaune (case d’or)':'violet')+'. Adversaires possibles : bleu clair.'+G.players.filter((q,i)=>q.alive&&q.gold&&i!==G.ch).map(q=>' En jaune : '+q.name+' (case d’or).').join('');
+  const alive=G.players.filter(p=>p.alive).length,tg=G.over||G.draw||G.lit!==true?[]:gtargets();
+  $('gtitle').textContent=G.lit===false?'Le plateau s’allume…':G.lit==='attente'?'Le plateau est prêt':G.over?G.players[G.ch].name+' remporte la partie !':G.draw?(G.drawOpen?'Tirage au sort : qui commence ?':'Retour sur le sol…'):G.players[G.ch].name+' choisit son adversaire';
+  $('ghint').textContent=G.lit!==true?'Présentez les joueurs, puis lancez le tirage au sort du premier attaquant.':G.over?'Toutes les cases lui appartiennent.':G.draw?(G.drawOpen?'Tirage au sort du premier attaquant parmi tous les candidats.':'Tirage au sort parmi les candidats '+(G.drawFresh?'qui n’ont pas encore joué.':'en lice.')):'Territoire de '+G.players[G.ch].name+' : '+(G.players[G.ch].gold?'jaune (case d’or)':'violet')+'. Adversaires possibles : bleu clair.'+G.players.filter((q,i)=>q.alive&&q.gold&&i!==G.ch).map(q=>' En jaune : '+q.name+' (case d’or).').join('');
   if(G.sel==null)G.use.clear();else for(const q of G.use)if(q!==G.ch&&q!==G.sel)G.use.delete(q);
   // Sons (sons.js) : adversaire choisi, case d'or mise en jeu (+5 s), quel que soit l'endroit du choix (écran ou régie).
   if(G.sel!=null&&G.sel!==G.sndSel&&!G.draw&&!G.over)snd('select');G.sndSel=G.sel;
@@ -254,7 +310,10 @@ function gridRender(){
   if(A)gcapture(A);
   const p=$('gpanel');p.textContent='';
   const sol=()=>gdrawPool().pool.length?gbtn('Retourner sur le sol','alt',gdraw):null;
-  if(G.over){
+  if(G.lit!==true){
+    const t=document.createElement('p');t.textContent=G.lit===false?'Le plateau s’allume…':'Présentez les joueurs, puis lancez le tirage au sort du premier attaquant.';p.append(t);
+    if(G.lit==='attente'){const b=gbtn('🎲 Lancer le tirage','',gdrawOpen);b.id='gtirage';p.append(b)}
+  }else if(G.over){
     p.append(gbtn('Nouvelle partie','',backToStart));
   }else if(G.draw){
     const t=document.createElement('p');t.textContent=G.drawOpen?'Tirage au sort du premier attaquant…':'Tirage au sort d’un candidat…';p.append(t);
@@ -326,8 +385,8 @@ function gdetRender(){
 $('gdet').onclick=()=>{GDET=!GDET;gdetRender()};
 gdetRender();
 // Le plateau est dessiné à la largeur réelle de l'écran : on le redessine si elle change, et une fois la police chargée.
-{let rt=0,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=$('gboard').clientWidth;if(G&&!$('grid').hidden&&!gAnimT&&!G.draw&&w!==lw){lw=w;gridRender()}},150)})}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(G&&!$('grid').hidden&&!gAnimT&&!G.draw)gridRender()});
+{let rt=0,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=$('gboard').clientWidth;if(G&&!$('grid').hidden&&!gAnimT&&!G.draw&&G.lit!==false&&w!==lw){lw=w;gridRender()}},150)})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(G&&!$('grid').hidden&&!gAnimT&&!G.draw&&G.lit!==false)gridRender()});
 $('f2').onsubmit=e=>{
   e.preventDefault();
   if(!S.started||S.lock||S.over)return;

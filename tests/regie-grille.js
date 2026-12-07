@@ -9,7 +9,7 @@
    « Lancer le duel », « Démarrer le duel », verdicts, « Retour à la grille » après chaque duel, jusqu'au vainqueur.
    Vérifie aussi que l'écran et la régie montrent le même adversaire choisi et que les boutons font au moins 44 px.
    Le test échoue à la moindre erreur JavaScript ou console.error, dans l'un ou l'autre onglet. */
-const {lancer,ouvrirEcranEtRegie,pause,etape}=require('./serveur.js');
+const {lancer,ouvrirEcranEtRegie,pause,etape,allumerEtTirer}=require('./serveur.js');
 const attendu=(ok,msg)=>{if(!ok)throw new Error(msg)};
 
 async function avancerJusqua(jeu,page,cond,{pas=1000,max=120000,quoi='condition'}={}){
@@ -48,6 +48,7 @@ lancer('regie-grille',async env=>{
   await regie.click('#pdraw');
   await regie.click('#gosubmit');
   await jeu.waitForSelector('#grid:not([hidden])');
+  await allumerEtTirer(jeu,regie); // story 7.1 : « Lancer le tirage » sur la régie
 
   let duels=0,solFait=false,changeFait=false;
   for(;;){

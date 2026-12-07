@@ -12,7 +12,7 @@
      fermé par Échap et par « Fermer », focus rendu ;
    - boutons d'au moins 44 px.
    Le test échoue à la moindre erreur JavaScript ou console.error, dans l'un ou l'autre onglet. */
-const {lancer,ouvrirEcranEtRegie,pause,etape}=require('./serveur.js');
+const {lancer,ouvrirEcranEtRegie,pause,etape,allumerEtTirer}=require('./serveur.js');
 const attendu=(ok,msg)=>{if(!ok)throw new Error(msg)};
 const NOMS=['Léa','Tom','Papa','Zoé'];
 
@@ -96,6 +96,12 @@ lancer('animation',async env=>{
   for(let i=0;i<4;i++)await champs.nth(i).fill(NOMS[i]);
   await regie.click('#gosubmit');
   await jeu.waitForSelector('#grid:not([hidden])');
+  // Plateau allumé, avant le tirage (story 7.1) : présenter les joueurs.
+  await avancerJusqua(jeu,jeu,()=>G.lit==='attente',{pas:250,max:8000,quoi:'plateau allumé'});
+  await regie.waitForFunction(()=>/présent/.test(document.getElementById('ranl').textContent));
+  const pres=await regie.evaluate(()=>({l:animLignes({k:'attente',nb:'4'}),vide:animLignes({k:'attente',nb:''}).length,nb:animFill(ANIM.attente[0][0],{nb:'4'})}));
+  attendu(pres.l.length===2&&pres.vide===2&&pres.nb.startsWith('4 candidats, 4 catégories'),'Répliques de présentation : '+JSON.stringify(pres));
+  await allumerEtTirer(jeu,regie);
   let duels=0;
   for(;;){
     await avancerJusqua(jeu,jeu,()=>!G.draw&&!document.getElementById('gpanel').textContent.includes('Tirage au sort'),{quoi:'fin du tirage'});

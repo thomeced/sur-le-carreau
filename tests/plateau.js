@@ -3,6 +3,11 @@
    (Playwright vient de l'environnement ; rien à installer dans le dépôt. Voir tests/README.md.)
 
    Vérifie, sur une grille 4×4 lancée depuis la régie :
+   - ouverture (story 7.1, horloge arrêtée puis avancée pas à pas) : fondu au noir, plateau éteint (16 cases sombres,
+     noms cachés, liseré pas tracé), phrase « Le plateau s'allume… » pour les lecteurs d'écran seulement, liseré tracé,
+     rangs allumés de l'avant vers le fond avec éclairs, puis attente : liseré qui respire, aucune case violette ni
+     adversaire, « Lancer le tirage » dans « Détails » ; rien ne part seul ; « Lancer le tirage » de la régie inactif
+     et refusé pendant l'allumage, grand bouton ensuite, qui lance le tirage ; un second « tirage » est ignoré ;
    - perspective : le rang du fond est nettement plus étroit que le premier (rapport des boîtes des rangs entre 1,35 et 1,7) ; les cases du fond sont moins hautes ;
    - étiquettes droites et plus petites au fond : noms d'au moins 40 px au premier rang et 28 px au dernier (en pixels
      d'écran) ;
@@ -21,8 +26,53 @@ lancer('plateau',async env=>{
   await regie.setViewportSize({width:390,height:844});
   await regie.waitForSelector('#arb #setup:not([hidden])');
   await regie.selectOption('#gmode','grid');await regie.selectOption('#gsize','4');
-  await regie.click('#pdraw');await regie.click('#gosubmit');
-  await jeu.waitForSelector('#grid:not([hidden])');
+  await regie.click('#pdraw');
+  // Horloge arrêtée avant le lancement : tout l'allumage se déroule pas à pas, au rythme du test.
+  await jeu.clock.pauseAt(await jeu.evaluate(()=>Date.now()+500));
+  await regie.click('#gosubmit');
+
+  etape('ouverture du plateau (story 7.1)');
+  // Fondu au noir de 0,8 s : la régie passe déjà en partie, le bouton du tirage y est inactif.
+  for(let k=0;k<100&&!(await jeu.evaluate(()=>document.getElementById('gnoir').classList.contains('on')));k++)await pause(50);
+  attendu(await jeu.evaluate(()=>document.getElementById('gnoir').classList.contains('on')),'Pas de fondu au noir au lancement');
+  const avance=async ms=>{for(let t=0;t<ms;t+=100){await jeu.clock.runFor(100);await pause(10)}};
+  await avance(850);
+  const eteint=await jeu.evaluate(()=>({grid:!document.getElementById('grid').hidden,svg:document.querySelector('#gboard svg').getAttribute('class'),
+    sombres:[...document.querySelectorAll('#gboard path.gz')].filter(z=>z.getAttribute('fill')==='#0B1548').length,
+    noms:[...document.querySelectorAll('#gboard text.gl')].filter(t=>t.style.opacity==='0').length,lit:G.lit,
+    aide:document.getElementById('gaide').textContent,sr:document.getElementById('gaide').classList.contains('sr')}));
+  attendu(eteint.grid&&eteint.svg==='goff'&&eteint.sombres===16&&eteint.noms===16&&eteint.lit===false,'Plateau éteint : '+JSON.stringify(eteint));
+  attendu(eteint.aide==='Le plateau s’allume…'&&eteint.sr,'Allumage sans message visible : '+JSON.stringify(eteint));
+  await regie.waitForSelector('#rtirage');
+  attendu(await regie.isDisabled('#rtirage'),'« Lancer le tirage » doit être inactif pendant l’allumage');
+  await regie.evaluate(()=>cmd('tirage'));await pause(150);
+  attendu(await jeu.evaluate(()=>G.lit===false&&!G.draw),'Tirage accepté pendant l’allumage');
+  await avance(600);
+  attendu(await jeu.evaluate(()=>document.querySelector('#gboard svg').getAttribute('class'))==='gtrace','Le liseré ne se trace pas');
+  // Rangs allumés de l'avant vers le fond, avec un éclair blanc.
+  await avance(1000);
+  const r1=await jeu.evaluate(()=>{const z=[...document.querySelectorAll('#gboard path.gz')].map(e=>e.getAttribute('fill')==='#0B1548');
+    return{rangs:[0,1,2,3].map(r=>z.slice(r*4,r*4+4).filter(x=>x).length),eclairs:document.querySelectorAll('#gboard .gfl.on').length,n:G.litRows}});
+  attendu(r1.n>=1&&r1.n<4&&r1.rangs[3]===0&&r1.rangs[0]===4&&r1.eclairs>=4,'Allumage de l’avant vers le fond : '+JSON.stringify(r1));
+  await avance(2000);
+  const pret=await jeu.evaluate(()=>({lit:G.lit,draw:G.draw,svg:document.querySelector('#gboard svg').getAttribute('class'),
+    t:document.querySelectorAll('#gboard path.gz.t').length,violet:[...document.querySelectorAll('#gboard path.gz')].filter(z=>z.getAttribute('fill')!=='#2457D6').length,
+    aide:document.getElementById('gaide').textContent,btn:!!document.getElementById('gtirage')}));
+  attendu(pret.lit==='attente'&&!pret.draw&&pret.svg==='gresp'&&pret.t===0&&pret.violet===0&&pret.btn,'Plateau allumé, en attente : '+JSON.stringify(pret));
+  attendu(pret.aide==='Le plateau est prêt : l’arbitre lance le tirage au sort.','Phrase d’attente : « '+pret.aide+' »');
+  // Rien ne bouge tant que l'arbitre n'a pas lancé le tirage.
+  await avance(3000);
+  attendu(await jeu.evaluate(()=>G.lit==='attente'&&!G.draw),'Le tirage est parti tout seul');
+  await regie.waitForSelector('#rtirage:not([disabled])');
+  const rt=await regie.evaluate(()=>{const b=document.getElementById('rtirage');return{h:b.getBoundingClientRect().height,txt:b.textContent,h3:document.querySelector('#rgrid h3').textContent}});
+  attendu(rt.h>=72&&/Lancer le tirage/.test(rt.txt)&&rt.h3==='Le plateau est prêt','Bouton de la régie : '+JSON.stringify(rt));
+  await jeu.clock.resume();
+  await regie.click('#rtirage');
+  await jeu.waitForFunction(()=>G.draw&&G.drawOpen);
+  // Un second « Lancer le tirage » (double clic, ou une fois le tirage fait) est ignoré.
+  await regie.evaluate(()=>cmd('tirage'));await pause(150);
+  attendu(await jeu.evaluate(()=>G.lit===true&&G.draw),'Second tirage accepté');
+
   // Tirage du premier attaquant (story 5.5) : clignotement de 6 s, puis « X commence ! » pendant 2 s.
   await pause(100);
   const ouv=await jeu.evaluate(()=>({draw:G.draw,ouv:G.drawOpen,aide:document.getElementById('gaide').textContent,titre:document.getElementById('gtitle').textContent}));

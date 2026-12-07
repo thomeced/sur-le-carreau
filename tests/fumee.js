@@ -8,7 +8,7 @@
    Chaque duel : un adversaire, « Lancer le duel », « Démarrer le duel », une « Bonne réponse » et un « Passé »
    envoyés par la régie, puis on avance l'horloge simulée (commune aux deux onglets) jusqu'à ce qu'un chrono tombe à 0.
    Le test échoue à la moindre erreur JavaScript ou console.error, dans l'un ou l'autre onglet. */
-const {lancer,ouvrirEcranEtRegie,pause,ouvrirDetails}=require('./serveur.js');
+const {lancer,ouvrirEcranEtRegie,pause,ouvrirDetails,allumerEtTirer}=require('./serveur.js');
 
 // Avance l'horloge simulée par petits pas jusqu'à ce que `cond` soit vraie dans la page.
 async function avancerJusqua(page,cond,{pas=2000,max=120000,quoi='condition'}={}){
@@ -33,6 +33,7 @@ lancer('fumee',async env=>{
   if(!/^4 \/ 4\b/.test(compte))throw new Error('Choix des catégories inattendu : « '+compte+' »');
   await jeu.click('#gosubmit');
   await jeu.waitForSelector('#grid:not([hidden])');
+  await allumerEtTirer(jeu); // story 7.1 : partie configurée sur l'écran, « Lancer le tirage » dans « Détails »
 
   let duels=0;
   for(;;){
