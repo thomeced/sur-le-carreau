@@ -304,10 +304,11 @@ function gridRender(){
   if(G.use.size>(G.sndUse||0))snd('bonus');G.sndUse=G.use.size;
   $('gnote').textContent=G.over?'':G.note;
   if(gAnimT){cancelAnimationFrame(gAnimT);gAnimT=null}
-  const A=G.anim;G.anim=null;
+  // Pendant le retour au plateau (story 7.2, G.hold), la vague attend la fin du dézoom : on garde G.anim.
+  const A=G.anim;if(!G.hold)G.anim=null;
   gboardBuild(tg);
   gpaint(A?i=>A.cells.includes(i)?A.old:G.cells[i].owner:i=>G.cells[i].owner);
-  if(A)gcapture(A);
+  if(A&&!G.hold)gcapture(A);
   const p=$('gpanel');p.textContent='';
   const sol=()=>gdrawPool().pool.length?gbtn('Retourner sur le sol','alt',gdraw):null;
   if(G.lit!==true){
@@ -353,6 +354,8 @@ function startGridDuel(){
     gold:gold?'★ Case d’or : '+gold+(use.length>1?' commencent':' commence')+' avec +'+GOLD_SEC+' s':''});
 }
 function gridAfterDuel(){
+  if(!S||!G||S.retourFait)return; // une seule fois : minuterie de 4 s ou « Retour à la grille » (story 7.2)
+  S.retourFait=true;clearTimeout(S.retourT);
   const w=S.winP,l=S.loseP,a=G.ch,d=G.sel,cells=[];
   // Bord du duel : une case du défenseur voisine d'une case de l'attaquant (départ de la vague de capture).
   let from=[-1,-1];G.cells.forEach((c,i)=>{if(from[0]<0&&c.owner===d){const j=G.cells.findIndex((e,k)=>e.owner===a&&gadj(G.size,i,k));if(j>=0)from=[i,j]}});
@@ -366,9 +369,66 @@ function gridAfterDuel(){
   W.streak=(W.streak||0)+1;G.note='';
   if(W.streak>=GOLD_STREAK){W.streak=0;if(earn){W.gold=true;G.note='★ '+W.name+' gagne la case d’or : '+GOLD_STREAK+' victoires d’affilée, +'+GOLD_SEC+' s à utiliser au début d’un prochain duel.'}}
   aideVictoire(w);
-  show('grid');gridRender();
-  if(earn){const g0=G;setTimeout(()=>{if(G===g0)snd('gold')},900)}
-  if(G.over){const g0=G;setTimeout(()=>{if(G===g0)snd('win')},2400)} // partie gagnée, après la vague de capture
+  const D=gretour(); // transition vers le plateau, puis la vague de capture
+  if(earn){const g0=G;setTimeout(()=>{if(G===g0)snd('gold')},D+900)}
+  if(G.over){const g0=G;setTimeout(()=>{if(G===g0)snd('win')},D+2400)} // partie gagnée, après la vague de capture
+}
+/* ---------- Retour au plateau (story 7.2, docs/ux.md §6.2) ----------
+   Le grand écran du duel (#game, figé à sa place en position fixe) plonge en 0,9 s vers le bord entre les cases des
+   deux duellistes ; le plateau apparaît zoomé ×2,2 sur ce point et se dézoome en 1,3 s ; puis la vague de capture part.
+   Seules transform et opacity sont animées (mode allégé : mêmes mouvements, sans flou). Mouvement réduit : fondu de
+   0,3 s et vague immédiate. Renvoie la durée avant la vague (ms). */
+const RET={plonge:900,zoom:1300,decal:450,Z:2.2};
+function gretour(){
+  const g0=G,game=$('game'),board=$('gboard'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  gretourStop();
+  if(reduce){
+    show('grid');$('grid').classList.add('gfade');gridRender();
+    G.retT=setTimeout(()=>$('grid').classList.remove('gfade'),350);
+    return 0;
+  }
+  const duel=!game.hidden,r=game.getBoundingClientRect();
+  G.hold=true;show('grid');gridRender();
+  // Le duel reste affiché par-dessus, à sa place, le temps de plonger (s'il était à l'écran).
+  if(duel){game.hidden=false;$('end').hidden=false;game.classList.add('dsort');Object.assign(game.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
+  // Point visé : milieu du bord entre une case du perdant et une case du gagnant (départ de la vague).
+  const A=G.anim,V0=GV,br=board.getBoundingClientRect();
+  let px=br.left+br.width/2,py=br.top+br.height/2;
+  const sh=A&&V0.E.find(e=>(e.a===A.from[0]&&e.b===A.from[1])||(e.a===A.from[1]&&e.b===A.from[0]));
+  if(sh){const ctm=V0.svg.getScreenCTM(),q=V0.svg.createSVGPoint();q.x=(sh.c[0][0]+sh.c[3][0])/2;q.y=(sh.c[0][1]+sh.c[3][1])/2;const s=q.matrixTransform(ctm);px=s.x;py=s.y}
+  board.style.transformOrigin=(px-br.left)+'px '+(py-br.top)+'px';
+  board.style.transition='none';board.style.transform='scale('+RET.Z+')';board.style.opacity='0';
+  if(duel){
+    game.style.transformOrigin='50% 45%';void game.offsetWidth;
+    game.style.transition='transform '+RET.plonge/1000+'s cubic-bezier(.5,0,.7,.4),opacity .6s .3s';
+    game.style.transform='translate('+Math.round(px-(r.left+r.width/2))+'px,'+Math.round(py-(r.top+r.height*.45))+'px) scale(.12)';game.style.opacity='0';
+  }
+  const ok=()=>G===g0&&G.hold;
+  G.retT=setTimeout(()=>{
+    if(!ok())return;
+    board.style.transition='transform '+RET.zoom/1000+'s cubic-bezier(.2,.7,.2,1),opacity .5s';board.style.transform='';board.style.opacity='';
+    G.retT=setTimeout(()=>{
+      if(!ok())return;
+      gretourDuel(); // duel masqué, ses styles remis ; le plateau finit de se dézoomer
+      G.retT=setTimeout(()=>{
+        if(!ok())return;
+        gretourStop();G.hold=false;const A2=G.anim;G.anim=null;
+        if(A2&&GV)gcapture(A2);
+      },RET.decal+RET.zoom-RET.plonge);
+    },RET.plonge-RET.decal);
+  },RET.decal);
+  return RET.decal+RET.zoom;
+}
+// Remet le duel et le plateau dans leur état normal (fin de la transition, partie arrêtée).
+function gretourDuel(){
+  const game=$('game');
+  if(game.classList.contains('dsort')){game.classList.remove('dsort');game.removeAttribute('style');if(!$('grid').hidden){game.hidden=true;$('end').hidden=true}}
+}
+function gretourStop(){
+  const board=$('gboard');
+  if(G)clearTimeout(G.retT);
+  gretourDuel();
+  board.style.transition='';board.style.transform='';board.style.opacity='';board.style.transformOrigin='';
 }
 $('wback').onclick=()=>{
   if(!S||!S.pid||S.started||S.counting)return;
@@ -385,8 +445,8 @@ function gdetRender(){
 $('gdet').onclick=()=>{GDET=!GDET;gdetRender()};
 gdetRender();
 // Le plateau est dessiné à la largeur réelle de l'écran : on le redessine si elle change, et une fois la police chargée.
-{let rt=0,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=$('gboard').clientWidth;if(G&&!$('grid').hidden&&!gAnimT&&!G.draw&&G.lit!==false&&w!==lw){lw=w;gridRender()}},150)})}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(G&&!$('grid').hidden&&!gAnimT&&!G.draw&&G.lit!==false)gridRender()});
+{let rt=0,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=$('gboard').clientWidth;if(G&&!$('grid').hidden&&!gAnimT&&!G.draw&&G.lit!==false&&!G.hold&&w!==lw){lw=w;gridRender()}},150)})}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(G&&!$('grid').hidden&&!gAnimT&&!G.draw&&G.lit!==false&&!G.hold)gridRender()});
 $('f2').onsubmit=e=>{
   e.preventDefault();
   if(!S.started||S.lock||S.over)return;

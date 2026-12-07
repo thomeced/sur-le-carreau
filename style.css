@@ -133,7 +133,14 @@ html.lite #gboard svg.gtrace .gneon,html.lite #gboard svg.gtrace .gbed{stroke-da
 @keyframes gflash{from{opacity:.8}to{opacity:0}}
 #gboard svg.gresp .gneon{animation:grespire 2.6s ease-in-out infinite}
 @keyframes grespire{50%{opacity:.45}}
-.gboard.gfade{animation:gfade .3s ease}
+.gfade{animation:gfade .3s ease}
+/* Retour au plateau (story 7.2, docs/ux.md §6.2) : barre dorée de 4 s sous « NOM remporte le duel ! », puis le duel,
+   figé en position fixe (dsort), plonge vers le plateau. */
+.dprog{position:absolute;left:0;right:0;bottom:0;height:10px;background:#F2C44E;transform-origin:0 50%;transform:scaleX(1);pointer-events:none}
+.dprog.on{animation:dprog 4s linear forwards}
+@keyframes dprog{to{transform:scaleX(0)}}
+#game:not(.ph-end) .dprog{display:none}
+#game.dsort{position:fixed;margin:0;box-sizing:border-box;z-index:40;pointer-events:none}
 @keyframes gfade{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.gnoir{transition:none}#gboard svg.gresp .gneon,.gfl.on{animation:none}}
 #rgrid .rtirage{margin:6px 0 0;min-height:88px;font:800 1.4rem/1.2 var(--disp)}

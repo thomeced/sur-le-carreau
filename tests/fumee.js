@@ -67,11 +67,10 @@ lancer('fumee',async env=>{
     // Les chronos tombent : écran de fin du duel, puis retour à la grille.
     await avancerJusqua(jeu,()=>!document.getElementById('end').hidden,{quoi:'fin du duel '+(duels+1)});
     duels++;
-    // « Retour à la grille » : sur la régie seulement (l'écran de fin n'a plus de bouton).
+    // Plus de bouton sur l'écran de fin : retour automatique au plateau après 4 s (story 7.2), barre dorée qui se vide.
     if(await jeu.isVisible('#again'))throw new Error('Le bouton de fin de duel ne doit plus être affiché sur l’écran');
-    await regie.waitForSelector('#ragain:not([hidden])');
-    await regie.click('#ragain');
-    await jeu.waitForSelector('#grid:not([hidden])');
+    if(!(await jeu.evaluate(()=>{const p=document.getElementById('dprog');return !p.hidden&&p.classList.contains('on')&&p.getBoundingClientRect().height>=9})))throw new Error('Barre dorée du retour absente');
+    await avancerJusqua(jeu,()=>!document.getElementById('grid').hidden&&document.getElementById('game').hidden&&!document.getElementById('game').classList.contains('dsort')&&!G.hold,{pas:500,max:8000,quoi:'retour automatique au plateau'});
   }
 
   // Écran du vainqueur.
