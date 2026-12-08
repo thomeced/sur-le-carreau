@@ -105,7 +105,9 @@ const ANIM_TYPE={
   trous:['Il manque des lettres. Votre cerveau, lui, ne doit rien manquer.'],
   indices:['Plusieurs indices à l’écran, une seule réponse. Jouez les détectives.'],
   melange:['Les lettres ont fait la fête toute la nuit, elles sont dans le désordre. Remettez-les en place.'],
-  envers:['Un titre célèbre, mais chaque mot a été remplacé par son contraire. « Départ vers le passé »… Retour vers le futur ! À vous.']
+  envers:['Un titre célèbre, mais chaque mot a été remplacé par son contraire. « Départ vers le passé »… Retour vers le futur ! À vous.'],
+  // Association (story 8.1) : {consigne} = consigne de la catégorie (ou du type), sans majuscule ni point final.
+  assoc:['Un mot va apparaître, et la règle est simple : {consigne}. Vache ? Veau ! Pas le temps de réfléchir.']
 };
 /* Étape de l'animation et valeurs des modèles, d'après l'état reçu de l'écran du jeu.
    null = rien à dire (pas de partie, ou compte à rebours et duel en cours). */
@@ -140,7 +142,8 @@ function animCtx(){
   if(!R||GS.duel&&R.over)return null; // un nouveau duel s'ouvre : on attend son premier message
   if(R.over){const f=fin();return f?{k:'fin',...f}:null}
   if(R.started||R.count)return null; // l'arbitre arbitre : rien d'autre à l'écran
-  return{k:'avant',a:R.names[0],b:R.names[1],cat:R.cat,type:R.type};
+  const cs=String(R.consigne||'').trim().replace(/[\s.!…]+$/,''),consigne=cs.charAt(0).toLowerCase()+cs.slice(1);
+  return{k:'avant',a:R.names[0],b:R.names[1],cat:R.cat,type:R.type,consigne};
 }
 const ANIMST={k:'',n:0,vus:{},rendu:'',cache:false};
 try{ANIMST.cache=localStorage.getItem('slc-anim')==='0'}catch(e){}
@@ -210,7 +213,7 @@ const ANIM_SCRIPT=[
     ['p','L’arbitre lit la consigne affichée (« Annoncez : … »), puis :'],
     ['q','Duel ! [A] contre [B], en [catégorie]. Quarante secondes chacun. Et c’est [A] qui commence. Silence dans la salle… Trois… deux… un…'],
     ['p','Selon le type de catégorie :'],
-    ['ul',['Photos : « Une photo va apparaître. Vous la reconnaissez, vous la dites. Ouvrez grand les yeux. »','Emojis : « Des petits dessins, à vous de les déchiffrer. Ceux qui envoient des emojis toute la journée sont avantagés. Ou pas. »','Mot à trous : « Il manque des lettres. Votre cerveau, lui, ne doit rien manquer. »','Indices : « Plusieurs indices à l’écran, une seule réponse. Jouez les détectives. »','Lettres mélangées : « Les lettres ont fait la fête toute la nuit, elles sont dans le désordre. Remettez-les en place. »','Titres à l’envers : « Un titre célèbre, mais chaque mot a été remplacé par son contraire. « Départ vers le passé »… Retour vers le futur ! À vous. »']]]],
+    ['ul',['Photos : « Une photo va apparaître. Vous la reconnaissez, vous la dites. Ouvrez grand les yeux. »','Emojis : « Des petits dessins, à vous de les déchiffrer. Ceux qui envoient des emojis toute la journée sont avantagés. Ou pas. »','Mot à trous : « Il manque des lettres. Votre cerveau, lui, ne doit rien manquer. »','Indices : « Plusieurs indices à l’écran, une seule réponse. Jouez les détectives. »','Lettres mélangées : « Les lettres ont fait la fête toute la nuit, elles sont dans le désordre. Remettez-les en place. »','Titres à l’envers : « Un titre célèbre, mais chaque mot a été remplacé par son contraire. « Départ vers le passé »… Retour vers le futur ! À vous. »','Association : « Un mot va apparaître, et la règle est simple : donnez le petit de l’animal (ou le contraire, la capitale… selon la catégorie). Vache ? Veau ! Pas le temps de réfléchir. »']]]],
   ['5. Pendant le duel',[
     ['p','Parler peu (les joueurs doivent entendre et réfléchir), mais réagir vite.'],
     ['ul',['Série de bonnes réponses : « Ça va vite, ça va très vite ! », « Ping, pong, ping, pong ! », « Ils sont chauds ce soir ! »','Sur un « Passé » : « Ouh, trois secondes qui s’envolent… », « Pas de honte à passer. Enfin, un petit peu quand même. »','Chrono au rouge : « Attention, ça devient rouge, ça devient chaud ! », « Cinq secondes… vous entendez le tic-tac ? »','Le niveau monte : « On monte d’un niveau ! Fini l’échauffement. », « Là, ça commence à piquer. »']]]],

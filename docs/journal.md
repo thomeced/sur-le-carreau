@@ -358,5 +358,10 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Animateur en 4 poses (images fournies par Ced, alignées sur les pieds). Décor source semi-transparent presque partout : aplati sur la nuit du plateau ; pénombre par un voile noir.
 - `tests/intro.js` refait (il n'est plus instable). Version `2026-11-29b`.
 
+## Type « association » (story 8.1, 8 décembre 2026)
+- Epic E8 ouvert (brainstorm du 07/12, choix de Ced) : stories 8.1 à 8.4 recopiées dans `docs/stories/` depuis le plan du projet claude.ai.
+- Nouveau type `assoc` (🔗) : un mot affiché, on donne le mot associé. Champ `consigne` facultatif par catégorie, annoncé par l'arbitre à la place de la consigne du type, gardé pendant le duel et repris par l'aide à l'animation. Écran : consigne en haut, mot en grand.
+- Nouveau test `tests/association.js` (catégories de test injectées). Version `2026-12-08a`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

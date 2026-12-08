@@ -5,7 +5,8 @@
  *   à voix haute (« Annoncez : Mot à trous, retrouvez le mot complet. ») : phrase courte, « vous » ;
  * - les « indices » : plusieurs pistes visibles d'emblée, affichées en liste (renderInd) ;
  * - le « mot à trous » : lettres cachées au hasard (plus le niveau monte, plus il y en a), affichage en tuiles ;
- * - les « lettres mélangées » (melange) et les « titres à l'envers » (renderEnv), jouables mais pas dans l'éditeur ;
+ * - les « lettres mélangées » (melange), les « titres à l'envers » (renderEnv) et les « associations » (renderAso),
+ *   jouables mais pas dans l'éditeur ;
  * - l'enregistrement dans le navigateur : catégories dans localStorage (clé « slc-perso »),
  *   photos dans IndexedDB (base « slc-perso », magasin « photos »). Tout reste sur cet appareil,
  *   sauf à passer par la sauvegarde en fichier (exportData / importData).
@@ -17,7 +18,9 @@
     photo:{nom:'Photos',icone:'📷',consigne:'Nommez ce que montre la photo.'},
     indices:{nom:'Indices',icone:'🧩',consigne:'Trouvez la réponse qui relie tous les indices.'},
     melange:{nom:'Lettres mélangées',icone:'🔀',consigne:'Remettez les lettres dans l’ordre.'},
-    envers:{nom:'Titres à l’envers',icone:'🙃',consigne:'Retrouvez le vrai titre, écrit avec des mots contraires.'}
+    envers:{nom:'Titres à l’envers',icone:'🙃',consigne:'Retrouvez le vrai titre, écrit avec des mots contraires.'},
+    // Association (story 8.1) : consigne de secours ; chaque catégorie donne en principe la sienne (champ « consigne »).
+    assoc:{nom:'Association',icone:'🔗',consigne:'Donnez le mot qui va avec.'}
   };
   const IND_MIN=2,IND_MAX=5; // nombre d'indices par élément
   const MIN=5; // nombre minimal d'éléments pour qu'une catégorie perso apparaisse dans le jeu
@@ -73,6 +76,20 @@
     q.style.fontSize=Math.max(18,Math.min(52*K,Math.floor(W*.9*2/(L*.58)),Math.floor(W/9)))+'px';
     el.appendChild(q);
   }
+  /* Association (story 8.1) : le mot affiché en grand, sans guillemets, et la consigne de la catégorie rappelée
+     au-dessus en plus petit (« Donnez le petit de l'animal »). */
+  function renderAso(el,disp,cons){
+    el.textContent='';
+    const W=el.clientWidth||320,K=+(el.dataset.big||1),t=String(disp).trim(),box=document.createElement('div');
+    box.className='slcaso-b';el.appendChild(box);
+    if(cons){const c=document.createElement('p');c.className='slcaso-c';c.textContent=String(cons).trim();
+      c.style.fontSize=Math.max(13,Math.min(22*K,Math.floor(W/18)))+'px';box.appendChild(c)}
+    const q=document.createElement('p');q.className='slcaso';q.textContent=t;
+    // Le mot le plus long tient sur une ligne ; deux lignes au plus pour un stimulus de plusieurs mots.
+    const mots=t.split(/\s+/),L=Math.max(4,...mots.map(w=>[...w].length)),T=[...t].length;
+    q.style.fontSize=Math.max(10,Math.min(64*K,Math.floor(W*.9/(L*.62)),Math.floor(W*.9*2/(T*.62)),Math.floor(W/6)))+'px';
+    box.appendChild(q);
+  }
   // Affiche un mot masqué en tuiles, à une taille qui tient dans la largeur de l'élément.
   function renderMot(el,disp){
     el.textContent='';
@@ -115,6 +132,9 @@
       '.slcind{list-style:none;margin:0 auto;padding:.3em .5em;display:grid;gap:.4em;max-width:30em;text-align:left;line-height:1.25;font-family:Poppins,"DM Sans",system-ui,sans-serif;font-weight:600;color:#F4F6FF}'+
       '.slcind li{position:relative;background:rgba(255,255,255,.1);border:.06em solid rgba(157,184,255,.6);border-radius:.3em;padding:.35em .6em .35em 1.5em;overflow-wrap:anywhere}'+
       '.slcenv{margin:0 auto;padding:.4em .5em;max-width:24em;text-align:center;line-height:1.2;font-family:Poppins,"DM Sans",system-ui,sans-serif;font-weight:700;color:#F4F6FF;overflow-wrap:anywhere;text-wrap:balance}'+
+      '.slcaso-b{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0}'+
+      '.slcaso-c{margin:0 auto .35em;padding:0 .5em;text-align:center;line-height:1.2;font-family:Poppins,"DM Sans",system-ui,sans-serif;font-weight:600;color:#C9D6FF;letter-spacing:.01em}'+
+      '.slcaso{margin:0 auto;padding:.1em .4em .2em;max-width:20em;text-align:center;line-height:1.1;font-family:Poppins,"DM Sans",system-ui,sans-serif;font-weight:800;color:#F4F6FF;overflow-wrap:anywhere;text-wrap:balance}'+
       '.slcind li::before{content:"";position:absolute;left:.6em;top:.82em;width:.4em;height:.4em;border-radius:50%;background:#FFC53D}';
     (document.head||document.documentElement).appendChild(st);
   })();
@@ -194,5 +214,5 @@
     return n;
   }
 
-  window.SLC_PERSO={TYPES,MIN,IND_MIN,IND_MAX,autoLevel,autoLevelInd,autoLevelMel,melange,renderEnv,renderInd,masque,renderMot,letters,list,save,newId,putPhoto,getPhoto,delPhoto,allPhotos,prepPhoto,persist,load,exportData,importData};
+  window.SLC_PERSO={TYPES,MIN,IND_MIN,IND_MAX,autoLevel,autoLevelInd,autoLevelMel,melange,renderEnv,renderAso,renderInd,masque,renderMot,letters,list,save,newId,putPhoto,getPhoto,delPhoto,allPhotos,prepPhoto,persist,load,exportData,importData};
 })();

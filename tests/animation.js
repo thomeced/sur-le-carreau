@@ -77,7 +77,7 @@ lancer('animation',async env=>{
   const rares=await regie.evaluate(()=>{
     const v={ch:'Léa',foes:'Tom et Zoé',foe1:'Tom',foe:'Tom',cat:'Pays',orq:'Léa'};
     const r={or:animLignes({k:'or',suite:'choix',...v}),defiOr:animLignes({k:'defiOr',suite:'defi',...v}),dernier:animLignes({k:'dernier',...v}),tirage:animLignes({k:'tirage'})};
-    for(const t of Object.keys(TYPES))r['avant-'+t]=animLignes({k:'avant',a:'Léa',b:'Tom',cat:'Pays',type:t});
+    for(const t of Object.keys(TYPES))r['avant-'+t]=animLignes({k:'avant',a:'Léa',b:'Tom',cat:'Pays',type:t,consigne:'donnez le mot qui va avec'}); // consigne : donnée par animCtx (story 8.1)
     return r;
   });
   attendu(/case d’or/.test(rares.or[0])&&rares.or[1].includes('Léa'),'Case d’or gagnée : '+rares.or.join(' / '));

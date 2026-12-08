@@ -173,7 +173,7 @@ html.lite .gsn{text-shadow:none}
 .gpanel p{margin:0;font-weight:600}
 #card.mot,#acard.mot{font-size:16px;padding:22px 6px;user-select:none}
 #card.ind,#acard.ind{font-size:16px;padding:14px 6px;user-select:none}
-#card.env,#acard.env{font-size:16px;padding:22px 8px;user-select:none}
+#card.env,#acard.env,#card.aso,#acard.aso{font-size:16px;padding:22px 8px;user-select:none}
 #card.pho,#acard.pho{font-size:4rem;padding:8px}
 #card.pho img,#acard.pho img{display:block;max-width:100%;max-height:min(46vh,440px);margin:0 auto;border-radius:4px;object-fit:contain}
 #acard.pho img{max-height:30vh}
@@ -386,7 +386,7 @@ body:has(#game:not([hidden])) .arbadge.on{display:none}
 html.lite .dcdn.pop{animation:none}
 /* Élément en jeu : remplit le grand écran. */
 #game #card{width:100%;height:100%;align-items:center;justify-content:center;margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:8px;font-size:min(16vw,34vh);line-height:1.1}
-#game #card.mot,#game #card.ind,#game #card.env{font-size:16px}
+#game #card.mot,#game #card.ind,#game #card.env,#game #card.aso{font-size:16px}
 #game #card>*{max-width:100%}
 #game #card.pho img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;border-radius:8px}
 #game #card .slcm-l.r{background:#FF9A8F;border-color:#FF9A8F;color:#101B4D}
@@ -524,7 +524,7 @@ html.slc-arb .achr .tm{font:800 1.9rem/1 var(--disp);margin:0}
 html.slc-arb #acard{flex:0 0 auto;width:120px;height:120px;margin:0;padding:4px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:2.6rem;border-width:2px;box-shadow:none;border-radius:10px}
 html.slc-arb #acard.pho{background:#fff}
 html.slc-arb #acard.pho img{max-height:100%;max-width:100%}
-html.slc-arb #acard.mot,html.slc-arb #acard.ind,html.slc-arb #acard.env{font-size:9px;padding:4px}
+html.slc-arb #acard.mot,html.slc-arb #acard.ind,html.slc-arb #acard.env,html.slc-arb #acard.aso{font-size:9px;padding:4px}
 .ameta{min-width:0;display:grid;gap:6px}
 .ameta p{margin:0}
 #actx{font:700 .8rem/1.3 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#B9C8FF}

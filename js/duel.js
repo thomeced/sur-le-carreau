@@ -9,7 +9,7 @@ function card(){
   S.cur=S.pool[l].pop();
   S.lvl=S.cur[2]; // niveau affiché : celui de l'élément tiré
   const P=window.SLC_PERSO,t=S.type;
-  S.disp=t==='trous'&&P?P.masque(S.cur[1],S.cur[2]):t==='melange'&&P?P.melange(S.cur[1],S.cur[2]):t==='photo'?'':t==='indices'?S.cur[3].clues.join('\n'):t==='envers'?S.cur[3].env:S.cur[0];
+  S.disp=t==='trous'&&P?P.masque(S.cur[1],S.cur[2]):t==='melange'&&P?P.melange(S.cur[1],S.cur[2]):t==='photo'?'':t==='indices'?S.cur[3].clues.join('\n'):t==='envers'?S.cur[3].env:t==='assoc'?S.cur[3].aso:S.cur[0];
   showCard();
   precharger();
 }
@@ -26,9 +26,11 @@ function precharger(){
     if(PRE.im.length>12)PRE.im.shift();
   }
 }
-// Carte affichée : emoji (texte), mot à trous ou lettres mélangées (tuiles), photo, indices (liste) ou titre à l'envers. Sert aussi à la page arbitre.
-function paintCard(el,type,disp,img){
-  el.className=type==='trous'||type==='melange'?'mot':type==='photo'?'pho':type==='indices'?'ind':type==='envers'?'env':'';
+// Carte affichée : emoji (texte), mot à trous ou lettres mélangées (tuiles), photo, indices (liste), titre à l'envers
+// ou association (cons : consigne courte rappelée au-dessus du mot). Sert aussi à la page arbitre.
+function paintCard(el,type,disp,img,cons){
+  el.className=type==='trous'||type==='melange'?'mot':type==='photo'?'pho':type==='indices'?'ind':type==='envers'?'env':type==='assoc'?'aso':'';
+  if(type==='assoc'&&window.SLC_PERSO)return SLC_PERSO.renderAso(el,disp,cons);
   if((type==='trous'||type==='melange')&&window.SLC_PERSO)return SLC_PERSO.renderMot(el,disp);
   if(type==='envers'&&window.SLC_PERSO)return SLC_PERSO.renderEnv(el,disp);
   if(type==='indices'&&window.SLC_PERSO)return SLC_PERSO.renderInd(el,disp);
@@ -37,7 +39,7 @@ function paintCard(el,type,disp,img){
 }
 function showCard(){
   if(!S.started){$('card').className='';$('card').textContent='';return}
-  paintCard($('card'),S.type,S.disp,S.cur[3]&&S.cur[3].img);
+  paintCard($('card'),S.type,S.disp,S.cur[3]&&S.cur[3].img,S.consigne||TYPES[S.type].consigne);
 }
 function flash(cls,txt){$('msg').className=cls;$('msg').textContent=txt;clearTimeout(flashT);flashT=setTimeout(()=>{$('msg').className='';$('msg').textContent=''},1000)}
 function render(){
@@ -88,7 +90,7 @@ function revele(){
 }
 function push(){
   if(!(S&&S.oral&&S.link))return;
-  const k=S.cur[0],d={names:S.names,t:S.t.map(Math.round),sc:S.sc,turn:S.turn,card:[k,S.cur[1],S.cur[2]],disp:S.disp,lvl:S.lvl,over:S.over,lock:S.lock,started:S.started,count:S.counting?S.count:0,cat:S.cat,type:S.type,tnom:TYPES[S.type].nom,icone:TYPES[S.type].icone,consigne:TYPES[S.type].consigne,gold:S.gold};
+  const k=S.cur[0],d={names:S.names,t:S.t.map(Math.round),sc:S.sc,turn:S.turn,card:[k,S.cur[1],S.cur[2]],disp:S.disp,lvl:S.lvl,over:S.over,lock:S.lock,started:S.started,count:S.counting?S.count:0,cat:S.cat,type:S.type,tnom:TYPES[S.type].nom,icone:TYPES[S.type].icone,consigne:S.consigne||TYPES[S.type].consigne,ccons:S.consigne?1:0,gold:S.gold};
   // Photo : la vignette n'est envoyée à l'arbitre qu'au changement d'image (et de temps en temps, au cas où).
   if(S.type==='photo'&&S.cur[3]&&(S.imgK!==k||++S.imgN%8===0)){d.img=S.cur[3].thumb;S.imgK=k}
   S.link.send('st',d);
