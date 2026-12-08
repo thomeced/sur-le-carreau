@@ -104,8 +104,8 @@ Brainstorm du 7 décembre 2026, choix de Ced (plan `plans/epic-8-association-sil
 | Story | Titre | Dépend de | Statut |
 |---|---|---|---|
 | [8.1](8.1-type-association.md) | Type « association » (moteur) et consigne propre à chaque catégorie | — | Faite |
-| [8.2](8.2-contenu-association.md) | Contenu « association » : 6 catégories (petits des animaux, habitants, contraires, féminins, capitales, sigles) | 8.1 | En revue (relecture de Ced) |
-| [8.3](8.3-silhouettes-donnees.md) | Silhouettes de pays : chaîne de données (Natural Earth, `silhouettes.js`) | — | Prête |
+| [8.2](8.2-contenu-association.md) | Contenu « association » : 6 catégories (petits des animaux, habitants, contraires, féminins, capitales, sigles) | 8.1 | Faite |
+| [8.3](8.3-silhouettes-donnees.md) | Silhouettes de pays : chaîne de données (Natural Earth, `silhouettes.js`) | — | En revue |
 | [8.4](8.4-type-silhouette.md) | Type « silhouette » et catégorie « Pays en silhouette » (60 pays) | 8.3 | Prête |
 
 Pistes gardées du brainstorm (non retenues pour E8) : ombres chinoises à partir des photos existantes, puzzle qui se révèle, sons (« Qu'est-ce qu'on entend ? »), mélodies du domaine public, départements en silhouette (réutilise 8.3), petit bac (« un animal en B »), expressions à compléter, définitions → mot, « bébés de la soirée » via l'éditeur.

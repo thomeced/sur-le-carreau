@@ -1,0 +1,79 @@
+# Pays en silhouette (story 8.3) : une ligne par pays, champs séparés par « ; ».
+#   code ; réponses ; niveau ; cadre facultatif
+# - code : ADM0_A3 de Natural Earth (presque toujours le code ISO à 3 lettres).
+# - réponses : nom affiché d'abord, puis les variantes acceptées, séparées par « | ».
+# - niveau : 1 = forme connue de tous … 5 = pour connaisseurs ; 12 pays par niveau.
+# - cadre : « ouest sud est nord » en degrés. Seules les terres qui s'y trouvent sont gardées : on écarte ainsi
+#   les territoires lointains (Guyane pour la France, Alaska et Hawaï pour les États-Unis : 48 États seulement,
+#   choix de Ced du 08/12/2026, îles Chatham pour la Nouvelle-Zélande…).
+# Les îlots minuscules sont retirés par le script (voir ILOT dans silhouettes.py).
+
+# Niveau 1 : formes connues de tous
+FRA ; France ; 1 ; -6 41 10 52
+ITA ; Italie ; 1
+CHL ; Chili ; 1 ; -76 -56 -66 -17
+JPN ; Japon ; 1
+AUS ; Australie ; 1 ; 112 -44 154 -10
+USA ; États-Unis|USA|Amérique ; 1 ; -125 24 -66 50
+GBR ; Royaume-Uni|Grande-Bretagne|Angleterre ; 1 ; -9 49 2 61
+ESP ; Espagne ; 1 ; -10 35 5 44
+BRA ; Brésil ; 1 ; -75 -34 -34 6
+IND ; Inde ; 1 ; 68 6 98 36
+MEX ; Mexique ; 1
+CHN ; Chine ; 1
+
+# Niveau 2 : connues
+CAN ; Canada ; 2
+PRT ; Portugal ; 2 ; -10 36 -6 43
+GRC ; Grèce ; 2
+NOR ; Norvège ; 2 ; 4 57 32 72
+ARG ; Argentine ; 2 ; -74 -56 -53 -21
+DEU ; Allemagne ; 2
+ISL ; Islande ; 2
+MDG ; Madagascar ; 2
+NZL ; Nouvelle-Zélande ; 2 ; 166 -48 179 -34
+ZAF ; Afrique du Sud ; 2 ; 16 -35 33 -22
+TUR ; Turquie ; 2
+CUB ; Cuba ; 2
+
+# Niveau 3 : moyennes
+CHE ; Suisse ; 3
+BEL ; Belgique ; 3
+POL ; Pologne ; 3
+SWE ; Suède ; 3
+FIN ; Finlande ; 3
+EGY ; Égypte ; 3
+MAR ; Maroc ; 3
+VNM ; Viêt Nam|Vietnam ; 3
+THA ; Thaïlande ; 3
+IDN ; Indonésie ; 3
+HRV ; Croatie ; 3
+IRL ; Irlande ; 3
+
+# Niveau 4 : difficiles
+AUT ; Autriche ; 4
+NLD ; Pays-Bas|Hollande ; 4 ; 3 50 8 54
+DNK ; Danemark ; 4 ; 8 54 13 58
+UKR ; Ukraine ; 4
+ROU ; Roumanie ; 4
+PER ; Pérou ; 4
+COL ; Colombie ; 4 ; -80 -5 -66 13
+PHL ; Philippines ; 4
+KOR ; Corée du Sud|Corée ; 4 ; 125 33 130 39
+MNG ; Mongolie ; 4
+SAU ; Arabie saoudite ; 4
+IRN ; Iran ; 4
+
+# Niveau 5 : pour connaisseurs
+BEN ; Bénin ; 5
+TGO ; Togo ; 5
+UZB ; Ouzbékistan ; 5
+MWI ; Malawi ; 5
+BOL ; Bolivie ; 5
+PRY ; Paraguay ; 5
+LAO ; Laos ; 5
+KHM ; Cambodge ; 5
+SVN ; Slovénie ; 5
+NPL ; Népal ; 5
+GTM ; Guatemala ; 5
+TUN ; Tunisie ; 5

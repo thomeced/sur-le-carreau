@@ -368,5 +368,9 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Clé `capitales` déjà prise (mot à trous « Capitales du monde ») : la nouvelle s'appelle `aso_capitales`, « La capitale du pays ». TGV écarté des sigles (marque).
 - Régie : réponse attendue plus petite quand elle est longue. Réplique d'animation sans « Vache ? Veau ! », qui ne collait qu'aux petits des animaux. Feuille de relecture pour Ced : https://claude.ai/artifact/9QCB12X9SDHmZuUoMGqfGy. Version `2026-12-08b`.
 
+## Silhouettes de pays (story 8.3, 8 décembre 2026)
+- Natural Earth (Admin 0 Countries 1:50m, domaine public) : le téléchargement direct est bloqué pour Claude, mais un `git sparse-checkout` du dépôt `nvkelso/natural-earth-vector` passe ; rien à lancer sur le Mac de Ced.
+- `tools/silhouettes/silhouettes.py` : cadre par pays (États-Unis : 48 États, choix de Ced ; France sans la Guyane ; Chili sans l'île de Pâques…), îlots sous 0,4 % du plus grand morceau retirés, enclaves gardées (Lesotho), projection locale, Douglas-Peucker. 60 pays, 12 par niveau, 80 Ko. Planche de contrôle relue.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.
