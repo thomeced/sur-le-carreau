@@ -363,5 +363,10 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Nouveau type `assoc` (🔗) : un mot affiché, on donne le mot associé. Champ `consigne` facultatif par catégorie, annoncé par l'arbitre à la place de la consigne du type, gardé pendant le duel et repris par l'aide à l'animation. Écran : consigne en haut, mot en grand.
 - Nouveau test `tests/association.js` (catégories de test injectées). Version `2026-12-08a`.
 
+## Contenu « association » (story 8.2, 8 décembre 2026)
+- 6 catégories `aso_*` (340 éléments) : Le petit de l'animal (40), Les habitants de…, Les contraires, Au féminin, La capitale du pays, Les sigles (60 chacune). Le domaine « Langue et mots » a enfin 3 catégories.
+- Clé `capitales` déjà prise (mot à trous « Capitales du monde ») : la nouvelle s'appelle `aso_capitales`, « La capitale du pays ». TGV écarté des sigles (marque).
+- Régie : réponse attendue plus petite quand elle est longue. Réplique d'animation sans « Vache ? Veau ! », qui ne collait qu'aux petits des animaux. Feuille de relecture pour Ced : https://claude.ai/artifact/9QCB12X9SDHmZuUoMGqfGy. Version `2026-12-08b`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

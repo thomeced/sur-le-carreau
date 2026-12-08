@@ -103,8 +103,8 @@ Brainstorm du 7 décembre 2026, choix de Ced (plan `plans/epic-8-association-sil
 
 | Story | Titre | Dépend de | Statut |
 |---|---|---|---|
-| [8.1](8.1-type-association.md) | Type « association » (moteur) et consigne propre à chaque catégorie | — | En revue |
-| [8.2](8.2-contenu-association.md) | Contenu « association » : 6 catégories (petits des animaux, habitants, contraires, féminins, capitales, sigles) | 8.1 | Prête |
+| [8.1](8.1-type-association.md) | Type « association » (moteur) et consigne propre à chaque catégorie | — | Faite |
+| [8.2](8.2-contenu-association.md) | Contenu « association » : 6 catégories (petits des animaux, habitants, contraires, féminins, capitales, sigles) | 8.1 | En revue (relecture de Ced) |
 | [8.3](8.3-silhouettes-donnees.md) | Silhouettes de pays : chaîne de données (Natural Earth, `silhouettes.js`) | — | Prête |
 | [8.4](8.4-type-silhouette.md) | Type « silhouette » et catégorie « Pays en silhouette » (60 pays) | 8.3 | Prête |
 

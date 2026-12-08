@@ -20,7 +20,10 @@ function arbRender(){
   const rep=R.started&&!R.over&&R.card?R.card[1].split('|').map(x=>x.trim()):null;
   $('arep').hidden=!rep;
   if(rep){const a=rep[0].charAt(0).toUpperCase()+rep[0].slice(1),v=rep.length>1?'Aussi accepté : '+rep.slice(1).join(' / '):'';
-    if($('arept').textContent!==a)$('arept').textContent=a;if($('arepv').textContent!==v)$('arepv').textContent=v}
+    if($('arept').textContent!==a){$('arept').textContent=a;
+      // Réponse longue (sigles développés, story 8.2) : plus petite, pour garder les boutons de verdict à l'écran.
+      $('arept').dataset.l=a.length>50?'3':a.length>30?'2':'1'}
+    if($('arepv').textContent!==v)$('arepv').textContent=v}
   // Consigne à annoncer aux joueurs : en grand avant le départ, réduite à une ligne (icône, type) pendant le duel.
   $('atype').hidden=!R.consigne;
   if(R.consigne)arbConsigne(!R.started||!!R.count);

@@ -532,6 +532,8 @@ html.slc-arb #acard.mot,html.slc-arb #acard.ind,html.slc-arb #acard.env,html.slc
 .arep{display:grid;gap:4px;padding:14px 16px;border-radius:16px;background:#0B1550;border:2px solid var(--ok)}
 .arepl{font:700 .8rem/1.2 var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--ok)}
 #arept{font:800 2.5rem/1.05 var(--disp);overflow-wrap:anywhere}
+#arept[data-l="2"]{font-size:1.75rem;line-height:1.1}
+#arept[data-l="3"]{font-size:1.4rem;line-height:1.15}
 #arepv{font:500 .95rem/1.3 var(--disp);color:#B9C8FF}
 #arepv:empty{display:none}
 .abtns{display:grid;gap:10px;margin-top:4px}

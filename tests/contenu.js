@@ -7,7 +7,7 @@
    - aucun élément ignoré au chargement (format invalide, doublon) : avertissements de la console ;
    - chaque catégorie de categories.js et de photos.js a un domaine de DOMAINES dans DOM_CAT, et DOM_CAT ne cite
      aucune catégorie inexistante ;
-   - quantités face aux objectifs d'E4 : types texte 60 éléments (12 par niveau), photos et emojis 40 (8 par niveau) ;
+   - quantités face aux objectifs d'E4 : types texte 60 éléments (12 par niveau), photos, emojis et « Le petit de l'animal » 40 (8 par niveau) ;
      affichées seulement, sauf avec --strict ;
    - masquage du mot à trous : part de lettres cachées croissante du niveau 1 au niveau 5 (story 4.2) ;
    - tirage équilibré (ptirer, pdraw, pfill) : en 2×2, 3×3 et 4×4, sur 300 tirages chacun, chaque domaine apparaît
@@ -43,12 +43,13 @@ lancer('contenu',async env=>{
 
   etape('quantités');
   const qte=await jeu.evaluate(()=>Object.keys(DATA).filter(k=>!DATA[k].perso).map(k=>{
-    const d=DATA[k],img=d.type==='photo'||d.type==='emoji',obj=img?40:60,parNiv=img?8:12;
+    // Exception (story 8.2) : « Le petit de l'animal » vise 40 (8 par niveau), faute de noms de petits attestés en assez grand nombre.
+    const d=DATA[k],img=d.type==='photo'||d.type==='emoji'||k==='aso_petits',obj=img?40:60,parNiv=img?8:12;
     const niv=LVLS.map(l=>d.items.filter(it=>it[2]===l).length);
     return {k,label:d.label,type:d.type,n:d.items.length,niv,obj,parNiv,ok:d.items.length>=obj&&niv.every(x=>x>=parNiv)};
   }));
   const manque=qte.filter(c=>!c.ok);
-  console.log('Quantités (objectif : texte 60, 12 par niveau ; photo et emoji 40, 8 par niveau) : '+(qte.length-manque.length)+'/'+qte.length+' catégories à l’objectif');
+  console.log('Quantités (objectif : texte 60, 12 par niveau ; photo, emoji et « Le petit de l’animal » 40, 8 par niveau) : '+(qte.length-manque.length)+'/'+qte.length+' catégories à l’objectif');
   for(const c of manque)console.log('  à compléter : '+c.label+' ('+c.type+') '+c.n+'/'+c.obj+', par niveau '+c.niv.join('-'));
   if(STRICT)attendu(!manque.length,manque.length+' catégorie(s) sous l’objectif (--strict)');
 

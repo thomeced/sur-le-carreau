@@ -14,6 +14,7 @@
       réponse en vert puis en rouge (« Passé ») dans le bandeau.
    2. « Arrêter la partie », puis duel simple en « test_assoc2 » : consigne du type.
    3. Grille 2×2 avec les 4 catégories : un duel se joue dans la catégorie du défenseur, avec sa consigne.
+   Une réponse longue (sigle développé de « aso_sigles », story 8.2) s'affiche plus petite sur la régie.
    Le test échoue à la moindre erreur JavaScript ou console.error, dans l'un ou l'autre onglet. */
 const fs=require('fs');
 const path=require('path');
@@ -85,7 +86,7 @@ lancer('association',async env=>{
   attendu(c.txt==='🔗 Annoncez : Association, donnez le petit de l’animal.'&&!c.mini,'Consigne avant le départ : '+JSON.stringify(c));
   // Aide à l'animation (story 1.5) : la 2e réplique reprend la consigne de la catégorie.
   const anim=await regie.textContent('#ranim');
-  attendu(/la règle est simple : donnez le petit de l’animal\. Vache/.test(anim),'Réplique d’animation sans la consigne : '+anim);
+  attendu(/la règle est simple : donnez le petit de l’animal\. Pas le temps/.test(anim),'Réplique d’animation sans la consigne : '+anim);
 
   await demarrer(jeu,regie);
   await jeu.clock.pauseAt(await jeu.evaluate(()=>Date.now()+1000));
@@ -108,6 +109,13 @@ lancer('association',async env=>{
   const vs=ecran.rep.split('|');
   attendu(reg.mot===ecran.mot&&!reg.cons,'Vignette de la régie : '+reg.mot+' ≠ '+ecran.mot);
   attendu(reg.rep.toLowerCase()===vs[0]&&reg.v==='Aussi accepté : '+vs.slice(1).join(' / '),'Réponse et variantes sur la régie : '+JSON.stringify(reg));
+
+  // Réponse longue (story 8.2, sigle développé) : plus petite, boutons de verdict toujours dans l'écran du téléphone.
+  const longue=await regie.evaluate(()=>{const av=[R.card,R.disp];
+    R.card=['aso:unesco',DATA.aso_sigles.items.find(i=>i[3].aso==='UNESCO')[1],4,{aso:'UNESCO'}];R.disp='UNESCO';arbRender();
+    const r={l:document.getElementById('arept').dataset.l,bas:document.getElementById('bpass').getBoundingClientRect().bottom,h:innerHeight};
+    [R.card,R.disp]=av;arbRender();return r});
+  attendu(longue.l==='3'&&longue.bas<=longue.h,'Réponse longue sur la régie : '+JSON.stringify(longue));
 
   etape('bonne réponse puis « Passé » : réponse en vert, puis en rouge');
   const rep1=await jeu.evaluate(()=>repTxt(S.cur));
