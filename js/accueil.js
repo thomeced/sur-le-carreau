@@ -242,7 +242,7 @@ function startDuel(o){
   if(S){clearInterval(S.h);clearInterval(S.cd)}
   aideCartesStop();
   const bo=o.bonus||[0,0];
-  S={names:o.names,t:[o.T+bo[0],o.T+bo[1]],goldUse:o.goldUse||[],gold:o.gold||'',turn:Math.random()<.5?0:1,sc:[0,0],src:o.src,cat:o.cat,type:TYPES[o.type]?o.type:'emoji',disp:'',imgK:null,imgN:0,pid:o.pid||null,pool:null,lvl:1,last:performance.now(),lock:false,over:false,started:false,counting:false,count:0,oral:o.oral,n:0,joues:0};
+  S={names:o.names,t:[o.T+bo[0],o.T+bo[1]],goldUse:o.goldUse||[],gold:o.gold||'',turn:Math.random()<.5?0:1,sc:[0,0],src:o.src,cat:o.cat,type:TYPES[o.type]?o.type:'emoji',consigne:o.consigne||'',disp:'',imgK:null,imgN:0,pid:o.pid||null,pool:null,lvl:1,last:performance.now(),lock:false,over:false,started:false,counting:false,count:0,oral:o.oral,n:0,joues:0};
   fill();card();render();show('game');$('msg').textContent='';$('dcat').textContent=o.cat; // la catégorie seule, sans son type (Ced, 28/11)
   $('dgold').textContent=S.gold;
   $('f2').hidden=$('pass').hidden=o.oral;$('wait').hidden=!o.oral;$('wback').hidden=!S.pid;
@@ -270,7 +270,7 @@ function applyCfg(c){
   }
   if(c.mode==='duel'){
     const d=hasCat(c.cat)&&DATA[c.cat];if(!d)return'Catégorie inconnue sur l’écran du jeu. Rechargez les deux appareils.';
-    startDuel({names:nm(c.names,2),src:d.items,cat:d.label,type:d.type,T:DUEL_SEC*1000,oral:true});return'';
+    startDuel({names:nm(c.names,2),src:d.items,cat:d.label,type:d.type,consigne:d.consigne,T:DUEL_SEC*1000,oral:true});return'';
   }
   return'Mode de jeu inconnu.';
 }

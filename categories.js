@@ -20,6 +20,11 @@
  *     calculé d'après le nombre de lettres ;
  *   - "envers" (titres à l'envers) : items: [["Le Grand Prince", "le petit prince", 1]] (titre d'un film, d'un livre
  *     ou d'une chanson dont les mots sont remplacés par leur contraire, puis le vrai titre et ses variantes, et le niveau).
+ *   - "assoc" (association) : items: [["vache", "veau", 1], ["Paris", "Parisiens|Parisien|Parisienne", 1]] (le mot
+ *     affiché, puis le mot associé et ses variantes, et le niveau, 3 si absent) ; la catégorie dit ce qu'on attend
+ *     dans son champ « consigne » : { label: "Le petit de l'animal", type: "assoc", consigne: "Donnez le nom du petit", items: […] }.
+ * Champ « consigne » (facultatif, tous types) : ce que l'arbitre annonce pour cette catégorie, à la place de la consigne
+ *   du type (« Annoncez : Association, donnez le nom du petit. »). Une consigne vide est ignorée.
  * Les catégories créées avec editeur.html restent dans le navigateur (voir perso.js), pas dans ce fichier.
  * Domaine : chaque catégorie (y compris celles de photos.js) a un domaine dans DOM_CAT, en bas de ce fichier.
  *   Le tirage au hasard d'une partie prend une catégorie par domaine avant d'en reprendre un. Une nouvelle

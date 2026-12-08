@@ -352,7 +352,7 @@ function startGridDuel(){
   const use=[a,d].filter(q=>G.use.has(q)&&G.players[q].gold);
   const gold=use.map(q=>G.players[q].name).join(' et ');
   G.note='';
-  startDuel({names:[G.players[a].name,G.players[d].name],pid:[a,d],src:cat.items,cat:cat.label,type:cat.type,T:G.T,oral:G.oral,
+  startDuel({names:[G.players[a].name,G.players[d].name],pid:[a,d],src:cat.items,cat:cat.label,type:cat.type,consigne:cat.consigne,T:G.T,oral:G.oral,
     bonus:[a,d].map(q=>use.includes(q)?GOLD_SEC*1000:0),goldUse:use,
     gold:gold?'★ Case d’or : '+gold+(use.length>1?' commencent':' commence')+' avec +'+GOLD_SEC+' s':''});
 }

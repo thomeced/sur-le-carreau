@@ -24,6 +24,7 @@ function arbRender(){
   // Consigne à annoncer aux joueurs : en grand avant le départ, réduite à une ligne (icône, type) pendant le duel.
   $('atype').hidden=!R.consigne;
   if(R.consigne)arbConsigne(!R.started||!!R.count);
+  // Vignette de l'élément (association : sans la consigne, déjà dans #atype).
   const fk=R.started?'c|'+R.card[0]+'|'+R.disp+'|'+(R.type==='photo'&&AIMG.k===R.card[0]):'n|'+(R.count||'?');
   if(fk!==AFACE){AFACE=fk;if(R.started)paintCard($('acard'),R.type||'emoji',R.disp!=null?R.disp:R.card[0],AIMG.k===R.card[0]?AIMG.src:null);else{$('acard').className='';$('acard').textContent=R.count||'?'}}
   $('aans').textContent=R.over?'Duel terminé':R.count?'Départ dans '+R.count+'…':!R.started?'Le duel n’a pas encore démarré':'À '+R.names[R.turn]+' (niveau '+R.lvl+') · réponse : '+R.card[1].split('|').join(' / ');
@@ -31,14 +32,17 @@ function arbRender(){
   if(typeof animRender==='function')animRender(); // aide à l'animation (js/animation.js, story 1.5)
 }
 function arbConsigne(grand){
-  const ic=R.icone||'🖼️',nom=R.tnom||'Images',k=grand+'|'+ic+'|'+nom+'|'+R.consigne;
+  const ic=R.icone||'🖼️',nom=R.tnom||'Images',k=grand+'|'+ic+'|'+nom+'|'+R.consigne+'|'+R.ccons;
   if(k===ATK)return;ATK=k; // arbRender tourne toutes les 100 ms : on ne touche au texte que s'il change
   const el=$('atype');el.classList.toggle('mini',!grand);el.textContent='';
   const i=document.createElement('span');i.className='ti';i.setAttribute('aria-hidden','true');i.textContent=ic+' ';el.append(i);
-  if(!grand)return el.append(nom);
+  // Pendant le duel : le nom du type, ou la consigne de la catégorie quand elle a la sienne (story 8.1).
+  if(!grand)return el.append(R.ccons?R.consigne:nom);
   const b=document.createElement('strong');b.textContent='Annoncez : ';el.append(b);
   // « Mot à trous, retrouvez le mot complet. » : la consigne suit le nom du type, sans majuscule.
-  el.append(nom+', '+R.consigne.charAt(0).toLowerCase()+R.consigne.slice(1));
+  // Une consigne de catégorie écrite sans point final (« Donnez le nom du petit ») en reçoit un.
+  const c=R.consigne.trim();
+  el.append(nom+', '+c.charAt(0).toLowerCase()+c.slice(1)+(/[.!?…]$/.test(c)?'':'.'));
 }
 function act(a){if(!L||!R||cool)return;L.send('act',{a,c:R.card[0]});cool=true;arbRender();setTimeout(()=>{cool=false;arbRender()},700)}
 $('bok').onclick=()=>act('ok');

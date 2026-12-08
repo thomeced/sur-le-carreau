@@ -98,6 +98,18 @@ Maquette validée par Ced le 7 décembre 2026 : `docs/ux.md` §6, https://claude
 | [7.2](7.2-retour-plateau.md) | Fin d'un duel : vainqueur 4 s, puis plongée vers le plateau et vague | UX §6.2 | En revue |
 | [7.3](7.3-sacre.md) | Sacre sur la fin du générique, carton jusqu'à « Nouvelle partie », fondu et logo | UX §6.3 | En revue |
 
+## E8 Nouveaux types « association » et « silhouette »
+Brainstorm du 7 décembre 2026, choix de Ced (plan `plans/epic-8-association-silhouettes.md` du projet claude.ai). Deux types qui gardent le principe du duel (stimulus court, réponse orale courte) ; bonus : remplir le domaine `langue`. Ordre : 8.1 → 8.2, puis 8.3 → 8.4.
+
+| Story | Titre | Dépend de | Statut |
+|---|---|---|---|
+| [8.1](8.1-type-association.md) | Type « association » (moteur) et consigne propre à chaque catégorie | — | En revue |
+| [8.2](8.2-contenu-association.md) | Contenu « association » : 6 catégories (petits des animaux, habitants, contraires, féminins, capitales, sigles) | 8.1 | Prête |
+| [8.3](8.3-silhouettes-donnees.md) | Silhouettes de pays : chaîne de données (Natural Earth, `silhouettes.js`) | — | Prête |
+| [8.4](8.4-type-silhouette.md) | Type « silhouette » et catégorie « Pays en silhouette » (60 pays) | 8.3 | Prête |
+
+Pistes gardées du brainstorm (non retenues pour E8) : ombres chinoises à partir des photos existantes, puzzle qui se révèle, sons (« Qu'est-ce qu'on entend ? »), mélodies du domaine public, départements en silhouette (réutilise 8.3), petit bac (« un animal en B »), expressions à compléter, définitions → mot, « bébés de la soirée » via l'éditeur.
+
 ## Ordre de passage
 0.1 → 0.2 → 0.3 → 1.1 → 1.2 → 1.3 → 1.4 → E2 → E3 (3.1 seule) → E4.
 Les stories 1.4 et 0.3 sont indépendantes et peuvent être glissées plus tôt.

@@ -20,11 +20,14 @@ const LITE_MEMO=(()=>{try{
 const LITE=LITE_PARAM_V==='0'?false:
   !(window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb, red, blue)'))||SLC_TV||LITE_MEMO;
 if(LITE)document.documentElement.classList.add('lite');
-/* Types de catégories : « emoji » (par défaut), « trous » (mot à trous), « photo » et « indices ». Chaque élément est
-   ramené à [clé unique, "réponse|variante", niveau, {img, thumb} pour une photo, {clues} pour des indices]. Pour un mot à trous,
+/* Types de catégories : « emoji » (par défaut), « trous » (mot à trous), « photo », « indices », « melange », « envers »
+   et « assoc » (association). Chaque élément est ramené à [clé unique, "réponse|variante", niveau, {img, thumb} pour une
+   photo, {clues} pour des indices, {env} pour un titre à l'envers, {aso} pour une association]. Pour un mot à trous,
    ce que voient les joueurs est calculé à chaque tirage (lettres cachées au hasard). */
 const TYPES=(window.SLC_PERSO&&SLC_PERSO.TYPES)||{emoji:{nom:'Images',consigne:'Nommez ce que montre l’image.'}};
 const typeName=t=>t&&t!=='emoji'&&TYPES[t]?TYPES[t].nom:'';
+// Consigne à annoncer pour une catégorie (DATA[k]) : la sienne si elle en a une (story 8.1), sinon celle de son type.
+const consigneDe=c=>c&&c.consigne||(TYPES[c&&c.type]||TYPES.emoji).consigne;
 /* Niveaux de difficulté de 1 à 5, selon le nombre d'éléments déjà joués dans le duel (bonnes réponses et « Passé »,
    des deux joueurs) : les « Passé » font aussi monter, pour qu'un duel atteigne vraiment les niveaux 4 et 5.
    LVL_CURVE = seuils : éléments 1 à 3 → niveau 1 ; 4 à 6 → 2 ; 7 à 10 → 3 ; 11 à 14 → 4 ; 15 et plus → 5.
@@ -54,6 +57,8 @@ function normItem(type,it){
   }
   if(!Array.isArray(it)||typeof it[0]!=='string'||!it[0]||typeof it[1]!=='string'||!it[1].trim())return null;
   if(type==='envers')return['env:'+it[0].trim(),it[1],LVLS.includes(it[2])?it[2]:3,{env:it[0].trim()}];
+  // Association (story 8.1) : ["stimulus", "réponse|variante", niveau] ; niveau 3 si absent.
+  if(type==='assoc'){const w=it[0].replace(/\s+/g,' ').trim();return w?['aso:'+w.toLowerCase(),it[1],LVLS.includes(it[2])?it[2]:3,{aso:w}]:null}
   if(type==='photo')return['photo:'+it[0],it[1],LVLS.includes(it[2])?it[2]:1,{img:it[0],thumb:typeof it[3]==='string'?it[3]:it[0]}];
   return LVLS.includes(it[2])?[it[0],it[1],it[2]]:null;
 }
@@ -68,7 +73,14 @@ function addCats(src){
       if(seen.has(it[0])){console.warn('Doublon ignoré dans « '+k+' » :',it[0]);return}
       seen.add(it[0]);items.push(it);
     });
-    if(items.length)DATA[k]={label:v.label,type,items,perso:!!v.perso};else console.warn('Catégorie vide ignorée :',k);
+    /* Consigne propre à la catégorie (story 8.1, champ facultatif « consigne ») : prioritaire sur celle du type
+       (consigneDe). Une consigne vide ou qui n'est pas du texte est ignorée : celle du type s'applique. */
+    let consigne='';
+    if(v.consigne!==undefined){
+      if(typeof v.consigne==='string'&&v.consigne.trim())consigne=v.consigne.replace(/\s+/g,' ').trim();
+      else console.warn('Consigne vide ignorée dans « '+k+' » : consigne du type utilisée.');
+    }
+    if(items.length)DATA[k]={label:v.label,type,items,perso:!!v.perso,consigne};else console.warn('Catégorie vide ignorée :',k);
   }
 }
 addCats(typeof CATEGORIES==='undefined'?null:CATEGORIES);
