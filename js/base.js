@@ -21,8 +21,8 @@ const LITE=LITE_PARAM_V==='0'?false:
   !(window.CSS&&CSS.supports&&CSS.supports('color','color-mix(in srgb, red, blue)'))||SLC_TV||LITE_MEMO;
 if(LITE)document.documentElement.classList.add('lite');
 /* Types de catégories : « emoji » (par défaut), « trous » (mot à trous), « photo », « indices », « melange », « envers »
-   et « assoc » (association). Chaque élément est ramené à [clé unique, "réponse|variante", niveau, {img, thumb} pour une
-   photo, {clues} pour des indices, {env} pour un titre à l'envers, {aso} pour une association]. Pour un mot à trous,
+   « assoc » (association) et « silhouette » (pays, story 8.4). Chaque élément est ramené à [clé unique, "réponse|variante", niveau, {img, thumb} pour une
+   photo, {clues} pour des indices, {env} pour un titre à l'envers, {aso} pour une association, {sil} pour une silhouette]. Pour un mot à trous,
    ce que voient les joueurs est calculé à chaque tirage (lettres cachées au hasard). */
 const TYPES=(window.SLC_PERSO&&SLC_PERSO.TYPES)||{emoji:{nom:'Images',consigne:'Nommez ce que montre l’image.'}};
 const typeName=t=>t&&t!=='emoji'&&TYPES[t]?TYPES[t].nom:'';
@@ -58,6 +58,8 @@ function normItem(type,it){
   if(!Array.isArray(it)||typeof it[0]!=='string'||!it[0]||typeof it[1]!=='string'||!it[1].trim())return null;
   if(type==='envers')return['env:'+it[0].trim(),it[1],LVLS.includes(it[2])?it[2]:3,{env:it[0].trim()}];
   // Association (story 8.1) : ["stimulus", "réponse|variante", niveau] ; niveau 3 si absent.
+  // Silhouette (story 8.4) : ["code du pays", "réponse|variante", niveau] ; la forme doit exister dans SILHOUETTES.
+  if(type==='silhouette'){const c=it[0].trim().toUpperCase();return typeof SILHOUETTES!=='undefined'&&SILHOUETTES[c]?['sil:'+c,it[1],LVLS.includes(it[2])?it[2]:3,{sil:c}]:null}
   if(type==='assoc'){const w=it[0].replace(/\s+/g,' ').trim();return w?['aso:'+w.toLowerCase(),it[1],LVLS.includes(it[2])?it[2]:3,{aso:w}]:null}
   if(type==='photo')return['photo:'+it[0],it[1],LVLS.includes(it[2])?it[2]:1,{img:it[0],thumb:typeof it[3]==='string'?it[3]:it[0]}];
   return LVLS.includes(it[2])?[it[0],it[1],it[2]]:null;

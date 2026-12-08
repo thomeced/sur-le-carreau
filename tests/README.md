@@ -24,6 +24,7 @@ node tests/regie-ui.js
 node tests/animation.js
 node tests/wifi.js
 node tests/association.js
+node tests/silhouette.js
 ```
 
 Chaque test sert lui-même le dépôt (`python3 -m http.server` sur un port libre), affiche `OK …` ou `ÉCHEC …` avec la raison, et rend un code de sortie 0 ou 1. `VERBEUX=1 node tests/regie.js` affiche les étapes, pour voir où un test bloque.
@@ -51,6 +52,7 @@ Chaque test sert lui-même le dépôt (`python3 -m http.server` sur un port libr
 | `regie-ui.js` | Régie refaite (story 5.4) en 390×844 : pastille « Écran CODE ✓ », menu « ⋯ » (Échap), titre « Préparez la partie », mode et taille en boutons (la liste masquée suit, 3×3 donne 9 noms), 6 catégories puis « Voir les N autres », « Ajouter… », « Saisir les noms », mini-plateau et « X choisit son adversaire », « A contre B » sans verdicts avant le départ, réponse attendue en 40 px (celle de l'écran), boutons de verdict de 96 et 76 px, « Arrêter la partie » dans le menu. | ~3 s |
 | `son.js` | Son bloqué sur la TV (story 2.9) en 1920×1080 : bandeau « Appuyez sur OK pour le son » (28 px, focus), Échap ne débloque pas, alerte `#rsnd` sur la régie, focus sur « Son » pendant l'intro, OK lance la musique sans passer l'intro, alerte retirée ; rien en sérieux. Imite la règle du navigateur, car Playwright active la page à chaque commande. | ~3 s |
 | `association.js` | Type « association » (story 8.1), écran en 1920×1080 et régie en 390×844, avec 4 catégories de test ajoutées à `categories.js` servi par le test : éléments invalides ignorés, niveau 3 par défaut, consigne vide ignorée ; duel simple avec consigne de la catégorie (encadré « Annoncez : Association, … » avant le départ, réduit à la consigne pendant le duel, réplique « À dire »), stimulus d'au moins 60 px sans guillemets avec la consigne au-dessus, même stimulus sur la régie, variantes dans `#arepv`, réponse en vert puis en rouge ; duel sans consigne (consigne du type) ; grille 2×2 : duel dans la catégorie du défenseur, avec sa consigne. `CAPTURES=dossier` enregistre l'écran et la régie. | ~9 s |
+| `silhouette.js` | Type « silhouette » (story 8.4), écran en 1920×1080 et régie en 390×844 : catégorie « Pays en silhouette » (60 pays, 12 par niveau, formes présentes, code inconnu ignoré, domaine géographie) ; consigne « Annoncez : Silhouette, trouvez le pays. » puis « 🗺️ Silhouette » ; réplique « À dire » ; sur l'écran, le tracé du pays tiré, à ses proportions, assez grand, dans le cadre, sans texte, halo hors mode allégé et aucun en mode allégé ; même tracé dans la vignette de la régie, réponse et variantes ; « Bonne réponse » : nom en vert puis silhouette suivante. `CAPTURES=dossier` enregistre l'écran et la régie. | ~2 s |
 | `serveur.js` | Pas un test : utilitaire commun (serveur local, navigateur, collecte des erreurs, ouverture de l'écran et de la régie reliée). | |
 
 Les deux tests **échouent à la moindre erreur JavaScript ou `console.error`**, dans l'écran comme dans la régie.

@@ -175,6 +175,11 @@ html.lite .gsn{text-shadow:none}
 #card.ind,#acard.ind{font-size:16px;padding:14px 6px;user-select:none}
 #card.env,#acard.env,#card.aso,#acard.aso{font-size:16px;padding:22px 8px;user-select:none}
 #card.pho,#acard.pho{font-size:4rem;padding:8px}
+/* Silhouette de pays (story 8.4) : aplat doré sur fond nuit, sans nom ; halo seulement hors mode allégé. */
+#card.sil,#acard.sil{padding:16px;background:radial-gradient(ellipse at 50% 45%,#0D1A5C,#03040E 75%)}
+#card.sil .slcsil{height:min(44vh,420px)}
+#game #card.sil .slcsil{height:min(62vh,640px);width:92%}
+html:not(.lite) #card.sil .slcsil{filter:drop-shadow(0 0 14px rgba(255,197,61,.45))}
 #card.pho img,#acard.pho img{display:block;max-width:100%;max-height:min(46vh,440px);margin:0 auto;border-radius:4px;object-fit:contain}
 #acard.pho img{max-height:30vh}
 /* Consigne à annoncer (régie) : 24 px gras avant le duel, une ligne discrète pendant. */
@@ -523,6 +528,7 @@ html.slc-arb .achr .tm{font:800 1.9rem/1 var(--disp);margin:0}
 .ahead{display:flex;align-items:center;gap:12px}
 html.slc-arb #acard{flex:0 0 auto;width:120px;height:120px;margin:0;padding:4px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:2.6rem;border-width:2px;box-shadow:none;border-radius:10px}
 html.slc-arb #acard.pho{background:#fff}
+html.slc-arb #acard.sil{padding:8px}
 html.slc-arb #acard.pho img{max-height:100%;max-width:100%}
 html.slc-arb #acard.mot,html.slc-arb #acard.ind,html.slc-arb #acard.env,html.slc-arb #acard.aso{font-size:9px;padding:4px}
 .ameta{min-width:0;display:grid;gap:6px}

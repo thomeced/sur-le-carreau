@@ -5,7 +5,8 @@
  *   à voix haute (« Annoncez : Mot à trous, retrouvez le mot complet. ») : phrase courte, « vous » ;
  * - les « indices » : plusieurs pistes visibles d'emblée, affichées en liste (renderInd) ;
  * - le « mot à trous » : lettres cachées au hasard (plus le niveau monte, plus il y en a), affichage en tuiles ;
- * - les « lettres mélangées » (melange), les « titres à l'envers » (renderEnv) et les « associations » (renderAso),
+ * - les « lettres mélangées » (melange), les « titres à l'envers » (renderEnv), les « associations » (renderAso) et
+ *   les « silhouettes » de pays (renderSil),
  *   jouables mais pas dans l'éditeur ;
  * - l'enregistrement dans le navigateur : catégories dans localStorage (clé « slc-perso »),
  *   photos dans IndexedDB (base « slc-perso », magasin « photos »). Tout reste sur cet appareil,
@@ -20,7 +21,9 @@
     melange:{nom:'Lettres mélangées',icone:'🔀',consigne:'Remettez les lettres dans l’ordre.'},
     envers:{nom:'Titres à l’envers',icone:'🙃',consigne:'Retrouvez le vrai titre, écrit avec des mots contraires.'},
     // Association (story 8.1) : consigne de secours ; chaque catégorie donne en principe la sienne (champ « consigne »).
-    assoc:{nom:'Association',icone:'🔗',consigne:'Donnez le mot qui va avec.'}
+    assoc:{nom:'Association',icone:'🔗',consigne:'Donnez le mot qui va avec.'},
+    // Silhouette (story 8.4) : la forme d'un pays (silhouettes.js), on donne son nom.
+    silhouette:{nom:'Silhouette',icone:'🗺️',consigne:'Trouvez le pays.'}
   };
   const IND_MIN=2,IND_MAX=5; // nombre d'indices par élément
   const MIN=5; // nombre minimal d'éléments pour qu'une catégorie perso apparaisse dans le jeu
@@ -78,6 +81,19 @@
   }
   /* Association (story 8.1) : le mot affiché en grand, sans guillemets, et la consigne de la catégorie rappelée
      au-dessus en plus petit (« Donnez le petit de l'animal »). */
+  /* Silhouette (story 8.4) : la forme du pays `code` (SILHOUETTES de silhouettes.js, boîte de 1000 × 1000, forme
+     centrée), en aplat doré à liseré clair, cadrée sur ses proportions (ratio) avec une petite marge. Aucun nom. */
+  function renderSil(el,code){
+    el.textContent='';
+    const f=typeof SILHOUETTES!=='undefined'&&SILHOUETTES[code];
+    if(!f)return;
+    const B=1000,m=30,r=f.ratio>0?f.ratio:1,w=r>=1?B:B*r,h=r>=1?B/r:B,NS='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
+    svg.setAttribute('viewBox',[(B-w)/2-m,(B-h)/2-m,w+2*m,h+2*m].map(Math.round).join(' '));
+    svg.setAttribute('class','slcsil');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+    p.setAttribute('d',f.d);p.setAttribute('fill-rule','evenodd');
+    svg.appendChild(p);el.appendChild(svg);
+  }
   function renderAso(el,disp,cons){
     el.textContent='';
     const W=el.clientWidth||320,K=+(el.dataset.big||1),t=String(disp).trim(),box=document.createElement('div');
@@ -133,6 +149,8 @@
       '.slcind li{position:relative;background:rgba(255,255,255,.1);border:.06em solid rgba(157,184,255,.6);border-radius:.3em;padding:.35em .6em .35em 1.5em;overflow-wrap:anywhere}'+
       '.slcenv{margin:0 auto;padding:.4em .5em;max-width:24em;text-align:center;line-height:1.2;font-family:Poppins,"DM Sans",system-ui,sans-serif;font-weight:700;color:#F4F6FF;overflow-wrap:anywhere;text-wrap:balance}'+
       '.slcaso-b{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:0}'+
+      '.slcsil{display:block;width:100%;height:100%;max-width:100%;max-height:100%;overflow:visible}'+
+      '.slcsil path{fill:#FFC53D;stroke:#FFF3C4;stroke-width:1.5px;stroke-linejoin:round;vector-effect:non-scaling-stroke}'+
       '.slcaso-c{margin:0 auto .35em;padding:0 .5em;text-align:center;line-height:1.2;font-family:Poppins,"DM Sans",system-ui,sans-serif;font-weight:600;color:#C9D6FF;letter-spacing:.01em}'+
       '.slcaso{margin:0 auto;padding:.1em .4em .2em;max-width:20em;text-align:center;line-height:1.1;font-family:Poppins,"DM Sans",system-ui,sans-serif;font-weight:800;color:#F4F6FF;overflow-wrap:anywhere;text-wrap:balance}'+
       '.slcind li::before{content:"";position:absolute;left:.6em;top:.82em;width:.4em;height:.4em;border-radius:50%;background:#FFC53D}';
@@ -214,5 +232,5 @@
     return n;
   }
 
-  window.SLC_PERSO={TYPES,MIN,IND_MIN,IND_MAX,autoLevel,autoLevelInd,autoLevelMel,melange,renderEnv,renderAso,renderInd,masque,renderMot,letters,list,save,newId,putPhoto,getPhoto,delPhoto,allPhotos,prepPhoto,persist,load,exportData,importData};
+  window.SLC_PERSO={TYPES,MIN,IND_MIN,IND_MAX,autoLevel,autoLevelInd,autoLevelMel,melange,renderEnv,renderAso,renderSil,renderInd,masque,renderMot,letters,list,save,newId,putPhoto,getPhoto,delPhoto,allPhotos,prepPhoto,persist,load,exportData,importData};
 })();

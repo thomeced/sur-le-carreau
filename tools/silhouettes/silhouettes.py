@@ -21,7 +21,8 @@ Pour chaque pays de liste.txt :
 4. mise à l'échelle dans une boîte de 1000 × 1000 (proportions gardées), coordonnées entières ;
 5. chemin SVG « d » (à remplir avec fill-rule="evenodd") et ratio = largeur / hauteur.
 
-Sorties : silhouettes.js à la racine (const SILHOUETTES={code:{d, ratio}}, à ne pas modifier à la main) et
+Sorties : silhouettes.js à la racine (const SILHOUETTES={code:{d, ratio}} et SILHOUETTES_PAYS, les éléments de la
+catégorie « Pays en silhouette » ; à ne pas modifier à la main) et
 tools/silhouettes/planche.html (planche de contrôle à ouvrir dans un navigateur, non versionnée).
 """
 import json, math, os, sys, urllib.request
@@ -194,7 +195,10 @@ def main():
           f'   Chaque forme tient dans une boîte de {BOITE} × {BOITE} (nord en haut) ; d : chemin SVG à remplir en\n'
           '   fill-rule="evenodd" ; ratio : largeur / hauteur. */\n'
           'const SILHOUETTES = {\n' +
-          ',\n'.join(f'  {c}: {json.dumps(formes[c], ensure_ascii=False)}' for c in codes) + '\n};\n')
+          ',\n'.join(f'  {c}: {json.dumps(formes[c], ensure_ascii=False)}' for c in codes) + '\n};\n'
+          '/* Éléments de la catégorie « Pays en silhouette » (story 8.4, lue par categories.js) : [code, réponses, niveau]. */\n'
+          'const SILHOUETTES_PAYS = [\n' +
+          ',\n'.join('  ' + json.dumps([p['code'], p['rep'], p['niv']], ensure_ascii=False) for p in pays) + '\n];\n')
     octets = len(js.encode('utf-8'))
     par_niv = {n: sum(1 for p in pays if p['niv'] == n) for n in range(1, 6)}
     print(f'{len(formes)} pays, par niveau {par_niv}, {octets / 1000:.0f} Ko (maximum {MAX_OCTETS // 1000} Ko)')

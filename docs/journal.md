@@ -372,5 +372,9 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Natural Earth (Admin 0 Countries 1:50m, domaine public) : le téléchargement direct est bloqué pour Claude, mais un `git sparse-checkout` du dépôt `nvkelso/natural-earth-vector` passe ; rien à lancer sur le Mac de Ced.
 - `tools/silhouettes/silhouettes.py` : cadre par pays (États-Unis : 48 États, choix de Ced ; France sans la Guyane ; Chili sans l'île de Pâques…), îlots sous 0,4 % du plus grand morceau retirés, enclaves gardées (Lesotho), projection locale, Douglas-Peucker. 60 pays, 12 par niveau, 80 Ko. Planche de contrôle relue.
 
+## Type « silhouette » (story 8.4, 8 décembre 2026)
+- Nouveau type `silhouette` (🗺️) et catégorie « Pays en silhouette » (60 pays) : les éléments sont générés avec les formes dans `silhouettes.js` (`SILHOUETTES_PAYS`), `liste.txt` reste la seule source.
+- Écran : SVG doré à liseré clair, jusqu'à 62 % de la hauteur, halo hors mode allégé ; régie : même SVG dans la vignette. Nouveau test `tests/silhouette.js` ; lignes A3.12 et A3.13 ajoutées au test réel. Version `2026-12-08d`. Epic E8 terminé.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.
