@@ -58,6 +58,8 @@ Si tu n'as pas le temps de tout faire : ces 6 points disent déjà l'essentiel.
 | A3.8 | Verdicts : délai entre le toucher et la TV : … (instantané / moins d'1 s / plus) | | |
 | A3.9 | Vague de capture à la fin du duel (sur la TV, case par case depuis la story 2.2) : **plus de débordement hors des cases ?** fluide ou saccadée ? durée suffisante ? | ❌ 27/11 (`2026-11-27r`), ❌ 28/11 (`2026-11-28a`), ✅ 28/11 (`2026-11-28b`) | Débordement corrigé par le mode allégé, détecté sur la TV depuis la story 2.7 (la TV s'annonçait tantôt `SMART-TV; Linux; Tizen 8.0`, tantôt `X11; Linux i686 … SamsungBrowser/7.0`). OK au test de Ced le 28/11. |
 | A3.10 | « Retourner sur le sol » : tirage au sort animé, fluide | | |
+| A3.12 | Pays en silhouette (story 8.4) : la forme dorée se voit bien à 3 m sur la TV (taille, liseré, halo hors mode allégé), aucun nom visible ; même silhouette sur le téléphone ; pays faits d'îles (Indonésie, Philippines, Grèce) reconnaissables | | |
+| A3.13 | Associations (stories 8.1 et 8.2) : consigne en haut du cadre lisible à 3 m, mot en grand ; sur le téléphone, réponse longue (sigle) lisible sans cacher « Passé » | | |
 | A3.11 | Partie jusqu'au bout : « … a conquis tout le sol ! », puis retour à la configuration sur le téléphone | | |
 
 ### A4. Incidents

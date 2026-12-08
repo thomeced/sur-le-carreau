@@ -23,6 +23,8 @@
  *   - "assoc" (association) : items: [["vache", "veau", 1], ["Paris", "Parisiens|Parisien|Parisienne", 1]] (le mot
  *     affiché, puis le mot associé et ses variantes, et le niveau, 3 si absent) ; la catégorie dit ce qu'on attend
  *     dans son champ « consigne » : { label: "Le petit de l'animal", type: "assoc", consigne: "Donnez le nom du petit", items: […] }.
+ *   - "silhouette" (story 8.4) : items: [["FRA", "France", 1], ["USA", "États-Unis|USA", 1]] (le code du pays dans
+ *     SILHOUETTES de silhouettes.js, puis la réponse et ses variantes, et le niveau) ; un code sans forme est ignoré.
  * Champ « consigne » (facultatif, tous types) : ce que l'arbitre annonce pour cette catégorie, à la place de la consigne
  *   du type (« Annoncez : Association, donnez le nom du petit. »). Une consigne vide est ignorée.
  * Les catégories créées avec editeur.html restent dans le navigateur (voir perso.js), pas dans ce fichier.
@@ -1665,6 +1667,14 @@ const CATEGORIES = {
     ],
   },
 
+  /* Pays en silhouette (story 8.4) : éléments générés avec les formes dans silhouettes.js (chargé avant ce fichier),
+     à partir de tools/silhouettes/liste.txt : [code du pays, réponses, niveau]. */
+  pays_silhouette: {
+    label: "Pays en silhouette",
+    type: "silhouette",
+    items: typeof SILHOUETTES_PAYS !== "undefined" ? SILHOUETTES_PAYS : [],
+  },
+
   /* Associations (story 8.2) : le mot affiché, la réponse attendue et ses variantes, le niveau ; chaque catégorie
      a sa consigne, annoncée par l'arbitre. Gentilés : pluriel d'abord, puis masculin et féminin. */
   aso_petits: {
@@ -2091,7 +2101,7 @@ const DOMAINES = {
 };
 const DOM_CAT = {
   // Géographie
-  aso_habitants: "geo", aso_capitales: "geo",
+  aso_habitants: "geo", aso_capitales: "geo", pays_silhouette: "geo",
   capitales: "geo", villes: "geo", departements: "geo", geographie: "geo", ind_villes: "geo", ind_pays: "geo",
   vrac_pays: "geo", pho_drapeaux: "geo", pho_monuments: "geo",
   // Histoire

@@ -9,7 +9,7 @@ function card(){
   S.cur=S.pool[l].pop();
   S.lvl=S.cur[2]; // niveau affiché : celui de l'élément tiré
   const P=window.SLC_PERSO,t=S.type;
-  S.disp=t==='trous'&&P?P.masque(S.cur[1],S.cur[2]):t==='melange'&&P?P.melange(S.cur[1],S.cur[2]):t==='photo'?'':t==='indices'?S.cur[3].clues.join('\n'):t==='envers'?S.cur[3].env:t==='assoc'?S.cur[3].aso:S.cur[0];
+  S.disp=t==='trous'&&P?P.masque(S.cur[1],S.cur[2]):t==='melange'&&P?P.melange(S.cur[1],S.cur[2]):t==='photo'?'':t==='indices'?S.cur[3].clues.join('\n'):t==='envers'?S.cur[3].env:t==='assoc'?S.cur[3].aso:t==='silhouette'?S.cur[3].sil:S.cur[0];
   showCard();
   precharger();
 }
@@ -27,10 +27,11 @@ function precharger(){
   }
 }
 // Carte affichée : emoji (texte), mot à trous ou lettres mélangées (tuiles), photo, indices (liste), titre à l'envers
-// ou association (cons : consigne courte rappelée au-dessus du mot). Sert aussi à la page arbitre.
+// association (cons : consigne courte rappelée au-dessus du mot) ou silhouette de pays (disp = code). Sert aussi à la page arbitre.
 function paintCard(el,type,disp,img,cons){
-  el.className=type==='trous'||type==='melange'?'mot':type==='photo'?'pho':type==='indices'?'ind':type==='envers'?'env':type==='assoc'?'aso':'';
+  el.className=type==='trous'||type==='melange'?'mot':type==='photo'?'pho':type==='indices'?'ind':type==='envers'?'env':type==='assoc'?'aso':type==='silhouette'?'sil':'';
   if(type==='assoc'&&window.SLC_PERSO)return SLC_PERSO.renderAso(el,disp,cons);
+  if(type==='silhouette'&&window.SLC_PERSO)return SLC_PERSO.renderSil(el,disp);
   if((type==='trous'||type==='melange')&&window.SLC_PERSO)return SLC_PERSO.renderMot(el,disp);
   if(type==='envers'&&window.SLC_PERSO)return SLC_PERSO.renderEnv(el,disp);
   if(type==='indices'&&window.SLC_PERSO)return SLC_PERSO.renderInd(el,disp);
