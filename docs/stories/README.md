@@ -115,7 +115,7 @@ Idée de Ced du 8 décembre 2026 (plan `plans/epic-9-specialistes.md` du projet 
 
 | Story | Titre | Dépend de | Statut |
 |---|---|---|---|
-| [9.1](9.1-specialistes.md) | Catégorie attribuée à un joueur (depuis la liste des noms), gardée au « Nouveau tirage » et d'une partie à l'autre | — | En revue |
+| [9.1](9.1-specialistes.md) | Catégorie attribuée à un joueur (depuis la liste des noms), gardée au « Nouveau tirage » et d'une partie à l'autre | — | En revue (PR #70) |
 
 ## Ordre de passage
 0.1 → 0.2 → 0.3 → 1.1 → 1.2 → 1.3 → 1.4 → E2 → E3 (3.1 seule) → E4.
