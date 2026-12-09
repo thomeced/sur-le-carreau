@@ -87,7 +87,7 @@ Choix faits par Ced le 28/11 sur le banc d'écoute : https://claude.ai/artifact/
 
 | Story | Titre | Exigences | Statut |
 |---|---|---|---|
-| [6.1](6.1-sons-plateau.md) | Nouveaux sons (pistes Plateau et Néon), adversaire choisi, bonus, partie gagnée, pulsation pendant le duel | — | En revue (PR #72) |
+| [6.1](6.1-sons-plateau.md) | Nouveaux sons (pistes Plateau et Néon), adversaire choisi, bonus, partie gagnée, pulsation pendant le duel | — | En revue |
 
 ## E7 Transitions
 Maquette validée par Ced le 7 décembre 2026 : `docs/ux.md` §6, https://claude.ai/artifact/2hsVVEMvgpyXCU3qswtq89 (sans message en haut du plateau).
