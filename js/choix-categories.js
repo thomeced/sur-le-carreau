@@ -28,12 +28,42 @@ function ptirer(n,deja){
   }
   return res;
 }
-function pdraw(){PICK=ptirer(pneed(),[])}
+// Les catégories attribuées à un joueur (story 9.1, specKeys dans js/grille.js) restent toujours dans PICK :
+// le tirage complète autour d'elles, et « Retirer au hasard » ne les touche pas.
+function pdraw(){const sp=specKeys();PICK=sp.concat(ptirer(Math.max(0,pneed()-sp.length),sp))}
 function pfill(){const add=ptirer(Math.max(0,pneed()-PICK.length),PICK);PICK.push(...add);return add.length}
-function ptrim(){const n=Math.max(0,PICK.length-pneed());for(let i=0;i<n;i++)PICK.splice(Math.floor(Math.random()*PICK.length),1);return n}
+function ptrim(){
+  const sp=specKeys(),n=Math.max(0,PICK.length-pneed());let r=0;
+  for(;r<n;r++){const libres=PICK.filter(k=>!sp.includes(k));if(!libres.length)break;PICK.splice(PICK.indexOf(libres[Math.floor(Math.random()*libres.length)]),1)}
+  return r;
+}
+/* Met une catégorie attribuée dans PICK si elle n'y est pas. Grille complète : elle prend la place de `ancienne`
+   (l'ancienne spécialité du joueur, si elle est encore là et libre), sinon d'une catégorie libre prise au hasard.
+   Renvoie la catégorie retirée, ou ''. */
+function pspecAjoute(k,ancienne){
+  if(!k||PICK.includes(k))return'';
+  let out='';
+  if(PICK.length>=pneed()){
+    const sp=specKeys(),libres=PICK.filter(x=>!sp.includes(x));
+    out=libres.includes(ancienne)?ancienne:libres.length?libres[Math.floor(Math.random()*libres.length)]:'';
+    if(out)PICK.splice(PICK.indexOf(out),1);
+  }
+  PICK.push(k);return out;
+}
+// Toutes les spécialités en jeu dans PICK (catégories perso arrivées plus tard, grille agrandie…).
+function pspecTout(){for(const k of specKeys())pspecAjoute(k,'')}
+// Choix d'une catégorie pour le joueur i dans sa liste (k = '' : au hasard).
+function pspecMet(i,k){
+  const avant=specs()[i]||'';
+  if(k&&specQui(k)>=0&&specQui(k)!==i){gspecMaj();return} // déjà prise (liste grisée : ne devrait pas arriver)
+  SPEC[i]=k;joueursSave();PTOUCH=true;
+  if(k){const out=pspecAjoute(k,avant);pnote(plabel(k)+' attribuée à '+nomDe(i)+(out?', '+plabel(out)+' retirée':'')+'.')}
+  else pnote(nomDe(i)+' repasse au hasard'+(avant?' ('+plabel(avant)+' reste dans la partie)':'')+'.');
+  gspecMaj();pickRender();
+}
 // Après un (re)chargement des catégories : on garde le choix du joueur, ou on refait le tirage s'il n'y a pas touché
 // (ainsi les catégories perso, chargées un peu après, entrent dans le tirage de départ).
-function pickSync(){PICK=PICK.filter(k=>DATA[k]);if(!PTOUCH)pdraw();pickRender()}
+function pickSync(){PICK=PICK.filter(k=>DATA[k]);if(!PTOUCH)pdraw();else pspecTout();pickRender()}
 // Avertissements non bloquants sur une catégorie choisie.
 const flagRe=/[\u{1F1E6}-\u{1F1FF}]{2}/u;
 // Les drapeaux dépendent de l'appareil qui affiche le jeu : sur la régie, c'est l'écran du jeu qui compte.
@@ -60,10 +90,15 @@ function pickRender(focus){
     g.className='pgroup';c.className='chips';h.textContent=(TYPES[t].icone?TYPES[t].icone+' ':'')+TYPES[t].nom+' ('+ks.length+')';
     for(const k of ks){
       const w=pwarnOf(k),ch=document.createElement('span'),nm=document.createElement('span'),ct=document.createElement('span'),x=document.createElement('button');
-      ch.className='chip'+(w.length?' warn':'');nm.className='cn';ct.className='ci';
-      nm.textContent=(w.length?'⚠ ':'')+plabel(k);ct.textContent=DATA[k].items.length;ct.title=pplural(DATA[k].items.length,'élément');
-      x.type='button';x.textContent='✕';x.dataset.k=k;x.setAttribute('aria-label','Retirer '+plabel(k));
-      x.onclick=()=>{const i=PICK.indexOf(k);PTOUCH=true;PICK.splice(i,1);pickRender('rm:'+k)};
+      const j=specQui(k); // catégorie attribuée à un joueur (story 9.1) : son nom sur la puce
+      ch.className='chip'+(w.length?' warn':'')+(j>=0?' spec':'');nm.className='cn';ct.className='ci';
+      nm.textContent=(w.length?'⚠ ':'')+plabel(k)+(j>=0?' · '+nomDe(j):'');ct.textContent=DATA[k].items.length;ct.title=pplural(DATA[k].items.length,'élément');
+      x.type='button';x.textContent='✕';x.dataset.k=k;x.setAttribute('aria-label','Retirer '+plabel(k)+(j>=0?', spécialité de '+nomDe(j):''));
+      x.onclick=()=>{
+        const i=PICK.indexOf(k),q=specQui(k);PTOUCH=true;PICK.splice(i,1);
+        if(q>=0){SPEC[q]='';joueursSave();gspecMaj();pnote(plabel(k)+' retirée : '+nomDe(q)+' repasse au hasard.')}
+        pickRender('rm:'+k);
+      };
       ch.append(nm,ct,x);c.appendChild(ch);
       for(const m of w)warns.push(plabel(k)+' : '+m+'.');
     }
@@ -109,7 +144,7 @@ function pickRender(focus){
     if(el)el.focus();
   }
 }
-$('pdraw').onclick=()=>{PTOUCH=true;pdraw();pnote('Nouveau tirage : '+pplural(PICK.length,'catégorie')+'.');pickRender()};
+$('pdraw').onclick=()=>{PTOUCH=true;pdraw();const g=specKeys().length;pnote('Nouveau tirage : '+pplural(PICK.length,'catégorie')+(g?' ('+pplural(g,'spécialité')+' gardée'+(g>1?'s':'')+')':'')+'.');pickRender()};
 $('pfill').onclick=()=>{PTOUCH=true;const n=pfill();pnote(pplural(n,'catégorie')+' ajoutée'+(n>1?'s':'')+' au hasard.');pickRender();$('pdraw').focus()};
 $('ptrim').onclick=()=>{PTOUCH=true;const n=ptrim();pnote(pplural(n,'catégorie')+' retirée'+(n>1?'s':'')+' au hasard.');pickRender();$('pdraw').focus()};
 function gmodeRender(){
@@ -144,7 +179,7 @@ function catsUI(){
 }
 $('gmode').onchange=gmodeRender;
 $('gsize').onchange=()=>{
-  gnamesRender();
+  gnamesRender();pspecTout(); // les joueurs qui réapparaissent retrouvent leur spécialité
   // Grille agrandie : on complète au hasard. Grille réduite : rien n'est retiré sans l'accord du joueur.
   const n=pfill();if(n)pnote(n+' catégorie'+(n>1?'s':'')+' ajoutée'+(n>1?'s':'')+' au hasard pour la grille '+psize()+'.');
   pickRender();
@@ -157,8 +192,10 @@ function startGrid(o){
   if(S){clearInterval(S.h);clearInterval(S.cd)}
   aideCartesStop();
   const size=o.size,n=size*size,names=o.names;
-  const keys=shuffle(o.keys.slice());
-  G={size,n,players:names.map(name=>({name,alive:true,streak:0,gold:false})),cells:names.map((_,i)=>({cat:keys[i%keys.length],owner:i})),
+  // Spécialistes (story 9.1) : chacun reçoit sa catégorie sur sa case ; les autres catégories sont mélangées sur les autres.
+  const spec=Array.isArray(o.spec)?o.spec:[],keys=shuffle(o.keys.filter(k=>!spec.includes(k)));
+  const cat=names.map((_,i)=>spec[i]||keys.shift());
+  G={size,n,players:names.map((name,i)=>({name,alive:true,streak:0,gold:false,spec:!!spec[i]})),cells:names.map((_,i)=>({cat:cat[i],owner:i})),
      ch:0,sel:null,anim:null,draw:false,drawOpen:false,drawT:null,played:new Set(),use:new Set(),note:'',seed:Math.floor(Math.random()*4294967296),shape:null,over:false,T:DUEL_SEC*1000,oral:true,lit:false,litRows:0,litT:null};
   S=null;
   gallumage(); // le plateau s'allume rang par rang, puis attend « Lancer le tirage » (story 7.1) avant le tirage du premier attaquant (gdrawOpen)

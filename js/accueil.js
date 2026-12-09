@@ -184,7 +184,8 @@ function gridState(){
   if(!G||$('grid').hidden&&G.lit!==false)return null;
   if(G.over)return{over:1};
   // Ouverture du plateau (story 7.1) : allumage (pret 0), puis attente de « Lancer le tirage » (pret 1).
-  if(G.lit!==true)return{attente:1,pret:G.lit==='attente'?1:0,nb:G.players.length,mini:{n:G.size,c:G.cells.map(c=>c.owner),or:G.players.map(()=>0)}};
+  if(G.lit!==true)return{attente:1,pret:G.lit==='attente'?1:0,nb:G.players.length,mini:{n:G.size,c:G.cells.map(c=>c.owner),or:G.players.map(()=>0)},
+    spec:G.players.map((p,i)=>p.spec?[p.name,(DATA[G.cells[i].cat]||{}).label||'']:null).filter(Boolean)}; // spécialistes à présenter (story 9.1)
   if(G.draw)return{draw:1};
   const P=G.players,cat=q=>{const c=DATA[G.cells[q].cat]||{};return[c.label||'',c.type?(TYPES[c.type]||{}).icone||'':'']};
   return{ch:G.ch,name:P[G.ch].name,sel:G.sel,
@@ -253,7 +254,7 @@ function startDuel(o){
 }
 // Configuration lue sur le formulaire de départ (le même sur l'écran du jeu et sur la régie).
 function formCfg(){
-  if($('gmode').value==='grid')return{mode:'grid',size:+$('gsize').value,names:[...$('gnames').querySelectorAll('input')].map(x=>x.value.trim()),keys:PICK.slice()};
+  if($('gmode').value==='grid')return{mode:'grid',size:+$('gsize').value,names:[...$('gnames').querySelectorAll('input')].map(x=>x.value.trim()),keys:PICK.slice(),spec:specs()};
   return{mode:'duel',names:[$('n0').value.trim(),$('n1').value.trim()],cat:$('cat').value};
 }
 // Vérifie une configuration et lance la partie. Renvoie un message d'erreur, ou '' si tout va bien.
@@ -266,7 +267,14 @@ function applyCfg(c){
     const miss=keys.filter(k=>!hasCat(k));
     if(miss.length)return'Catégorie inconnue sur l’écran du jeu : '+miss.join(', ')+'. Rechargez les deux appareils.';
     if(keys.length!==size*size)return'Il faut '+size*size+' catégories pour une grille '+size+'×'+size+' ('+keys.length+' reçues).';
-    startGrid({size,names:nm(c.names,size*size),keys});return'';
+    // Spécialistes (story 9.1) : une catégorie de la partie par joueur au plus, et pas deux joueurs sur la même.
+    const spec=Array.from({length:size*size},(_,i)=>Array.isArray(c.spec)&&typeof c.spec[i]==='string'&&c.spec[i]?c.spec[i]:null);
+    const lab=k=>DATA[k]?DATA[k].label:k;
+    for(const k of spec.filter(Boolean)){
+      if(!keys.includes(k))return'La spécialité '+lab(k)+' n’est pas dans les catégories de la partie.';
+      if(spec.indexOf(k)!==spec.lastIndexOf(k))return lab(k)+' est attribuée à deux joueurs.';
+    }
+    startGrid({size,names:nm(c.names,size*size),keys,spec});return'';
   }
   if(c.mode==='duel'){
     const d=hasCat(c.cat)&&DATA[c.cat];if(!d)return'Catégorie inconnue sur l’écran du jeu. Rechargez les deux appareils.';
