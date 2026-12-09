@@ -86,6 +86,13 @@ const ANIM={
     'Si vous gagnez ce soir, à qui dédiez-vous la victoire ?',
     'Quand tout le monde est présenté, lancez le tirage : le hasard désigne le premier attaquant.'
   ]],
+  // Spécialistes (story 9.1) : remplace la 2e réplique de l'attente quand des joueurs ont une catégorie attribuée.
+  // {spec} = « Léa en « Animaux » et Papa en « Les sigles » ».
+  specialistes:[[
+    'Et ce soir, nous avons des spécialistes : {spec}. Les attaquer chez eux, c’est du courage… ou de l’inconscience !',
+    'Attention, il y a des experts sur le plateau : {spec}. On ne les défie pas sur leur terrain sans réfléchir !',
+    'Nos spécialistes ont révisé, paraît-il : {spec}. Qui osera aller les chercher ?'
+  ]],
   tirage:[[
     'Le hasard va désigner notre prochain joueur… Tirage…',
     'Le hasard fait bien les choses. Parfois.'
@@ -126,7 +133,10 @@ function animCtx(){
   if(ph==='over'){const f=fin();return f?{k:'sacre',...f}:{k:'sacre'}}
   if(g){
     if(g.over)return null;
-    if(g.attente)return{k:'attente',nb:g.nb?String(g.nb):''};
+    if(g.attente){
+      const sp=(g.spec||[]).map(x=>x[0]+' en « '+x[1]+' »'),spec=sp.length<2?sp.join(''):sp.slice(0,-1).join(', ')+' et '+sp[sp.length-1];
+      return spec?{k:'attente',nb:g.nb?String(g.nb):'',suite:'specialistes',spec}:{k:'attente',nb:g.nb?String(g.nb):''};
+    }
     if(g.draw)return{k:'tirage'};
     const foes=g.foes||[],noms=foes.map(f=>f[1]),liste=noms.length<2?noms.join(''):noms.slice(0,-1).join(', ')+' et '+noms[noms.length-1];
     const v={ch:g.name,foes:liste,foe1:noms[0]};
@@ -205,6 +215,8 @@ const ANIM_SCRIPT=[
     ['q','Sur la case en haut à gauche, voici [prénom], dont la catégorie est [catégorie]. [Prénom], une question simple : sur une échelle de 1 à 10, à quel point êtes-vous mauvais perdant ?'],
     ['p','Questions brise-glace à piocher :'],
     ['ul',['Votre stratégie ce soir : attaquer tout le monde ou vous faire oublier dans votre coin ?','Qui, dans cette pièce, avez-vous envie d’éliminer en premier ? Vous avez le droit de mentir.','Votre catégorie, c’est [catégorie] : bonne nouvelle ou catastrophe ?','Si vous gagnez ce soir, à qui dédiez-vous la victoire ?','Votre cri de victoire, on peut l’entendre maintenant, pour l’ambiance ?','Quel est votre super-pouvoir caché : mémoire d’éléphant, rapidité de guépard, ou mauvaise foi olympique ?','(Pour un enfant) Tu as déjà battu tes parents à un jeu ? Ce soir, ça va recommencer ?','(Pour un adulte) Vous sentez la pression face à [enfant], qui a révisé toute la semaine ?']],
+    ['p','Si l’arbitre a attribué des catégories (« Joueurs et spécialités ») :'],
+    ['q','Et ce soir, nous avons des spécialistes : [prénom] en [catégorie], [prénom] en [catégorie]. Les attaquer chez eux, c’est du courage… ou de l’inconscience !'],
     ['q','Merci à tous. Vous avez l’air charmants. Dans dix minutes, vous ne vous parlerez plus.'],
     ['p','Le plateau reste allumé et attend : quand tout le monde est présenté, l’arbitre appuie sur « Lancer le tirage » et le hasard désigne le premier attaquant.']]],
   ['4. Avant chaque duel',[

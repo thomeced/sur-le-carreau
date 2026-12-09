@@ -82,7 +82,15 @@ h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.1}
 #a0{--c:var(--p1);--c30:rgba(255,197,61,.3);--c55:rgba(255,197,61,.55)}#a1{--c:var(--p2);--c30:rgba(92,225,255,.3);--c55:rgba(92,225,255,.55)}
 #arb{max-width:520px;margin:0 auto}
 .fields{display:grid;gap:14px}
-.gnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.gnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+/* Joueurs et spécialités (story 9.1) : nom et catégorie côte à côte ; spécialiste = liseré jaune. */
+.gpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:end;padding:6px 8px;border:2px solid transparent;border-radius:6px}
+.gpl.spec{border-color:var(--p1);background:rgba(255,197,61,.08)}
+.gpl label{font-size:.9rem}
+.gpl select{width:100%;min-height:44px}
+.gpl input{min-height:44px}
+#gsraz{grid-column:1/-1;justify-self:center;min-height:44px;background:none;border:0;box-shadow:none;color:var(--p1);font-weight:700;text-decoration:underline}
+.chip.spec{border-color:var(--p1);background:#3A2E7A}
 #gtitle{font:700 clamp(1.4rem,5vw,2rem)/1.2 var(--disp);margin:0 0 4px;overflow-wrap:anywhere}
 #ghint,#gstat,#dcat{margin:4px 0}
 /* Bandeau d'aide du plateau (js/aide.js) : une ligne lisible à 3 m (32 px sur une TV 1920 px). */

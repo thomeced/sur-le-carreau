@@ -110,6 +110,13 @@ Brainstorm du 7 décembre 2026, choix de Ced (plan `plans/epic-8-association-sil
 
 Pistes gardées du brainstorm (non retenues pour E8) : ombres chinoises à partir des photos existantes, puzzle qui se révèle, sons (« Qu'est-ce qu'on entend ? »), mélodies du domaine public, départements en silhouette (réutilise 8.3), petit bac (« un animal en B »), expressions à compléter, définitions → mot, « bébés de la soirée » via l'éditeur.
 
+## E9 Spécialistes
+Idée de Ced du 8 décembre 2026 (plan `plans/epic-9-specialistes.md` du projet claude.ai) : comme dans l'émission, un joueur peut être « spécialiste » de sa case. Le hasard reste le mode par défaut.
+
+| Story | Titre | Dépend de | Statut |
+|---|---|---|---|
+| [9.1](9.1-specialistes.md) | Catégorie attribuée à un joueur (depuis la liste des noms), gardée au « Nouveau tirage » et d'une partie à l'autre | — | En revue (PR #70) |
+
 ## Ordre de passage
 0.1 → 0.2 → 0.3 → 1.1 → 1.2 → 1.3 → 1.4 → E2 → E3 (3.1 seule) → E4.
 Les stories 1.4 et 0.3 sont indépendantes et peuvent être glissées plus tôt.

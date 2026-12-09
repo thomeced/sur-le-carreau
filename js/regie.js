@@ -236,7 +236,13 @@ if(isArb){
   };
   const pr=pickRender;pickRender=function(f){pr(f);compact()};
   $('padd').onclick=()=>{PADD=!PADD;compact();if(PADD){const b=$('ppool').querySelector('button');if(b)b.focus()}};
-  const noms=()=>{$('gnbtn').hidden=false;$('gnames').hidden=!GNOMS;$('gnbtn').setAttribute('aria-expanded',String(GNOMS));$('gnbtn').textContent=GNOMS?'Masquer les noms':'Saisir les noms'};
+  // « Joueurs et spécialités » (story 9.1) : noms et catégories attribuées, avec le nombre de spécialistes.
+  const noms=()=>{
+    const nb=specKeys().length;
+    $('gnbtn').hidden=false;$('gnames').hidden=!GNOMS;$('gnbtn').setAttribute('aria-expanded',String(GNOMS));
+    $('gnbtn').textContent=GNOMS?'Masquer les joueurs':'Joueurs et spécialités'+(nb?' · '+nb:'');
+  };
+  gnbtnRender=noms;
   $('gnbtn').onclick=()=>{GNOMS=!GNOMS;noms();if(GNOMS){const i=$('gnames').querySelector('input');if(i)i.focus()}};
   noms();pickRender();
 }
