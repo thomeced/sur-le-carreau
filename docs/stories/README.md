@@ -87,7 +87,7 @@ Choix faits par Ced le 28/11 sur le banc d'écoute : https://claude.ai/artifact/
 
 | Story | Titre | Exigences | Statut |
 |---|---|---|---|
-| [6.1](6.1-sons-plateau.md) | Nouveaux sons (pistes Plateau et Néon), adversaire choisi, bonus, partie gagnée, pulsation pendant le duel | — | En revue |
+| [6.1](6.1-sons-plateau.md) | Nouveaux sons (pistes Plateau et Néon), adversaire choisi, bonus, partie gagnée, pulsation pendant le duel | — | En revue (PR #73) |
 
 ## E7 Transitions
 Maquette validée par Ced le 7 décembre 2026 : `docs/ux.md` §6, https://claude.ai/artifact/2hsVVEMvgpyXCU3qswtq89 (sans message en haut du plateau).
@@ -124,7 +124,7 @@ Choix de Ced du 9 décembre 2026 (plan `plans/epic-10-nouvelles-categories.md` d
 |---|---|---|---|
 | [10.1](10.1-qui-a-ecrit.md) | « Qui a écrit… ? » (association, 60) | — | Faite |
 | [10.2](10.2-personnages.md) | « Personnages de romans et de contes » (indices, 60) | — | En revue (PR #72) |
-| [10.3](10.3-expressions.md) | « Expressions à compléter » (association, 60) | — | En revue |
+| [10.3](10.3-expressions.md) | « Expressions à compléter » (association, 60) | — | En revue (PR #73) |
 | [10.4](10.4-panneaux.md) | « Panneaux du code de la route » (photo, 40) | — | À faire |
 
 ## Ordre de passage
