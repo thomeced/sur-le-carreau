@@ -617,3 +617,47 @@
 5|microprocesseur|processeur > File:CPUs 20240707 HOF0369 RAW-Export.png
 5|magnétophone à cassettes|lecteur de cassettes > File:Nakamichi 550 portable cassette deck (1974).jpg
 5|carte graphique
+
+## pho_panneaux | Panneaux du code de la route | P18
+# Story 10.4 : panneaux français, fichier SVG imposé (série « France road sign » de Commons, d'après les SVG officiels).
+# Commons rend le SVG en PNG ; tools/photos-js.py pose le panneau sur un fond blanc (il est transparent autour).
+1|stop|arrêt|arrêt obligatoire > File:France road sign AB4.svg
+1|sens interdit > File:France road sign B1.svg
+1|cédez le passage|céder le passage > File:France road sign AB3a.svg
+1|limitation à 50 km/h|limitation à 50|vitesse limitée à 50|50 km/h > File:France road sign B14 (50).svg
+1|passage pour piétons|passage piéton|passage piétons > File:France road sign A13b.svg
+1|rond-point|carrefour à sens giratoire|giratoire > File:France road sign AB25.svg
+1|parking|parc de stationnement > File:France road sign C1a.svg
+1|feux tricolores|feu tricolore|feu rouge > File:France road sign A17.svg
+2|circulation interdite|interdit à tous les véhicules|accès interdit > File:France road sign B0.svg
+2|stationnement interdit > File:France road sign B6a1.svg
+2|arrêt et stationnement interdits|stationnement et arrêt interdits|arrêt interdit > File:France road sign B6d.svg
+2|interdiction de dépasser|dépassement interdit > File:France road sign B3.svg
+2|enfants|endroit fréquenté par les enfants|attention enfants|école > File:France road sign A13a.svg
+2|chaussée glissante|route glissante > File:France road sign A4.svg
+2|priorité à droite|intersection avec priorité à droite > File:France road sign AB1.svg
+2|virage à droite > File:France road sign A1a.svg
+3|route prioritaire|route à caractère prioritaire > File:France road sign AB6.svg
+3|sens unique|circulation à sens unique > File:France road sign C12.svg
+3|interdit aux vélos|vélos interdits|interdit aux cycles|interdit aux cyclistes > File:France road sign B9b.svg
+3|piste cyclable|piste cyclable obligatoire > File:France road sign B22a.svg
+3|impasse|voie sans issue > File:France road sign C13a.svg
+3|passage d'animaux sauvages|animaux sauvages|cerfs > File:France road sign A15b.svg
+3|passage à niveau sans barrières|passage à niveau|train > File:France road sign A8.svg
+3|interdiction de tourner à gauche|interdit de tourner à gauche|tourne-à-gauche interdit > File:France road sign B2a.svg
+4|dos-d'âne|dos d'âne|cassis|ralentisseur > File:France road sign A2a.svg
+4|chaussée rétrécie|route rétrécie|rétrécissement > File:France road sign A3.svg
+4|descente dangereuse|pente dangereuse|forte descente > File:France road sign A16.svg
+4|circulation dans les deux sens|double sens|voie à double sens > File:France road sign A18.svg
+4|cédez le passage à la circulation en sens inverse|priorité au sens inverse|priorité aux véhicules d'en face > File:France road sign B15.svg
+4|priorité sur la circulation en sens inverse|prioritaire sur le sens inverse|vous êtes prioritaire > File:France road sign C18.svg
+4|fin de toutes les interdictions|fin d'interdictions|fin des interdictions > File:France road sign B31.svg
+4|passage à niveau avec barrières|passage à niveau > File:France road sign A7.svg
+5|fin de route prioritaire|fin de priorité|fin de route à caractère prioritaire > File:France road sign AB7.svg
+5|chute de pierres|chutes de pierres|éboulements > File:France road sign A19.svg
+5|vent latéral|vent de travers > File:France road sign A24.svg
+5|quai ou berge|débouché sur un quai|berge|quai > File:France road sign A20.svg
+5|danger aérien|avions|avions à basse altitude|aérodrome > File:France road sign A23.svg
+5|distance de sécurité|intervalle obligatoire|interdiction de circuler sans intervalle > File:France road sign B17.svg
+5|chaînes à neige obligatoires|chaînes obligatoires|équipements spéciaux obligatoires > File:France road sign B26.svg
+5|tramway|traversée de voies de tramway|passage de tramway > File:France road sign A9.svg
