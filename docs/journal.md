@@ -380,5 +380,9 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Catégorie `aso_expressions` (association, consigne « Complétez l’expression », domaine `langue`) : 60 expressions, mot manquant toujours à la fin, une seule fin courante (« Avoir un cœur d’… » écartée : « or » marche aussi). 52 catégories.
 - Liste des joueurs de la régie : un long libellé de catégorie dans une liste « Catégorie » faisait déborder la grille `.fields` de 0,3 px en 390 px (cause des échecs au hasard de `tests/specialistes.js`) ; corrigé par `minmax(0,1fr)`. L'autre échec au hasard venait du test (une spécialité d'un joueur caché peut rester dans la partie par hasard). Version `2026-12-09e`.
 
+## Panneaux du code de la route (story 10.4, 9 décembre 2026)
+- Catégorie photo `pho_panneaux` (domaine `quotidien`) : 40 panneaux français, `File:` imposé dans `liste.txt` (série « France road sign », CC BY-SA). 53 catégories, epic E10 terminé.
+- `tools/photos-js.py` : une image à fond transparent (panneau rendu depuis un SVG) est posée sur un fond blanc avec une marge, au lieu d'un fond noir. Téléchargement lancé par Ced, archive reprise par Claude depuis le dossier partagé. Version `2026-12-09f`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

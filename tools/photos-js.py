@@ -12,7 +12,8 @@ Sortie, à la racine du dépôt :
     (auteur, licence, lien de chaque photo), lu par le jeu et par credits.html.
 Les photos des catégories absentes du manifeste sont laissées telles quelles ; celles qui ne sont plus
 retenues dans une catégorie traitée sont supprimées.
-Chaque photo est réduite à 640 px (JPEG qualité 70, PNG optimisé pour les drapeaux), avec Pillow. Une photo
+Chaque photo est réduite à 640 px (JPEG qualité 70, PNG optimisé pour les drapeaux et les panneaux), avec Pillow ;
+une image à fond transparent est posée sur un fond blanc (aplatir). Une photo
 déjà dans le dépôt et venant de la même page Commons (d'après l'ancien photos.js) n'est pas réécrite : on
 évite ainsi de réencoder les photos inchangées à chaque passage.
 """
@@ -38,11 +39,25 @@ def anciennes_sources():
     return src
 
 
+def aplatir(im):
+    """Image en RGB. Une image à fond transparent (panneau rond ou triangulaire rendu depuis un SVG, story 10.4)
+    est posée sur un fond blanc, avec une marge de 6 % : sans cela, convert('RGB') rend le fond noir."""
+    if im.mode == 'P' and 'transparency' in im.info:
+        im = im.convert('RGBA')
+    if im.mode in ('RGBA', 'LA') and im.getchannel('A').getextrema()[0] < 255:
+        im = im.convert('RGBA')
+        w, h = im.size
+        m = round(max(w, h) * .06)
+        fond = Image.new('RGB', (w + 2 * m, h + 2 * m), (255, 255, 255))
+        fond.paste(im, (m, m), im)
+        return fond
+    return im.convert('RGB')
+
+
 def reduire(src, dst):
-    """Copie réduite à MAXPX : JPEG qualité 70 progressif, ou PNG optimisé (drapeaux)."""
-    im = Image.open(src)
+    """Copie réduite à MAXPX : JPEG qualité 70 progressif, ou PNG optimisé (drapeaux, panneaux)."""
+    im = aplatir(Image.open(src))
     im.thumbnail((MAXPX, MAXPX), Image.LANCZOS)
-    im = im.convert('RGB')
     if dst.endswith('.png'):
         im.save(dst, 'PNG', optimize=True)
     else:

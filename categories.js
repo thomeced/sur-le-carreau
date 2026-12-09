@@ -2343,5 +2343,5 @@ const DOM_CAT = {
   aso_contraires: "langue", aso_feminins: "langue", aso_sigles: "langue", aso_expressions: "langue",
   // Vie quotidienne
   metiers: "quotidien", fetes: "quotidien", pho_transports: "quotidien", pho_outils: "quotidien",
-  pho_vetements: "quotidien", pho_techno: "quotidien"
+  pho_vetements: "quotidien", pho_techno: "quotidien", pho_panneaux: "quotidien"
 };
