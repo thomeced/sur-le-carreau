@@ -10,6 +10,7 @@
    - « Passé » (mot à trous) : zone rouge avec la réponse, sans étiquette, lettres manquantes révélées ;
    - fin : ph-end, coupe et « NOM remporte le duel ! » dans le grand écran, zone violette « NOM gagne », chrono du
      vainqueur allumé ;
+   - 5 indices (story 10.2) : chaque élément à 5 indices tient dans le grand écran, en 28 px au moins ;
    - à chaque étape : rien à faire défiler, aucun texte visible sous 28 px dans #game.
    Le test échoue à la moindre erreur JavaScript ou console.error. */
 const {lancer,ouvrirEcranEtRegie,pause,etape}=require('./serveur.js');
@@ -84,6 +85,17 @@ lancer('duel',async env=>{
   await jeu.clock.runFor(1500);await pause(100);
   e=await etat(jeu);
   attendu(/\brun\b/.test(e.dans),'La zone de réponse ne revient pas au niveau après 1,4 s : '+e.dans);
+
+  etape('5 indices tiennent dans le grand écran (story 10.2)');
+  const ind=await jeu.evaluate(()=>{const c=document.getElementById('card'),trop=[];let n=0;
+    for(const k in CATEGORIES){if(CATEGORIES[k].type!=='indices')continue;
+      for(const it of CATEGORIES[k].items){if(!Array.isArray(it[0])||it[0].length<5)continue;n++;
+        SLC_PERSO.renderInd(c,it[0].join('\n'));
+        const u=c.querySelector('ul').getBoundingClientRect(),r=c.getBoundingClientRect();
+        if(u.top<r.top-1||u.bottom>r.bottom+1||parseFloat(c.querySelector('ul').style.fontSize)<28)trop.push(it[1])}}
+    return{n,trop}});
+  attendu(ind.n>0,'Aucun élément à 5 indices pour vérifier l’affichage');
+  attendu(!ind.trop.length,'Indices qui débordent du grand écran ou trop petits : '+ind.trop.join(', '));
 
   etape('fin du duel');
   await jeu.evaluate(()=>{S.t[S.turn]=800});

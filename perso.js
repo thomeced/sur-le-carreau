@@ -133,10 +133,15 @@
     const lines=String(disp).split('\n').map(x=>x.trim()).filter(Boolean),ul=document.createElement('ul');ul.className='slcind';
     const L=Math.max(1,...lines.map(x=>x.length)),W=el.clientWidth||320,K=+(el.dataset.big||1);
     // Taille qui fait tenir l'indice le plus long sur deux lignes au plus.
-    ul.style.fontSize=Math.max(15,Math.min(34*Math.min(K,1.8),Math.floor(W*.85*2/(L*.55+8)),Math.floor(W/14)))+'px';
+    const FMIN=W<240?6:15; // petite vignette (régie) : on peut descendre plus bas pour qu'elle tienne
+    ul.style.fontSize=Math.max(FMIN,Math.min(34*Math.min(K,1.8),Math.floor(W*.85*2/(L*.55+8)),Math.floor(W/14)))+'px';
     lines.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
     ul.setAttribute('aria-label','Indices : '+lines.join(' ; '));
     el.appendChild(ul);
+    // Story 10.2 : avec 4 ou 5 indices, la liste peut dépasser la hauteur de la carte (TV) : on réduit jusqu'à ce qu'elle tienne.
+    const cs=getComputedStyle(el),H=el.clientHeight-parseFloat(cs.paddingTop||0)-parseFloat(cs.paddingBottom||0);
+    let fs=parseFloat(ul.style.fontSize);
+    while(H>0&&ul.offsetHeight>H&&fs>FMIN){fs=Math.max(FMIN,Math.floor(fs*.92));ul.style.fontSize=fs+'px'}
   }
   (function css(){
     const st=document.createElement('style');
