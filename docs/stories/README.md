@@ -117,6 +117,16 @@ Idée de Ced du 8 décembre 2026 (plan `plans/epic-9-specialistes.md` du projet 
 |---|---|---|---|
 | [9.1](9.1-specialistes.md) | Catégorie attribuée à un joueur (depuis la liste des noms), gardée au « Nouveau tirage » et d'une partie à l'autre | — | En revue (PR #70) |
 
+## E10 Nouvelles catégories (arts, langue, vie quotidienne)
+Choix de Ced du 9 décembre 2026 (plan `plans/epic-10-nouvelles-categories.md` du projet claude.ai). Aucun nouveau type : `assoc`, `indices` et `photo`. Auteurs vivants admis dans les réponses texte factuelles (« Qui a écrit… ? »).
+
+| Story | Titre | Dépend de | Statut |
+|---|---|---|---|
+| [10.1](10.1-qui-a-ecrit.md) | « Qui a écrit… ? » (association, 60) | — | En revue |
+| [10.2](10.2-personnages.md) | « Personnages de romans et de contes » (indices, 60) | — | À faire |
+| [10.3](10.3-expressions.md) | « Expressions à compléter » (association, 60) | — | À faire |
+| [10.4](10.4-panneaux.md) | « Panneaux du code de la route » (photo, 40) | — | À faire |
+
 ## Ordre de passage
 0.1 → 0.2 → 0.3 → 1.1 → 1.2 → 1.3 → 1.4 → E2 → E3 (3.1 seule) → E4.
 Les stories 1.4 et 0.3 sont indépendantes et peuvent être glissées plus tôt.

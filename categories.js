@@ -2089,6 +2089,80 @@ const CATEGORIES = {
       ["FAQ", "Foire aux questions|Frequently Asked Questions", 5],
     ],
   },
+  aso_auteurs: {
+    label: "Qui a écrit… ?",
+    type: "assoc",
+    consigne: "Donnez l’auteur de ce livre",
+    /* Story 10.1 : un titre, son auteur (nom d'usage ; prénom et pseudonyme en variantes).
+       Réponse factuelle : les auteurs vivants sont admis (choix de Ced du 09/12/2026). */
+    items: [
+      // Niveau 1 : très connus
+      ["Les Misérables", "Victor Hugo|Hugo", 1],
+      ["Le Petit Prince", "Antoine de Saint-Exupéry|Saint-Exupéry|Saint Exupéry", 1],
+      ["Harry Potter", "J. K. Rowling|Rowling|J.K. Rowling", 1],
+      ["Le Corbeau et le Renard", "Jean de La Fontaine|La Fontaine", 1],
+      ["Notre-Dame de Paris", "Victor Hugo|Hugo", 1],
+      ["Les Trois Mousquetaires", "Alexandre Dumas|Dumas", 1],
+      ["Vingt mille lieues sous les mers", "Jules Verne|Verne", 1],
+      ["Les Aventures de Tintin", "Hergé|Georges Remi", 1],
+      ["Astérix le Gaulois", "Goscinny et Uderzo|Goscinny|Uderzo|René Goscinny|Albert Uderzo", 1],
+      ["Le Seigneur des anneaux", "J. R. R. Tolkien|Tolkien", 1],
+      ["Roméo et Juliette", "William Shakespeare|Shakespeare", 1],
+      ["Le Petit Chaperon rouge", "Charles Perrault|Perrault|les frères Grimm|Grimm", 1],
+      // Niveau 2 : connus
+      ["Le Petit Nicolas", "René Goscinny|Goscinny|Goscinny et Sempé", 2],
+      ["Le Tour du monde en quatre-vingts jours", "Jules Verne|Verne", 2],
+      ["Le Comte de Monte-Cristo", "Alexandre Dumas|Dumas", 2],
+      ["Cendrillon", "Charles Perrault|Perrault|les frères Grimm|Grimm", 2],
+      ["Le Malade imaginaire", "Molière", 2],
+      ["Charlie et la Chocolaterie", "Roald Dahl|Dahl", 2],
+      ["Alice au pays des merveilles", "Lewis Carroll|Carroll", 2],
+      ["Germinal", "Émile Zola|Zola", 2],
+      ["Madame Bovary", "Gustave Flaubert|Flaubert", 2],
+      ["Le Journal d’Anne Frank", "Anne Frank|Frank", 2],
+      ["Pinocchio", "Carlo Collodi|Collodi", 2],
+      ["Robinson Crusoé", "Daniel Defoe|Defoe", 2],
+      // Niveau 3 : classiques du lycée et best-sellers
+      ["Les Fleurs du mal", "Charles Baudelaire|Baudelaire", 3],
+      ["L’Étranger", "Albert Camus|Camus", 3],
+      ["Le Père Goriot", "Honoré de Balzac|Balzac", 3],
+      ["Bel-Ami", "Guy de Maupassant|Maupassant", 3],
+      ["Le Cid", "Pierre Corneille|Corneille", 3],
+      ["Cyrano de Bergerac", "Edmond Rostand|Rostand", 3],
+      ["La Gloire de mon père", "Marcel Pagnol|Pagnol", 3],
+      ["Da Vinci Code", "Dan Brown|Brown", 3],
+      ["1984", "George Orwell|Orwell", 3],
+      ["Le Vieil Homme et la Mer", "Ernest Hemingway|Hemingway", 3],
+      ["Les Aventures de Tom Sawyer", "Mark Twain|Twain", 3],
+      ["Millénium", "Stieg Larsson|Larsson", 3],
+      // Niveau 4 : bons lecteurs
+      ["Le Rouge et le Noir", "Stendhal", 4],
+      ["Candide", "Voltaire", 4],
+      ["Phèdre", "Jean Racine|Racine", 4],
+      ["Les Liaisons dangereuses", "Choderlos de Laclos|Laclos", 4],
+      ["Le Grand Meaulnes", "Alain-Fournier|Alain Fournier", 4],
+      ["À la recherche du temps perdu", "Marcel Proust|Proust", 4],
+      ["Voyage au bout de la nuit", "Louis-Ferdinand Céline|Céline", 4],
+      ["L’Écume des jours", "Boris Vian|Vian", 4],
+      ["Orgueil et Préjugés", "Jane Austen|Austen", 4],
+      ["La Vérité sur l’affaire Harry Quebert", "Joël Dicker|Dicker", 4],
+      ["Le Parfum", "Patrick Süskind|Süskind|Suskind", 4],
+      ["Frankenstein", "Mary Shelley|Shelley", 4],
+      // Niveau 5 : pour connaisseurs
+      ["La Princesse de Clèves", "Madame de La Fayette|La Fayette|Madame de Lafayette|Lafayette", 5],
+      ["Gargantua", "François Rabelais|Rabelais", 5],
+      ["Les Caractères", "Jean de La Bruyère|La Bruyère", 5],
+      ["Thérèse Desqueyroux", "François Mauriac|Mauriac", 5],
+      ["La Condition humaine", "André Malraux|Malraux", 5],
+      ["Les Faux-monnayeurs", "André Gide|Gide", 5],
+      ["Le Lys dans la vallée", "Honoré de Balzac|Balzac", 5],
+      ["Les Essais", "Michel de Montaigne|Montaigne", 5],
+      ["Les Mots", "Jean-Paul Sartre|Sartre", 5],
+      ["Nadja", "André Breton|Breton", 5],
+      ["Zazie dans le métro", "Raymond Queneau|Queneau", 5],
+      ["Les Choses", "Georges Perec|Perec", 5],
+    ],
+  },
 };
 
 /* Domaines des catégories (story 4.1) : le tirage au hasard d'une partie mélange les domaines.
@@ -2119,7 +2193,7 @@ const DOM_CAT = {
   // Cuisine
   fromages: "cuisine", desserts: "cuisine", vrac_cuisine: "cuisine", pho_fruits: "cuisine", pho_plats: "cuisine",
   // Arts et lettres
-  mythologie: "arts", peintres: "arts", envers_livres: "arts",
+  mythologie: "arts", peintres: "arts", envers_livres: "arts", aso_auteurs: "arts",
   // Langue et mots
   aso_contraires: "langue", aso_feminins: "langue", aso_sigles: "langue",
   // Vie quotidienne
