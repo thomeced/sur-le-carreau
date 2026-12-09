@@ -376,5 +376,9 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Nouveau type `silhouette` (🗺️) et catégorie « Pays en silhouette » (60 pays) : les éléments sont générés avec les formes dans `silhouettes.js` (`SILHOUETTES_PAYS`), `liste.txt` reste la seule source.
 - Écran : SVG doré à liseré clair, jusqu'à 62 % de la hauteur, halo hors mode allégé ; régie : même SVG dans la vignette. Nouveau test `tests/silhouette.js` ; lignes A3.12 et A3.13 ajoutées au test réel. Version `2026-12-08d`. Epic E8 terminé.
 
+## Expressions à compléter (story 10.3, 9 décembre 2026)
+- Catégorie `aso_expressions` (association, consigne « Complétez l’expression », domaine `langue`) : 60 expressions, mot manquant toujours à la fin, une seule fin courante (« Avoir un cœur d’… » écartée : « or » marche aussi). 52 catégories.
+- Liste des joueurs de la régie : un long libellé de catégorie dans une liste « Catégorie » faisait déborder la grille `.fields` de 0,3 px en 390 px (cause des échecs au hasard de `tests/specialistes.js`) ; corrigé par `minmax(0,1fr)`. L'autre échec au hasard venait du test (une spécialité d'un joueur caché peut rester dans la partie par hasard). Version `2026-12-09e`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

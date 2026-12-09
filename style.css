@@ -81,7 +81,7 @@ h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.1}
 .big{font-size:1.25rem}
 #a0{--c:var(--p1);--c30:rgba(255,197,61,.3);--c55:rgba(255,197,61,.55)}#a1{--c:var(--p2);--c30:rgba(92,225,255,.3);--c55:rgba(92,225,255,.55)}
 #arb{max-width:520px;margin:0 auto}
-.fields{display:grid;gap:14px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:14px} /* minmax(0,…) : un long libellé de catégorie dans une liste ne fait pas déborder le téléphone */
 .gnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
 /* Joueurs et spécialités (story 9.1) : nom et catégorie côte à côte ; spécialiste = liseré jaune. */
 .gpl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px;align-items:end;padding:6px 8px;border:2px solid transparent;border-radius:6px}

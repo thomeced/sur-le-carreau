@@ -74,7 +74,11 @@ lancer('specialistes',async env=>{
   attendu((await pick()).includes(C)&&(await pick()).length===16,'C pas dans les 16');
   await taille(2);await regie.click('#ptrim');
   p=await pick();
-  attendu(p.length===4&&p.includes(A)&&p.includes(B)&&!p.includes(C),'« Retirer au hasard » en 2×2 : '+p);
+  // C (spécialité de Mamie, cachée en 2×2) redevient libre : « Retirer au hasard » peut la garder par hasard,
+  // mais elle n'est plus marquée comme spécialité (seules A et B le sont).
+  attendu(p.length===4&&p.includes(A)&&p.includes(B),'« Retirer au hasard » en 2×2 : '+p);
+  const marquees=await regie.evaluate(()=>[...document.querySelectorAll('#pchosen .chip.spec')].length);
+  attendu(marquees===2,'Puces de spécialistes en 2×2 : '+marquees+' au lieu de 2');
   attendu(await regie.evaluate(()=>specKeys().length)===2,'Mamie compte encore en 2×2');
   await taille(4);
   attendu(await regie.inputValue('#gn9')==='Mamie'&&await regie.inputValue('#gs9')===C&&(await pick()).includes(C),'Mamie n’a pas retrouvé sa spécialité');
