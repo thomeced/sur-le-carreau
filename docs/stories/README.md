@@ -122,8 +122,8 @@ Choix de Ced du 9 décembre 2026 (plan `plans/epic-10-nouvelles-categories.md` d
 
 | Story | Titre | Dépend de | Statut |
 |---|---|---|---|
-| [10.1](10.1-qui-a-ecrit.md) | « Qui a écrit… ? » (association, 60) | — | En revue |
-| [10.2](10.2-personnages.md) | « Personnages de romans et de contes » (indices, 60) | — | À faire |
+| [10.1](10.1-qui-a-ecrit.md) | « Qui a écrit… ? » (association, 60) | — | Faite |
+| [10.2](10.2-personnages.md) | « Personnages de romans et de contes » (indices, 60) | — | En revue (PR #72) |
 | [10.3](10.3-expressions.md) | « Expressions à compléter » (association, 60) | — | À faire |
 | [10.4](10.4-panneaux.md) | « Panneaux du code de la route » (photo, 40) | — | À faire |
 
