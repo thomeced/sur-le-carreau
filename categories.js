@@ -2234,6 +2234,80 @@ const CATEGORIES = {
       ["Les Choses", "Georges Perec|Perec", 5],
     ],
   },
+  aso_expressions: {
+    label: "Expressions à compléter",
+    type: "assoc",
+    consigne: "Complétez l’expression",
+    /* Story 10.3 : début d'une expression française, terminé par « … » ; le mot manquant est
+       toujours à la fin, et une seule fin courante est possible. 1 = de tous les jours, 5 = vieilles expressions. */
+    items: [
+      // Niveau 1 : de tous les jours
+      ["Coûter les yeux de la…", "tête", 1],
+      ["Tomber dans les…", "pommes", 1],
+      ["Poser un…", "lapin", 1],
+      ["Avoir un poil dans la…", "main", 1],
+      ["Mettre les pieds dans le…", "plat", 1],
+      ["Avoir la tête dans les…", "nuages", 1],
+      ["Donner sa langue au…", "chat", 1],
+      ["Prendre ses jambes à son…", "cou", 1],
+      ["Être sage comme une…", "image", 1],
+      ["Avoir une faim de…", "loup", 1],
+      ["Dormir sur ses deux…", "oreilles", 1],
+      ["Se lever du pied…", "gauche", 1],
+      // Niveau 2 : courantes
+      ["Être serrés comme des…", "sardines", 2],
+      ["Avoir un chat dans la…", "gorge", 2],
+      ["Couper la poire en…", "deux|2", 2],
+      ["Avoir la puce à l’…", "oreille", 2],
+      ["Chercher une aiguille dans une botte de…", "foin", 2],
+      ["Faire d’une pierre deux…", "coups", 2],
+      ["Être dans de beaux…", "draps", 2],
+      ["Mettre la charrue avant les…", "bœufs|boeufs", 2],
+      ["Tirer les vers du…", "nez", 2],
+      ["Avoir les yeux plus gros que le…", "ventre", 2],
+      ["Revenir à ses…", "moutons", 2],
+      ["Avoir du pain sur la…", "planche", 2],
+      // Niveau 3 : connues
+      ["Il ne faut pas vendre la peau de l’ours avant de l’avoir…", "tué", 3],
+      ["Être né avec une cuillère d’argent dans la…", "bouche", 3],
+      ["Avoir d’autres chats à…", "fouetter", 3],
+      ["Être le dindon de la…", "farce", 3],
+      ["Rire comme une…", "baleine", 3],
+      ["Se faire rouler dans la…", "farine", 3],
+      ["Ménager la chèvre et le…", "chou", 3],
+      ["Faire chou…", "blanc", 3],
+      ["Tourner autour du…", "pot", 3],
+      ["Mettre de l’eau dans son…", "vin", 3],
+      ["Ne pas être dans son…", "assiette", 3],
+      ["Avoir les dents qui rayent le…", "parquet", 3],
+      // Niveau 4 : moins courantes
+      ["Prendre son courage à deux…", "mains", 4],
+      ["Avoir maille à…", "partir", 4],
+      ["Être au pied du…", "mur", 4],
+      ["Se mettre le doigt dans l’…", "œil|oeil", 4],
+      ["Couper l’herbe sous le…", "pied", 4],
+      ["Tirer le diable par la…", "queue", 4],
+      ["Être monté sur ses grands…", "chevaux", 4],
+      ["Battre le fer tant qu’il est…", "chaud", 4],
+      ["Se croire sorti de la cuisse de…", "Jupiter", 4],
+      ["Chercher midi à quatorze…", "heures", 4],
+      ["Avoir le vent en…", "poupe", 4],
+      ["Faire contre mauvaise fortune bon…", "cœur|coeur", 4],
+      // Niveau 5 : vieilles expressions
+      ["Payer en monnaie de…", "singe", 5],
+      ["Tirer les marrons du…", "feu", 5],
+      ["Être réglé comme du papier à…", "musique", 5],
+      ["Avoir l’esprit de l’…", "escalier", 5],
+      ["Faire des gorges…", "chaudes", 5],
+      ["Faire le pied de…", "grue", 5],
+      ["Tomber de Charybde en…", "Scylla|Sylla", 5],
+      ["Prendre des vessies pour des…", "lanternes", 5],
+      ["Bayer aux…", "corneilles", 5],
+      ["Être Gros-Jean comme…", "devant", 5],
+      ["Manger à tous les…", "râteliers|rateliers", 5],
+      ["Avoir voix au…", "chapitre", 5],
+    ]
+  },
 };
 
 /* Domaines des catégories (story 4.1) : le tirage au hasard d'une partie mélange les domaines.
@@ -2266,7 +2340,7 @@ const DOM_CAT = {
   // Arts et lettres
   mythologie: "arts", peintres: "arts", envers_livres: "arts", aso_auteurs: "arts", ind_personnages: "arts",
   // Langue et mots
-  aso_contraires: "langue", aso_feminins: "langue", aso_sigles: "langue",
+  aso_contraires: "langue", aso_feminins: "langue", aso_sigles: "langue", aso_expressions: "langue",
   // Vie quotidienne
   metiers: "quotidien", fetes: "quotidien", pho_transports: "quotidien", pho_outils: "quotidien",
   pho_vetements: "quotidien", pho_techno: "quotidien"
