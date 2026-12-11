@@ -69,6 +69,7 @@ Si tu n'as pas le temps de tout faire : ces 6 points disent déjà l'essentiel.
 | A4.2 | Mettre le téléphone en veille 30 s pendant une partie, le rallumer : la régie se reconnecte seule | | |
 | A4.3 | Recharger la page du téléphone pendant une partie : la régie revient et la partie continue sur la TV | | |
 | A4.4 | Le guide ne s'affiche plus tout seul après le rechargement | | |
+| A4.5 | Même wifi : le téléphone rejoint l'écran par le QR code sans « Réessayer » (attendre jusqu'à 20 s), puis encore après un rechargement de l'écran du jeu (même code) | | Story 2.11 : avant, il fallait souvent réessayer plusieurs fois (11/12/2026). |
 
 ## B. Téléphone en réseau mobile (wifi coupé sur le téléphone, TV sur la box)
 | # | Vérification | Résultat | Remarques |
@@ -88,6 +89,7 @@ Si tu n'as pas le temps de tout faire : ces 6 points disent déjà l'essentiel.
 |---|---|---|---|
 | 27/11/2026 | 2026-11-27e | Ordinateur (écran du jeu) + téléphone (régie), même wifi | OK selon Ced (détail par ligne non rempli). TV Samsung et réseau mobile pas encore testés. |
 | 07/12/2026 | — | Écran en wifi + téléphone en 4G | ❌ pas de liaison (relais TURN publics). Écarté par Ced : même wifi requis ; message d'aide sur la régie en story 2.10. |
+| 11/12/2026 | — | Même wifi, connexion du téléphone | ⚠️ il faut souvent « Réessayer » plusieurs fois (signalé par Ced). Story 2.11 : nouvelles tentatives seules, aide à 20 s, « Réessayer » sans rechargement ; **à retester** (A4.5). |
 | | | | |
 
 Pour me remonter les résultats : coller ce fichier rempli (ou seulement les lignes ❌) dans une conversation, avec les photos. Les problèmes deviendront des stories ; ce tableau garde la trace de chaque session de test.

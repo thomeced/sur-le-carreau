@@ -29,9 +29,14 @@ function getLink(){
   if(LINKP)return LINKP;
   return LINKP=(async()=>{
     let saved='';try{saved=sessionStorage.getItem('slc-code')||''}catch(e){}
-    for(let n=0;n<8;n++){
+    const garde=/^[A-Z0-9]{4}$/.test(saved);
+    for(let n=0;n<10;n++){
       // On reprend d'abord le code de cet onglet (rechargement, retour de l'éditeur) : l'arbitre se reconnecte seul.
-      const code=n===0&&/^[A-Z0-9]{4}$/.test(saved)?saved:Array.from({length:4},()=>CH[Math.floor(Math.random()*CH.length)]).join('');
+      // Juste après un rechargement, le serveur PeerJS peut garder l'ancien code réservé quelques secondes :
+      // on le redemande 3 fois (2,5 s d'écart) avant d'en tirer un nouveau, que le téléphone ne connaîtrait pas (story 2.11).
+      const reprise=garde&&n<3;
+      if(reprise&&n>0)await new Promise(r=>setTimeout(r,2500));
+      const code=reprise?saved:Array.from({length:4},()=>CH[Math.floor(Math.random()*CH.length)]).join('');
       const l=await link(code,'game',onmsg,(m,st)=>{LSTAT=[m,st];pairTick()});
       if(!l.taken){LINK=l;LCODE=code;try{sessionStorage.setItem('slc-code',code)}catch(e){}pairRender();return l}
     }

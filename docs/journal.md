@@ -389,5 +389,9 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - `avecIntro` (`js/accueil.js`) : configuration vérifiée par `applyCfg`, intro jouée, partie démarrée à sa fin (tout de suite en Sérieux ou si l'intro a déjà été vue). Pendant l'intro, étape `launch` (`LANCE`) : la régie affiche « Lancement sur l'écran du jeu… », garde la bascule Funky/Sérieux (Sérieux arrête l'intro et démarre la partie) et « Arrêter la partie » dans son menu (`lanceStop`, `SLC_INTRO.stop()`).
 - Intro jouée une fois par onglet (`sessionStorage` `slc-intro-vue`, remplace `slc-retour` de l'éditeur et des crédits). Nouveau test `tests/lancement.js` ; `regie-grille`, `son` et `accueil` adaptés. Version `2026-12-11a`.
 
+## Connexion de la régie plus fiable (story 2.11, 11 décembre 2026)
+- Signalé par Ced : il faut « Réessayer » plusieurs fois avant que le téléphone rejoigne l'écran. Causes : aide affichée dès 10 s alors que PeerJS met parfois plus longtemps ; « Réessayer » rechargeait la page (connexion en cours coupée) ; serveur PeerJS lent = bascule définitive en « local » ; code de l'écran changé après un rechargement si le serveur le gardait réservé.
+- `link()` réessaie seule, aide à 20 s à la connexion, « Réessayer » relance la liaison sans recharger, ancien code redemandé 3 fois. Nouveau test `tests/liaison.js`. Version `2026-12-11b`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

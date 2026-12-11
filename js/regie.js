@@ -168,29 +168,42 @@ const ronmsg=(topic,d)=>{
   }else if(topic==='cfgr'&&d.rid===CFGW)cfgDone(d.ok?'':d.err||'Configuration refusée par l’écran du jeu.');
 };
 function arbJoin(c){
-  RCODE=c;RJOIN=Date.now();try{localStorage.setItem('slc-arb-code',c)}catch(e){}
+  RCODE=c;try{localStorage.setItem('slc-arb-code',c)}catch(e){}
   // L'adresse garde le code : un rechargement rejoint le même écran (replaceState ne recharge pas la page).
   try{if(location.hash!=='#arbitre='+c)history.replaceState(null,'','#arbitre='+c)}catch(e){}
-  arbView();$('alk').textContent=$('rwlk').textContent='Liaison entre appareils : connexion…';
   guideArbitre(false); // première fois sur ce téléphone : guide de l'arbitre (js/aide.js)
-  link(c,'arb',ronmsg,(m,st)=>{RLST=st;$('alk').textContent=$('rwlk').textContent=linkMsg(m,st)}).then(l=>{
-    // Le message de présence porte le mode choisi : l'écran du jeu adapte ses cartes « Comment jouer ».
-    L=l;const hi=()=>L.send('hi',{mode:$('gmode').value});hi();$('gmode').addEventListener('change',hi);setInterval(hi,3000);setInterval(arbRender,100);setInterval(arbView,1000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)hi()});
+  relier();
+  // Une seule fois : présence toutes les 3 s (le message porte le mode choisi : l'écran du jeu adapte ses cartes
+  // « Comment jouer »), rafraîchissement de la vue.
+  const hi=()=>{if(L)L.send('hi',{mode:$('gmode').value})};
+  $('gmode').addEventListener('change',hi);setInterval(hi,3000);setInterval(arbRender,100);setInterval(arbView,1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)hi()});
+}
+/* (Re)lance la liaison avec l'écran RCODE. « Réessayer » l'appelle sans recharger la page (story 2.11) : un
+   rechargement coupait une connexion parfois sur le point d'aboutir. */
+let RLIENS=0;
+function relier(){
+  if(L){try{L.close()}catch(e){}L=null}
+  const n=++RLIENS;RJOIN=GSAT=Date.now();RLST='';
+  arbView();$('alk').textContent=$('rwlk').textContent='Liaison entre appareils : connexion…';
+  link(RCODE,'arb',ronmsg,(m,st)=>{if(n!==RLIENS)return;RLST=st;$('alk').textContent=$('rwlk').textContent=linkMsg(m,st)}).then(l=>{
+    if(n!==RLIENS){l.close();return}
+    L=l;L.send('hi',{mode:$('gmode').value});
   });
 }
-/* Régie hors du wifi (story 2.10) : si l'écran ne répond pas depuis 10 s (jamais depuis la connexion, ou plus pendant
-   une partie : le téléphone est peut-être passé en 4G), encadré d'aide et « Réessayer » (rechargement : le code est
-   gardé dans l'adresse). Écran introuvable (code inconnu) : on le dit aussi, avec le même rappel. */
-const WIFI_MS=10000;
+/* Régie qui ne joint pas l'écran (stories 2.10 et 2.11) : encadré d'aide et « Réessayer » si l'écran n'a jamais répondu
+   depuis 20 s (WIFI_JOIN_MS : PeerJS met parfois plus de 10 s à relier les deux appareils), ou plus depuis 10 s pendant
+   une partie (WIFI_MS : le téléphone est peut-être passé en 4G). La liaison continue d'essayer pendant ce temps.
+   Écran introuvable (code inconnu) : on le dit aussi, avec le même rappel. */
+const WIFI_MS=10000,WIFI_JOIN_MS=20000;
 function wifiAide(){
-  const box=$('rwifi'),seul=!!RCODE&&Date.now()-(GS?GSAT:RJOIN)>WIFI_MS;
+  const box=$('rwifi'),seul=!!RCODE&&(GS?Date.now()-GSAT>WIFI_MS:Date.now()-RJOIN>WIFI_JOIN_MS);
   if(box.hidden===!seul&&(!seul||box.dataset.k===RLST))return;
   box.hidden=!seul;box.dataset.k=RLST;if(!seul)return;
   $('rwifit').textContent=(!GS&&RLST==='search'?'L’écran '+RCODE+' est introuvable : vérifiez le code affiché sur l’écran. ':'Le téléphone n’arrive pas à joindre l’écran. ')+
     'Mettez-le sur le même wifi que l’écran (coupez la 4G/5G), puis réessayez.';
 }
-$('rwifib').onclick=()=>location.reload();
+$('rwifib').onclick=()=>{$('rwifi').hidden=true;relier()};
 $('rj').onsubmit=e=>{
   e.preventDefault();
   const c=$('rc').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
