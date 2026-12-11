@@ -8,8 +8,8 @@
    - régie reliée : pas d'encadré d'aide ; l'écran se tait plus de 10 s (coupure pendant la partie) : encadré
      « Le téléphone n'arrive pas à joindre l'écran… même wifi… » avec « Réessayer » (44 px au moins) ; l'écran
      répond de nouveau : l'encadré disparaît ;
-   - régie sur un code sans écran : rien pendant 10 s, puis l'encadré ; écran introuvable (code inconnu) : le message
-     le dit, avec le même rappel ; « Réessayer » recharge la régie sur le même code.
+   - régie sur un code sans écran : rien pendant 20 s (story 2.11), puis l'encadré ; écran introuvable (code inconnu) : le
+     message le dit, avec le même rappel ; « Réessayer » relance la liaison sur le même code sans recharger la page.
    Le test échoue à la moindre erreur JavaScript ou console.error. */
 const {lancer,ouvrirEcranEtRegie,pause,etape}=require('./serveur.js');
 const attendu=(ok,msg)=>{if(!ok)throw new Error(msg)};
@@ -53,16 +53,23 @@ lancer('wifi',async env=>{
   const libre=code==='ZZZZ'?'YYYY':'ZZZZ';
   await seule.goto(env.url+'index.html#arbitre='+libre);
   await seule.waitForFunction(()=>RCODE.length===4);
-  await seule.clock.runFor(5000);await pause(50);
-  attendu(!(await aide(seule)).vu,'Encadré d’aide affiché trop tôt');
+  await seule.clock.runFor(15000);await pause(50);
+  attendu(!(await aide(seule)).vu,'Encadré d’aide affiché avant 20 s (story 2.11)');
   await seule.clock.runFor(6000);await pause(50);
   a=await aide(seule);
-  attendu(a.vu&&/n’arrive pas à joindre l’écran/.test(a.txt)&&/même wifi/.test(a.txt),'Écran absent après 10 s : '+JSON.stringify(a));
+  attendu(a.vu&&/n’arrive pas à joindre l’écran/.test(a.txt)&&/même wifi/.test(a.txt),'Écran absent après 20 s : '+JSON.stringify(a));
   // Code inconnu (PeerJS « peer-unavailable ») : le message le dit, avec le même rappel.
   a=await seule.evaluate(()=>{RLST='search';wifiAide();return{txt:document.getElementById('rwifit').textContent,lk:linkMsg('peer','search')}});
   attendu(/introuvable/.test(a.txt)&&new RegExp(libre).test(a.txt)&&/même wifi/.test(a.txt)&&/même wifi/.test(a.lk),'Écran introuvable : '+JSON.stringify(a));
-  // « Réessayer » : rechargement sur le même code.
-  await Promise.all([seule.waitForEvent('load'),seule.click('#rwifib')]);
-  attendu(await seule.evaluate(c=>RCODE===c&&document.getElementById('rwifi').hidden,libre),'« Réessayer » ne recharge pas la régie sur le même code');
-  console.log('Régie hors du wifi : encadré à 10 s, disparu au retour de l’écran ; rappels sur l’accueil et dans le guide');
+  // « Réessayer » (story 2.11) : la liaison repart sur le même code, sans recharger la page ; l'encadré attend de nouveau 20 s.
+  await seule.evaluate(()=>{window.__pasRecharge=1});
+  const avant=await seule.evaluate(()=>RLIENS);
+  await seule.click('#rwifib');await pause(100);
+  a=await seule.evaluate(()=>({pas:window.__pasRecharge===1,code:RCODE,n:RLIENS,cache:document.getElementById('rwifi').hidden}));
+  attendu(a.pas&&a.code===libre&&a.n===avant+1&&a.cache,'« Réessayer » : '+JSON.stringify(a));
+  await seule.clock.runFor(15000);await pause(50);
+  attendu(!(await aide(seule)).vu,'Encadré revenu avant 20 s après « Réessayer »');
+  await seule.clock.runFor(6000);await pause(50);
+  attendu((await aide(seule)).vu,'Encadré absent 20 s après « Réessayer »');
+  console.log('Régie hors du wifi : encadré à 20 s à la connexion, à 10 s pendant une partie, disparu au retour de l’écran ; « Réessayer » sans rechargement ; rappels sur l’accueil et dans le guide');
 },{largeur:1920,hauteur:1080});

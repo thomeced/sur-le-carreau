@@ -36,6 +36,7 @@ Statuts : Brouillon · Prête · En cours · En revue · Terminée · Reportée
 | [2.8](2.8-regie-grille.md) | Choix en grille et lancement depuis la régie (écran passif, sans télécommande) | EF7, EF10 | Terminée (PR #44) |
 | [2.9](2.9-son-tv.md) | Son débloqué sur la TV : bandeau « Appuyez sur OK pour le son », alerte sur la régie, musique de l'intro au premier OK | EF7 | Terminée (PR #55) ; à tester sur la TV (A1.8) |
 | [2.10](2.10-aide-wifi.md) | Régie qui n'arrive pas à rejoindre l'écran : « Mettez le téléphone sur le même wifi que l'écran » | EF10 | En revue |
+| [2.11](2.11-connexion-regie.md) | Connexion de la régie plus fiable : nouvelles tentatives seules, aide à 20 s, « Réessayer » sans rechargement, code gardé après un rechargement de l'écran | EF10 | En revue |
 
 ## E3 Nouveaux types et progressivité
 Objectif (revu par Ced le 27/11) : un duel monte réellement jusqu'aux niveaux 4 et 5. Les nouveaux types (QCM, Devinette, Gros plan) sont reportés en évolution future : « on est bien en termes de types de jeu ».
