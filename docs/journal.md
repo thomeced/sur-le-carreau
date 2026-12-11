@@ -384,5 +384,10 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Catégorie photo `pho_panneaux` (domaine `quotidien`) : 40 panneaux français, `File:` imposé dans `liste.txt` (série « France road sign », CC BY-SA). 53 catégories, epic E10 terminé.
 - `tools/photos-js.py` : une image à fond transparent (panneau rendu depuis un SVG) est posée sur un fond blanc avec une marge, au lieu d'un fond noir. Téléchargement lancé par Ced, archive reprise par Claude depuis le dossier partagé. Version `2026-12-09f`.
 
+## Intro au lancement de la partie (ajustement, 11 décembre 2026)
+- Demande de Ced : l'intro (Funky) ne part plus à la connexion du téléphone mais au lancement de la partie (« Commencer la partie » sur la régie, ou sur l'écran). La connexion mène directement à « Partie en préparation » et aux cartes « Comment jouer ».
+- `avecIntro` (`js/accueil.js`) : configuration vérifiée par `applyCfg`, intro jouée, partie démarrée à sa fin (tout de suite en Sérieux ou si l'intro a déjà été vue). Pendant l'intro, étape `launch` (`LANCE`) : la régie affiche « Lancement sur l'écran du jeu… », garde la bascule Funky/Sérieux (Sérieux arrête l'intro et démarre la partie) et « Arrêter la partie » dans son menu (`lanceStop`, `SLC_INTRO.stop()`).
+- Intro jouée une fois par onglet (`sessionStorage` `slc-intro-vue`, remplace `slc-retour` de l'éditeur et des crédits). Nouveau test `tests/lancement.js` ; `regie-grille`, `son` et `accueil` adaptés. Version `2026-12-11a`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

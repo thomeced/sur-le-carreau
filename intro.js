@@ -26,8 +26,10 @@
  * - Mode « funky » (intro + son) ou « sérieux » (sans intro, fond noir épuré, classe slc-serieux sur <html>), retenu
  *   dans localStorage (« slc-mode », funky par défaut) et changé à tout moment par SLC_INTRO.setMode(m, geste) (bascule
  *   « Lancement » de l'accueil et de la régie, story 5.1 ; événement « slc:mode »). Le jeu appelle SLC_INTRO.start()
- *   une fois le téléphone (la régie) connecté : intro en funky, rien en sérieux. Liens directs : ?mode=serieux et
- *   ?mode=funky (pour cette page) ; au retour de l'éditeur ou des crédits, l'intro n'est pas rejouée.
+ *   au lancement de la partie (et plus à la connexion du téléphone, Ced, 11/12) : intro en funky, rien en sérieux.
+ *   Liens directs : ?mode=serieux et ?mode=funky (pour cette page). Une intro jouée (ou passée) est retenue pour
+ *   l'onglet (sessionStorage « slc-intro-vue ») : pas rejouée aux parties suivantes ni au retour de l'éditeur.
+ *   SLC_INTRO.stop() arrête une intro en cours (partie arrêtée pendant l'intro).
  * - Mouvement réduit : plan final fixe (écran et logo), 3 s.
  * - Mode allégé (classe « lite » sur <html>, TV) : ni halo sur les lignes du sol, ni faisceaux de projecteurs.
  * - Si une image ne se charge pas, l'intro est sautée.
@@ -98,7 +100,7 @@
     removeEventListener('keydown',onKey);removeEventListener('resize',onResize);
     fadeOut(450);
     root.classList.remove('slci-on');
-    const fin=()=>{if(box)box.remove();hide.remove();window.SLC_INTRO_DONE=true;document.dispatchEvent(new CustomEvent('slc:intro-end'))};
+    const fin=()=>{if(box)box.remove();hide.remove();window.SLC_INTRO_DONE=true;try{sessionStorage.setItem(VKEY,'1')}catch(e){}document.dispatchEvent(new CustomEvent('slc:intro-end'))};
     if(box&&box.classList.contains('slci-ready')){box.classList.add('slci-out');setTimeout(fin,500)}else fin();
   }
   function onKey(e){if(e.key==='Escape')end()}
@@ -316,12 +318,14 @@
       if(p&&p.then)p.then(un,()=>{audio.muted=false});else un()}catch(e){}
   }
   /* PRE : choix imposé pour cette page : ?mode=serieux, ?mode=funky, ou « skip » au retour de l'éditeur ou des crédits
-     (l'intro n'est pas rejouée). Le jeu appelle SLC_INTRO.start() quand le téléphone (la régie) est connecté. */
+     (l'intro déjà vue dans l'onglet n'est pas rejouée). Le jeu appelle SLC_INTRO.start() au lancement de la partie. */
   let PRE=null,started=false;
+  const VKEY='slc-intro-vue';
   const q=new URLSearchParams(location.search).get('mode');
   if(q==='serieux'||q==='sérieux')PRE='serieux';
   else if(q==='funky')PRE='funky';
-  try{if(sessionStorage.getItem('slc-retour')){sessionStorage.removeItem('slc-retour');PRE=PRE||'skip'}}catch(e){}
+  // Intro déjà vue dans cet onglet (partie précédente, rechargement, retour de l'éditeur ou des crédits) : pas rejouée.
+  try{if(sessionStorage.getItem(VKEY))PRE=PRE||'skip'}catch(e){}
   const mode=()=>PRE==='serieux'||PRE==='funky'?PRE:getMode();
   serious(mode()==='serieux');
   function setMode(m,geste){
@@ -344,7 +348,7 @@
     if(!audio||audio.paused)soundOn();
     const sk=box.querySelector('.slci-skip');if(sk&&document.activeElement===sndBtn)sk.focus({preventScroll:true});
   });
-  window.SLC_INTRO={start,setMode,mode,get started(){return started},get t(){return box&&t0?tNow:0},
+  window.SLC_INTRO={start,setMode,mode,stop(){if(box&&!done)end()},get started(){return started},get t(){return box&&t0?tNow:0},
     get musique(){return audio&&!audio.paused?audio.currentTime:null}}; // musique : position de lecture (tests de synchro)
   addEventListener('hashchange',()=>{if(location.hash.startsWith('#arbitre')){if(box)end();else skipAll()}});
 })();

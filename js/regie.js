@@ -69,6 +69,7 @@ function arbView(){
     else m='Connecté ✓';
   }
   $('rlance').hidden=!(v==='wait'&&GS&&ph!=='local');
+  if(v!=='play')$('rquit').hidden=!(v==='wait'&&ph==='launch'); // partie lancée, intro en cours : on peut encore l'arrêter
   // Bascule « Lancement sur l'écran » (attente et configuration) : reflète le mode retenu par l'écran du jeu.
   const lm=GS&&GS.mode==='serieux'?'serieux':'funky';
   document.querySelectorAll('[data-lm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lm===lm?'true':'false'));

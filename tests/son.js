@@ -7,7 +7,7 @@
    - en funky, sans geste : bandeau « Appuyez sur OK pour le son » visible, d'au moins 28 px, avec le focus ;
      SLC_SND.unlocked() faux ; Échap ne débloque pas ;
    - la régie reliée affiche l'alerte #rsnd ;
-   - pendant l'intro, le bandeau est masqué et le focus est sur « Son » (OK ne doit pas passer l'intro) ;
+   - pendant l'intro (lancée par la configuration envoyée de la régie), le bandeau est masqué et le focus est sur « Son » (OK ne doit pas passer l'intro) ;
    - Entrée (OK de la télécommande) : son permis, l'intro continue, la musique démarre, le focus revient sur « Passer »,
      et l'alerte de la régie disparaît ;
    - en sérieux (sons coupés) : ni bandeau ni alerte.
@@ -49,7 +49,11 @@ lancer('son',async env=>{
   await regie.goto(env.url+'index.html#arbitre='+c);
   await regie.waitForSelector('#rsnd',{state:'visible',timeout:20000});
 
-  etape('intro : focus sur « Son »');
+  etape('intro au lancement de la partie : focus sur « Son »');
+  await regie.waitForSelector('#arb #setup:not([hidden])');
+  attendu(await jeu.evaluate(()=>!document.querySelector('.slci')),'Intro lancée à la connexion du téléphone');
+  await regie.selectOption('#gmode','duel');
+  await regie.click('#gosubmit');
   await jeu.waitForSelector('.slci-run',{timeout:20000});
   attendu(!await jeu.isVisible('.slc-snd-lock'),'Bandeau visible par-dessus l’intro');
   await jeu.waitForSelector('.slci-snd:focus',{timeout:5000}).catch(()=>{throw new Error('Le focus n’est pas sur « Son » pendant l’intro')});
