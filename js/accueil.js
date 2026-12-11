@@ -105,20 +105,34 @@ $('pnew').onclick=()=>{
   getLink().then(()=>{if(S&&S.oral&&!S.started)attach(S)});
 };
 /* ---------- Écran d'accueil de l'écran du jeu ----------
-   HOMEST : 'home' (QR code, en attente du téléphone), 'launch' (choix Funky ou Sérieux puis intro, sur l'écran
-   du jeu : ce geste débloque le son), 'prep' (le téléphone configure la partie).
+   HOMEST : 'home' (QR code, en attente du téléphone), 'prep' (le téléphone configure la partie), 'launch' (partie
+   lancée, intro en cours : voir avecIntro).
    ORIGIN : d'où vient la partie en cours ('phone' ou 'screen'), pour savoir où revenir à la fin. */
 let HOMEST='home',ORIGIN='phone';
 const setSteps=(ol,cur)=>[...ol.children].forEach((li,i)=>{li.className=i<cur?'done':i===cur?'cur':'';if(i===cur)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
-function startIntro(){const I=window.SLC_INTRO;if(I&&!I.started)I.start()}
-// Le téléphone vient de se connecter : choix du lancement sur l'écran du jeu, puis attente de la configuration.
+/* Intro (Funky) au lancement de la première partie de l'onglet (Ced, 11/12 : plus à la connexion du téléphone).
+   La configuration est déjà vérifiée ; la partie démarre à la fin de l'intro (tout de suite en Sérieux ou si l'intro
+   a déjà été vue). LANCE : lancement en attente de la fin de l'intro (étape « launch » pour la régie). */
+let LANCE=null;
+function avecIntro(go){
+  const I=window.SLC_INTRO;
+  if(!I||I.started||window.SLC_INTRO_DONE)return go();
+  const me=LANCE={go};
+  aideCartesStop();
+  if(HOMEST==='prep')HOMEST='launch';
+  homeRender();
+  document.addEventListener('slc:intro-end',()=>{
+    if(LANCE!==me)return; // partie arrêtée pendant l'intro
+    LANCE=null;if(HOMEST==='launch')HOMEST='prep';
+    go();gsSend(true);
+  },{once:true});
+  I.start();gsSend(true);
+}
+function lanceStop(){LANCE=null;if(HOMEST==='launch')HOMEST='prep';if(window.SLC_INTRO&&SLC_INTRO.stop)SLC_INTRO.stop()}
+// Le téléphone vient de se connecter : attente de la configuration (l'intro attend le lancement de la partie).
 function homeArb(){
   if(isArb||HOMEST!=='home'||$('home').hidden)return;
-  const I=window.SLC_INTRO;
-  if(!I||I.started||window.SLC_INTRO_DONE){HOMEST='prep';homeRender();return}
-  HOMEST='launch';homeRender();
-  document.addEventListener('slc:intro-end',()=>{HOMEST='prep';homeRender();gsSend(true)},{once:true});
-  I.start();
+  HOMEST='prep';homeRender();
 }
 function homeRender(){
   if(isArb)return;
@@ -137,6 +151,7 @@ function homeRender(){
 }
 // Étape de l'écran du jeu, envoyée à la régie : home, launch, prep, local (configuration sur l'écran), play, over.
 function gphase(){
+  if(LANCE)return'launch'; // intro du lancement en cours
   if(G&&G.lit===false&&$('grid').hidden)return'play'; // fondu au noir de l'ouverture du plateau (story 7.1)
   if(!$('home').hidden)return HOMEST;
   if(!$('setup').hidden)return'local';
@@ -211,6 +226,7 @@ function gsSend(force){
 // Retour à l'attente de la configuration par le téléphone (nouvelle partie, partie arrêtée).
 function toPrep(){
   if(isArb)return;
+  lanceStop();
   if(S){clearInterval(S.h);clearInterval(S.cd);clearTimeout(S.retourT);if(!S.over){S.over=true;push()}}
   gretourStop();gsacreStop();gnouvelleStop();
   if(G){clearTimeout(G.drawT);G.draw=false}
@@ -223,13 +239,14 @@ function toPrep(){
 }
 function backToStart(){
   if(ORIGIN!=='screen')return toPrep();
+  lanceStop();
   if(S)clearTimeout(S.retourT);
   gretourStop();gsacreStop();gnouvelleStop();if(G)G.hold=false;
   if(G){clearTimeout(G.drawT);G.draw=false}
   gallumageStop();if(G&&G.lit===false)G.lit='attente'; // allumage interrompu : ses minuteries ne reprennent pas
   show('setup');gsSend(true);
 }
-$('hlocal').onclick=()=>{ORIGIN='screen';HOMEST='prep';try{sessionStorage.setItem('slc-vue','setup')}catch(e){}show('setup');pairTick();gsSend(true);startIntro();$('gmode').focus()};
+$('hlocal').onclick=()=>{ORIGIN='screen';HOMEST='prep';try{sessionStorage.setItem('slc-vue','setup')}catch(e){}show('setup');pairTick();gsSend(true);$('gmode').focus()};
 $('tophone').onclick=toPrep;
 function attach(me){
   getLink().then(l=>{
@@ -274,11 +291,11 @@ function applyCfg(c){
       if(!keys.includes(k))return'La spécialité '+lab(k)+' n’est pas dans les catégories de la partie.';
       if(spec.indexOf(k)!==spec.lastIndexOf(k))return lab(k)+' est attribuée à deux joueurs.';
     }
-    startGrid({size,names:nm(c.names,size*size),keys,spec});return'';
+    avecIntro(()=>startGrid({size,names:nm(c.names,size*size),keys,spec}));return'';
   }
   if(c.mode==='duel'){
     const d=hasCat(c.cat)&&DATA[c.cat];if(!d)return'Catégorie inconnue sur l’écran du jeu. Rechargez les deux appareils.';
-    startDuel({names:nm(c.names,2),src:d.items,cat:d.label,type:d.type,consigne:d.consigne,T:DUEL_SEC*1000,oral:true});return'';
+    avecIntro(()=>startDuel({names:nm(c.names,2),src:d.items,cat:d.label,type:d.type,consigne:d.consigne,T:DUEL_SEC*1000,oral:true}));return'';
   }
   return'Mode de jeu inconnu.';
 }

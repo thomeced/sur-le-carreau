@@ -35,7 +35,7 @@ li span{display:block;font-size:.92rem;overflow-wrap:anywhere}
 <div id="list"></div>
 <p id="none" hidden>Aucune photo pour l’instant.</p>
 </main>
-<script src="photos.js?v=2026-12-09f"></script>
+<script src="photos.js?v=2026-12-11a"></script>
 <script>
 const C=typeof CATEGORIES_PHOTOS==='undefined'?{}:CATEGORIES_PHOTOS,K=typeof PHOTO_CREDITS==='undefined'?{}:PHOTO_CREDITS;
 const el=(t,txt)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;return e};
@@ -60,7 +60,6 @@ Object.values(C).forEach(cat=>{
 });
 document.getElementById('none').hidden=Object.keys(C).length>0;
 // Retour au jeu : sans écran de lancement ni intro.
-document.getElementById('back').onclick=()=>{try{sessionStorage.setItem('slc-retour','1')}catch(e){}};
 </script>
 </body>
 </html>

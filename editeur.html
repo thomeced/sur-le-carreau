@@ -166,7 +166,7 @@ details .row{margin-top:10px}
 </section>
 </main>
 
-<script src="perso.js?v=2026-12-09f"></script>
+<script src="perso.js?v=2026-12-11a"></script>
 <script>
 const P=window.SLC_PERSO,$=id=>document.getElementById(id),GOAL=20;
 let cats=P.list(),cur=null,queue=[],pending=null,pendUrl=null;
@@ -335,7 +335,6 @@ $('imp').onchange=async()=>{
   catch(e){flash($('pmsg'),'ko',e&&e.message&&/Sur le carreau/.test(e.message)?e.message:'Ce fichier n’a pas pu être lu.')}
 };
 // Retour au jeu : sans écran de lancement ni intro.
-$('back').onclick=()=>{try{sessionStorage.setItem('slc-retour','1')}catch(e){}};
 home();
 </script>
 </body>

@@ -2,9 +2,9 @@
    Lancer depuis la racine du dépôt :   node tests/regie-grille.js
    (Playwright vient de l'environnement ; rien à installer dans le dépôt. Voir tests/README.md.)
 
-   Déroulé : écran du jeu sur index.html sans ?mode=serieux (mode funky par défaut : l'intro démarre à la connexion),
-   régie en 390×844. La régie choisit « Sérieux » (story 5.1) : l'intro s'arrête, l'écran passe en
-   préparation. Elle configure une grille 2×2, puis joue toute la partie sans toucher l'écran du jeu :
+   Déroulé : écran du jeu sur index.html sans ?mode=serieux (mode funky par défaut), régie en 390×844. La connexion
+   ne lance pas l'intro ; la régie configure une grille 2×2 : l'intro démarre et la partie attend sa fin. La régie
+   choisit « Sérieux » (story 5.1) : l'intro s'arrête et le plateau s'ouvre. Puis toute la partie se joue sans toucher l'écran du jeu :
    adversaire choisi par un bouton (nom et catégorie), « Changer d'adversaire », « Retourner sur le sol »,
    « Lancer le duel », « Démarrer le duel », verdicts, « Retour à la grille » après chaque duel, jusqu'au vainqueur.
    Vérifie aussi que l'écran et la régie montrent le même adversaire choisi et que les boutons font au moins 44 px.
@@ -27,27 +27,30 @@ lancer('regie-grille',async env=>{
   const {jeu,regie}=await ouvrirEcranEtRegie(env,{lancement:true});
   await regie.setViewportSize({width:390,height:844});
 
-  etape('lancement : intro en funky à la connexion, puis « Sérieux » choisi sur le téléphone');
+  etape('connexion en funky : pas d’intro, préparation (Ced, 11/12)');
+  await regie.waitForSelector('#arb #setup:not([hidden])');
+  attendu(await jeu.evaluate(()=>!SLC_INTRO.started&&!document.querySelector('.slci')&&/Partie en préparation/.test(document.getElementById('hph2').textContent)&&!document.getElementById('hprep').hidden),'Intro lancée à la connexion du téléphone, ou préparation absente');
+  attendu(await regie.isHidden('#rlance'),'Bascule de l’attente encore visible pendant la configuration');
+  attendu(await regie.getAttribute('#setup [data-lm="funky"]','aria-pressed')==='true','La régie ne montre pas le mode funky de l’écran');
+
+  etape('configuration d’une grille 2×2 : l’intro démarre au lancement, la partie attend sa fin');
+  await regie.selectOption('#gmode','grid');
+  await regie.selectOption('#gsize','2');
+  await regie.click('#pdraw');
+  await regie.click('#gosubmit');
+  await jeu.waitForSelector('.slci');
+  attendu(await jeu.evaluate(()=>SLC_INTRO.started&&!G&&document.getElementById('grid').hidden&&gphase()==='launch'),'La partie a démarré avant la fin de l’intro');
   await regie.waitForSelector('#rlance:not([hidden])');
-  attendu(await jeu.evaluate(()=>SLC_INTRO.started&&!document.documentElement.classList.contains('slc-serieux')),'Intro pas lancée en funky à la connexion du téléphone');
-  attendu(await regie.getAttribute('#rlance [data-lm="funky"]','aria-pressed')==='true','La régie ne montre pas le mode funky de l’écran');
+  attendu(/Lancement/.test(await regie.textContent('#rwmsg')),'La régie n’annonce pas le lancement');
+
+  etape('« Sérieux » choisi sur le téléphone pendant l’intro : elle s’arrête, la partie démarre');
   await regie.click('#rlance [data-lm="serieux"]');
-  await avancerJusqua(jeu,jeu,()=>document.documentElement.classList.contains('slc-serieux')&&!document.querySelector('.slci')&&/Partie en préparation/.test(document.getElementById('hph2').textContent)&&!document.getElementById('hprep').hidden,{pas:500,max:10000,quoi:'intro arrêtée et préparation après « Sérieux »'});
+  await avancerJusqua(jeu,jeu,()=>document.documentElement.classList.contains('slc-serieux')&&!document.querySelector('.slci')&&!document.getElementById('grid').hidden,{pas:500,max:10000,quoi:'intro arrêtée et plateau après « Sérieux »'});
   attendu(await jeu.evaluate(()=>localStorage.getItem('slc-mode'))==='serieux','Choix « sérieux » pas retenu');
   attendu(await jeu.getAttribute('#home [data-lm="serieux"]','aria-pressed')==='true','La bascule de l’accueil ne suit pas le choix de la régie');
   // Sons remis en marche (le mode sérieux les coupe) et notés, pour vérifier où le jeu les appelle (sons.js).
   await jeu.evaluate(()=>{localStorage.setItem('slc-sons','1');window.SNDLOG=[];
     const p=SLC_SND.play,a=SLC_SND.ambiance;SLC_SND.play=(n,x)=>{SNDLOG.push(x==null?n:n+x);return p(n,x)};SLC_SND.ambiance=f=>{SNDLOG.push('ambiance');return a(f)}});
-
-  etape('configuration d’une grille 2×2 sur la régie');
-  await regie.waitForSelector('#arb #setup:not([hidden])');
-  attendu(await regie.isHidden('#rlance'),'Bascule de l’attente encore visible pendant la configuration');
-  attendu(await regie.getAttribute('#setup [data-lm="serieux"]','aria-pressed')==='true','La configuration de la régie ne montre pas le mode sérieux');
-  await regie.selectOption('#gmode','grid');
-  await regie.selectOption('#gsize','2');
-  await regie.click('#pdraw');
-  await regie.click('#gosubmit');
-  await jeu.waitForSelector('#grid:not([hidden])');
   await allumerEtTirer(jeu,regie); // story 7.1 : « Lancer le tirage » sur la régie
 
   let duels=0,solFait=false,changeFait=false;

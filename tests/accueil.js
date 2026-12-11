@@ -7,7 +7,7 @@
    - l'état de la liaison (#hlnk) n'est visible qu'avec ?debug=1 ;
    - bascule « Lancement » : Sérieux met le fond noir tout de suite, est retenu (slc-mode) et reste choisi après un
      rechargement ; Funky revient ; boutons atteignables au clavier (Tab), aria-pressed à jour ;
-   - en sérieux, la connexion du téléphone passe directement à la préparation (pas d'intro) ; en funky, l'intro démarre ;
+   - en sérieux, la connexion du téléphone passe directement à la préparation (pas d'intro) ; en funky non plus : l'intro attend le lancement de la partie ;
    - préparation : tient sans défiler, textes de 28 px et plus ;
    - en 390×844 (téléphone) : l'accueil reste utilisable (QR code, code, bascule visibles).
    Le test échoue à la moindre erreur JavaScript ou console.error. */
@@ -80,11 +80,13 @@ lancer('accueil',async env=>{
   attendu(t[0][0]>=27.5,'Texte trop petit pendant la préparation : '+JSON.stringify(t.slice(0,3)));
   attendu(/Régie reliée/.test(await jeu.textContent('#hpst')),'Pastille « Régie reliée » absente');
 
-  etape('mode funky choisi sur la régie pendant la préparation : retenu pour la prochaine fois');
+  etape('mode funky choisi sur la régie pendant la préparation : retenu, sans lancer l’intro');
   await regie.setViewportSize({width:390,height:844});
   await regie.waitForSelector('#arb #setup:not([hidden])');
   await regie.click('#setup [data-lm="funky"]');
   await jeu.waitForFunction(()=>localStorage.getItem('slc-mode')==='funky'&&!document.documentElement.classList.contains('slc-serieux'));
-  attendu(await jeu.evaluate(()=>!document.querySelector('.slci')),'Le choix funky pendant la préparation rejoue l’intro');
+  attendu(await jeu.evaluate(()=>!document.querySelector('.slci')),'Le choix funky pendant la préparation lance l’intro');
+  await pause(500);
+  attendu(await jeu.evaluate(()=>!SLC_INTRO.started&&!document.querySelector('.slci')&&!document.getElementById('hcards').hidden),'Intro lancée avant le lancement de la partie');
   console.log('Préparation 1920×1080 : plus petit texte '+t[0][0]+' px ('+t[0][2]+')');
 },{largeur:1920,hauteur:1080});

@@ -14,7 +14,7 @@ if(!isArb){
   // Le code et le QR code s'affichent dès l'ouverture. Après un rechargement ou un retour de l'éditeur,
   // le même code est repris (sessionStorage « slc-code ») : le téléphone se reconnecte seul.
   let vue='';try{vue=sessionStorage.getItem('slc-vue')||''}catch(e){}
-  if(vue==='setup'){ORIGIN='screen';HOMEST='prep';show('setup');startIntro()}else show('home');
+  if(vue==='setup'){ORIGIN='screen';HOMEST='prep';show('setup')}else show('home');
   getLink();pairRender();
 }
 addEventListener('hashchange',()=>location.reload());
