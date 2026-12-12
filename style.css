@@ -157,7 +157,10 @@ html.lite #gboard svg.gtrace .gneon,html.lite #gboard svg.gtrace .gbed{stroke-da
 .gsacrec.fondu{transition:opacity .6s ease}
 .gslogo{width:min(24vw,460px);height:auto}
 .gsacrec .dcup{width:clamp(60px,5.7vw,110px)}
-.gsn{margin:0;font:800 clamp(3rem,8.9vw,10.6rem)/1 var(--disp);color:var(--p1);text-shadow:0 0 40px rgba(255,197,61,.6);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Nom du vainqueur : overflow:hidden (points de suspension) coupait le halo en rectangle et le bas des g, p, y.
+   La marge intérieure de .3em (environ 50 px en 1920) laisse la place au halo de 40 px et aux jambages ;
+   la marge négative garde presque la même place dans le carton (un peu plus en bas, pour les jambages). */
+.gsn{margin:-.3em -.3em -.12em;padding:.3em;box-sizing:border-box;font:800 clamp(3rem,8.9vw,10.6rem)/1 var(--disp);color:var(--p1);text-shadow:0 0 40px rgba(255,197,61,.6);max-width:calc(100% + .6em);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gsl{margin:0;font:700 clamp(1.6rem,3.65vw,4.4rem)/1.15 var(--disp)}
 html.lite .gsn{text-shadow:none}
 .gsfl{fill:#fff;opacity:0;pointer-events:none}
@@ -433,7 +436,9 @@ html.lite #game .side.on .tm{box-shadow:none}
 .dmid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,1.1vw,22px)}
 .dtab{margin:0;min-width:min(100%,29vw);max-width:100%;box-sizing:border-box;padding:0 1.2em;height:clamp(36px,3.23vw,62px);display:flex;align-items:center;justify-content:center;background:#7A3FD8;border-radius:12px;font:700 clamp(1rem,1.875vw,2.25rem)/1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dans{position:relative;align-self:stretch;height:clamp(70px,7.4vw,142px);display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 1em;border-radius:12px;background:#0B1550;border:3px solid #3A2A8A;transition:background-color .2s}
-.dtxt{font:700 clamp(1.1rem,2.1vw,2.6rem)/1.05 var(--disp);color:#B9C4F2;text-align:center;overflow:hidden;max-height:2.1em}
+/* overflow:hidden coupe au bord de la marge intérieure : avec Poppins, le bas des g, p, y dépasse d'une ligne de 1,05 ;
+   la marge de .15em en haut et en bas leur laisse la place (sans changer le nombre de lignes affichées). */
+.dtxt{font:700 clamp(1.1rem,2.1vw,2.6rem)/1.05 var(--disp);color:#B9C4F2;text-align:center;overflow:hidden;max-height:2.1em;padding:.15em 0}
 .dans.run .dtxt{font-size:clamp(1rem,1.67vw,2rem);font-weight:600;color:#8E9BD6}
 .dans.good,.dans.pass,.dans.end{border-color:transparent}
 .dans.good .dtxt,.dans.pass .dtxt,.dans.end .dtxt{font-size:clamp(1.4rem,3.75vw,4.5rem);font-weight:800;color:#fff}
@@ -531,7 +536,7 @@ html.slc-arb #atype .ti{float:left;margin-right:6px}
 #avs0{color:var(--p1)}#avs1{color:var(--p2)}.avsc{font-size:.75em;color:#B9C8FF}
 html.slc-arb .achr{gap:8px}
 html.slc-arb .achr .side{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:12px}
-html.slc-arb .achr .nm{font:700 .95rem/1.1 var(--disp);max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.slc-arb .achr .nm{font:700 .95rem/1.1 var(--disp);max-width:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.15em}
 html.slc-arb .achr .tm{font:800 1.9rem/1 var(--disp);margin:0}
 .ahead{display:flex;align-items:center;gap:12px}
 html.slc-arb #acard{flex:0 0 auto;width:120px;height:120px;margin:0;padding:4px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:2.6rem;border-width:2px;box-shadow:none;border-radius:10px}
