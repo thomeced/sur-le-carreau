@@ -1,9 +1,15 @@
-/* Sons du jeu « Sur le carreau » : tous synthétisés avec la Web Audio API (aucun fichier audio, aucun droit à gérer).
+/* Sons du jeu « Sur le carreau » : synthétisés avec la Web Audio API, et quelques bruitages en fichiers.
  *
  * Choisis par Ced sur le banc d'écoute (28/11/2026, https://claude.ai/artifact/3ayfd3kxBHusSkLGkTQm5c) : piste « Plateau »
  * (cuivres, cloches, réverbération) partout, sauf le compte à rebours et la bonne réponse en piste « Néon » (synthé sec).
+ * Story 6.2 (12/12/2026, banc d'écoute https://claude.ai/artifact/FnMpKkZGgBPx38p4Yt5DQ9) : compte à rebours, départ,
+ * bonne réponse, fin du tirage, case d'or gagnée et utilisée, pulsation du duel remplacés par des fichiers de
+ * assets/sons/, faits avec Earshot (générateur local, sons libres de droits : ils nous appartiennent). Liste : FICHIERS.
+ * Les fichiers sont téléchargés dès le chargement et décodés au premier geste ; tant qu'un fichier n'est pas prêt
+ * (ou s'il manque), le son synthétisé d'origine joue à sa place.
  *
- * API : SLC_SND.play(nom, [n]), SLC_SND.ambiance(tantQue), SLC_SND.enabled(), SLC_SND.toggle(), SLC_SND.unlocked().
+ * API : SLC_SND.play(nom, [n]), SLC_SND.ambiance(tantQue), SLC_SND.enabled(), SLC_SND.toggle(), SLC_SND.unlocked(),
+ *  SLC_SND.prets() (fichiers son décodés).
  *  - beep : compte à rebours (n = 3, 2, 1 ; le 1 est plus aigu) ; go : départ ; good : bonne réponse ; pass : « passé » ;
  *    urgent : tic-tac des 5 dernières secondes (n = secondes restantes, de 5 à 1, de plus en plus appuyé) ; end : temps écoulé (buzzer) ;
  *    tick / tock : battements du tirage au sort ; impact : coup final du tirage ; select : adversaire choisi ;
@@ -92,20 +98,59 @@
       chord([n.C5,n.E5,n.G5,n.C6],1.6,2.4,.45,.4);kick(1.6,.7);crash(1.6,2.6,.16);
       [n.C6,n.D6,n.E6,n.G6,n.C7].forEach((f,i)=>v({type:'triangle',f,at:1.7+i*.05,dur:1.2,vol:.1,rev:.45}))}
   };
+  /* Bruitages en fichiers (story 6.2) : clé → [fichier de assets/sons/, volume]. Le compte à rebours a deux fichiers :
+     « beep3 » pour le 3 et le 2, « beep1 » pour le 1 (plus aigu). Volumes réglés sur l'écoute du banc, compte à rebours
+     et pulsation plus bas (« pour qu'on s'entende »). */
+  const FICHIERS={beep3:['compte.mp3',.5],beep1:['compte-1.mp3',.5],go:['depart.mp3',.8],good:['bonne-reponse.mp3',.8],
+    impact:['tirage-fin.mp3',.8],gold:['case-or.mp3',.8],bonus:['case-or-bonus.mp3',.8],pulse:['pulsation.wav',.3]};
+  const RAW={},BUF={};
+  const ver=(()=>{try{return document.querySelector('meta[name="slc-version"]').content}catch(e){return ''}})();
+  // Téléchargement tout de suite (pas besoin du contexte audio) ; un fichier absent ne fait qu'un avertissement.
+  // Pas sur la régie (#arbitre) : le téléphone ne joue aucun son.
+  for(const k in FICHIERS){
+    if(!window.fetch||location.hash.startsWith('#arbitre'))break;
+    RAW[k]=fetch('assets/sons/'+FICHIERS[k][0]+(ver?'?v='+ver:'')).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()})
+      .catch(e=>{console.warn('Son « '+FICHIERS[k][0]+' » indisponible, son synthétisé à la place :',e.message);return null});
+  }
+  // Décodage, une fois le contexte audio créé (au premier son ou au premier geste).
+  let decode=false;
+  function decoder(){
+    if(decode||!ctx)return;decode=true;
+    for(const k in RAW)RAW[k].then(b=>b&&ctx.decodeAudioData(b)).then(d=>{if(d)BUF[k]=d})
+      .catch(e=>console.warn('Son « '+FICHIERS[k][0]+' » illisible, son synthétisé à la place :',e&&e.message));
+  }
+  function joue(k){
+    const c=ctx,b=BUF[k];if(!b)return false;
+    const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=FICHIERS[k][1];s.connect(g);g.connect(M);s.start();
+    return true;
+  }
   function play(name,arg){
     if(!enabled()||!SOUNDS[name])return;
-    const c=ac();if(!c)return;
-    try{SOUNDS[name](arg)}catch(e){console.error('Son « '+name+' » :',e)} // signalé (les tests échouent dessus), sans casser le jeu
+    const c=ac();if(!c)return;decoder();
+    try{
+      const k=name==='beep'?(arg===1?'beep1':'beep3'):name;
+      if(!(FICHIERS[k]&&joue(k)))SOUNDS[name](arg);
+    }catch(e){console.error('Son « '+name+' » :',e)} // signalé (les tests échouent dessus), sans casser le jeu
   }
   /* Pulsation pendant le duel (piste « Plateau », 100 battements par minute) : tambour sourd à chaque temps, charleston à
      contretemps, basse tenue sur deux temps. Volume bas (Ced : « pour qu'on s'entende »). Démarre 0,6 s après l'appel (après
      le « go ») et s'arrête dès que tantQue() est faux ou que les sons sont coupés. */
-  const AMB=.4; // niveau de la pulsation par rapport au banc d'écoute
-  let ambH=null;
+  const AMB=.4; // niveau de la pulsation synthétisée par rapport au banc d'écoute
+  let ambH=null,ambS=null;
+  function ambStop(){if(ambH){clearInterval(ambH);ambH=null}if(ambS){try{ambS.stop()}catch(e){}ambS=null}}
   function ambiance(tantQue){
-    if(ambH){clearInterval(ambH);ambH=null}
+    ambStop();
     if(!enabled()||typeof tantQue!=='function')return;
-    const c=ac();if(!c)return;
+    const c=ac();if(!c)return;decoder();
+    /* Story 6.2 : battement de cœur en boucle (pulsation.wav), volume FICHIERS.pulse, même départ (0,6 s) et même arrêt. */
+    if(BUF.pulse){
+      try{
+        const s=c.createBufferSource(),g=c.createGain();s.buffer=BUF.pulse;s.loop=true;g.gain.value=FICHIERS.pulse[1];
+        s.connect(g);g.connect(M);s.start(c.currentTime+.6);ambS=s;
+        ambH=setInterval(()=>{let ok=false;try{ok=enabled()&&tantQue()}catch(e){}if(!ok)ambStop()},100);
+        return;
+      }catch(e){ambStop();console.error('Pulsation :',e);return}
+    }
     const beat=60/100;let next=c.currentTime+.6,i=0;
     ambH=setInterval(()=>{
       let ok=false;try{ok=enabled()&&tantQue()}catch(e){}
@@ -136,7 +181,7 @@
   let was=false;
   function wake(e){
     if(e&&e.type==='keydown'&&(e.key==='Escape'||e.keyCode===10009))return; // Échap et « Retour » de la télécommande ne comptent pas
-    geste=true;ac(); // créé et relancé pendant le geste : le contexte démarre
+    geste=true;ac();decoder(); // créé et relancé pendant le geste : le contexte démarre ; les fichiers son se décodent
     setTimeout(()=>{const u=unlocked();if(u===was)return;was=u;lockShow();
       document.dispatchEvent(new CustomEvent('slc:son',{detail:{ok:u}}));
       setTimeout(()=>{if(u&&enabled())play('good')},400)},0); // après le clic (un clic sur « Sérieux » coupe les sons : pas de carillon)
@@ -147,5 +192,6 @@
   document.addEventListener('slc:intro-end',show);
   document.addEventListener('slc:mode',show);
   if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount,{once:true});
-  window.SLC_SND={play,ambiance,enabled,toggle,unlocked};
+  // prets() : clés des fichiers son décodés (story 6.2, pour les tests)
+  window.SLC_SND={play,ambiance,enabled,toggle,unlocked,prets:()=>Object.keys(BUF)};
 })();

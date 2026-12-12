@@ -393,5 +393,10 @@ Chaque chantier est prévu dans sa propre conversation du projet, sur sa propre 
 - Signalé par Ced : il faut « Réessayer » plusieurs fois avant que le téléphone rejoigne l'écran. Causes : aide affichée dès 10 s alors que PeerJS met parfois plus longtemps ; « Réessayer » rechargeait la page (connexion en cours coupée) ; serveur PeerJS lent = bascule définitive en « local » ; code de l'écran changé après un rechargement si le serveur le gardait réservé.
 - `link()` réessaie seule, aide à 20 s à la connexion, « Réessayer » relance la liaison sans recharger, ancien code redemandé 3 fois. Nouveau test `tests/liaison.js`. Version `2026-12-11b`.
 
+## Bruitages en fichiers (story 6.2, 12 décembre 2026)
+- Ced veut des sons plus jolis ; outil retenu : Earshot (générateur local de bruitages, sans IA ni réseau, sons qui nous appartiennent). Banc d'écoute https://claude.ai/artifact/FnMpKkZGgBPx38p4Yt5DQ9 : son actuel et trois candidats par moment.
+- Choix de Ced : compte à rebours, départ, bonne réponse, fin du tirage, case d'or gagnée et utilisée, pulsation (battement de cœur) en fichiers ; le reste garde le son synthétisé.
+- `assets/sons/` (8 fichiers, 232 Ko, recette `tools/sons/earshot.sh`) ; `sons.js` télécharge dès l'ouverture, décode au premier geste et garde le son synthétisé en secours. Nouveau test `tests/sons-fichiers.js`. Version `2026-12-12a`.
+
 ## Comment reprendre dans un nouveau projet Claude
 Reliez le dépôt GitHub (référence du code) et gardez ce document dans le projet, puis demandez par exemple : « Lis le document de contexte et reprends le jeu : ajoute l'éditeur de catégories. » Le fichier `sur-le-carreau.html` du projet est la version autonome du jeu (catégories incluses) ; la référence reste le dépôt.

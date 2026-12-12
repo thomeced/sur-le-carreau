@@ -18,6 +18,7 @@ node tests/contenu.js
 node tests/intro.js
 node tests/accueil.js
 node tests/son.js
+node tests/sons-fichiers.js
 node tests/duel.js
 node tests/plateau.js
 node tests/regie-ui.js
@@ -58,6 +59,7 @@ Chaque test sert lui-même le dépôt (`python3 -m http.server` sur un port libr
 | `silhouette.js` | Type « silhouette » (story 8.4), écran en 1920×1080 et régie en 390×844 : catégorie « Pays en silhouette » (60 pays, 12 par niveau, formes présentes, code inconnu ignoré, domaine géographie) ; consigne « Annoncez : Silhouette, trouvez le pays. » puis « 🗺️ Silhouette » ; réplique « À dire » ; sur l'écran, le tracé du pays tiré, à ses proportions, assez grand, dans le cadre, sans texte, halo hors mode allégé et aucun en mode allégé ; même tracé dans la vignette de la régie, réponse et variantes ; « Bonne réponse » : nom en vert puis silhouette suivante. `CAPTURES=dossier` enregistre l'écran et la régie. | ~2 s |
 | `specialistes.js` | Spécialistes (story 9.1), régie en 390×844 : « Joueurs et spécialités » (une liste « Catégorie » par joueur, « Au hasard » par défaut, libellé « Catégorie de NOM », ligne pas plus large que le téléphone) ; attribuer une catégorie l'ajoute aux catégories de la partie (grille pleine : une seule catégorie libre retirée, note), puce « Catégorie · NOM », catégorie grisée chez les autres, compteur du bouton ; « Nouveau tirage » (4 fois) et « Retirer au hasard » gardent les spécialités ; ✕ remet le joueur au hasard ; joueur 10 caché en 2×2 puis retrouvé en 4×4 ; « Tout remettre au hasard » ; mémoire après rechargement ; `applyCfg` refuse une catégorie attribuée deux fois ou absente ; partie lancée : chaque spécialiste sur sa catégorie, réplique « spécialistes » à présenter. | ~6 s |
 | `lancement.js` | Intro au lancement de la partie (11/12/2026), mode funky : connexion du téléphone → préparation sans intro ; « Commencer la partie » lance l'intro, la partie attend sa fin (étape `launch`, « Lancement » sur la régie) puis démarre seule ; partie suivante sans intro ; « Arrêter la partie » pendant l'intro revient à la préparation sans démarrer la partie. | ~17 s |
+| `sons-fichiers.js` | Bruitages en fichiers (story 6.2) en 1920×1080 : 8 fichiers téléchargés avec `?v=` et décodés après un geste ; compte à rebours, départ, bonne réponse, fin du tirage, case d'or jouent un fichier, les autres sons restent synthétisés ; pulsation en boucle, arrêtée avec le duel et quand on coupe les sons ; fichiers illisibles : sons synthétisés ; la régie ne télécharge rien. Observe les nœuds Web Audio, n'écoute rien. | ~6 s |
 | `liaison.js` | Liaison avec un serveur PeerJS lent (story 2.11), faux PeerJS injecté : régie dont les 2 premières ouvertures sont refusées (« interrompue, nouvelle tentative… », pas de bascule en local, 3 pairs créés puis recherche de l'écran) ; liaison fermée qui ne réessaie plus ; écran rechargé dont l'ancien code est réservé 2 fois : code gardé. | ~15 s |
 | `serveur.js` | Pas un test : utilitaire commun (serveur local, navigateur, collecte des erreurs, ouverture de l'écran et de la régie reliée). | |
 
